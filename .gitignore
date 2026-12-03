@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+.airflow/
+logs/
+# generated data layers (re-created by the pipeline); only data/sample is versioned
+data/*
+!data/sample/
+*.duckdb
+*.duckdb.wal
+.venv/

@@ -1,0 +1,43 @@
+# Data contract for the Online Retail II source (raw -> validated layer).
+# severity: reject -> row is quarantined with the rule name as reason
+#           warn   -> row is kept, failure is counted in audit.dq_results
+contract:
+  name: online_retail_ii
+  version: "1.2.0"
+  owner: data-engineering-team
+  source: "Kaggle mashlyn/online-retail-ii-uci (mirror of UCI ML Repository #502, CC BY 4.0)"
+
+schema:
+  # source column name -> target name, logical type, required (column must exist & value non-null)
+  - {source: Invoice,       target: invoice_no,   type: string,    required: true}
+  - {source: StockCode,     target: stock_code,   type: string,    required: true}
+  - {source: Description,   target: description,  type: string,    required: false}
+  - {source: Quantity,      target: quantity,     type: integer,   required: true}
+  - {source: InvoiceDate,   target: invoice_ts,   type: timestamp, required: true}
+  - {source: Price,         target: unit_price,   type: decimal,   required: true}
+  - {source: Customer ID,   target: customer_id,  type: integer,   required: false}
+  - {source: Country,       target: country,      type: string,    required: true}
+
+rules:
+  - {name: invoice_format,          severity: reject, column: invoice_no,  check: regex,   pattern: '^C?\d{6}$',
+     description: "Invoice is 6 digits, optional 'C' prefix for cancellations ('A' = bad-debt adjustments are not sales)"}
+  - {name: quantity_non_zero,       severity: reject, column: quantity,    check: not_equal, value: 0}
+  - {name: quantity_range,          severity: reject, column: quantity,    check: between, min: -100000, max: 100000}
+  - {name: price_non_negative,      severity: reject, column: unit_price,  check: between, min: 0, max: 50000}
+  - {name: price_positive,          severity: reject, column: unit_price,  check: greater_than, value: 0,
+     description: "Zero-price lines are stock adjustments / damaged / samples, not revenue"}
+  - {name: invoice_date_range,      severity: reject, column: invoice_ts,  check: date_between, min: "2009-12-01", max: "2011-12-31"}
+  - {name: negative_qty_is_cancellation, severity: reject, check: expression,
+     expression: "~((quantity < 0) & ~invoice_no.str.startswith('C'))",
+     description: "Negative quantity is only allowed on cancellation invoices"}
+  - {name: cancellation_has_negative_qty, severity: reject, check: expression,
+     expression: "~(invoice_no.str.startswith('C') & (quantity > 0))"}
+  - {name: customer_id_present,     severity: warn,   column: customer_id, check: not_null}
+  - {name: customer_id_range,       severity: warn,   column: customer_id, check: between, min: 10000, max: 99999}
+  - {name: description_present,     severity: warn,   column: description, check: not_null}
+  - {name: stock_code_format,       severity: warn,   column: stock_code,  check: regex, pattern: '^\d{5}[A-Za-z]{0,3}$',
+     description: "Non-matching codes are service lines (POST, DOT, M, BANK CHARGES ...), flagged in transformation"}
+
+quality_gate:
+  max_reject_rate: 0.05        # fail the batch (and alert) if >5% of rows are quarantined
+  min_rows_per_batch: 100      # an almost-empty monthly batch signals an upstream problem

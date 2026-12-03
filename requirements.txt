@@ -1,0 +1,11 @@
+# Pipeline runtime dependencies (also installed into the Airflow image)
+pandas>=2.1,<4
+pyarrow>=14
+duckdb>=1.1
+scikit-learn>=1.3
+matplotlib>=3.7
+pyyaml>=6
+requests>=2.31
+joblib>=1.3
+kaggle>=1.6
+reportlab>=4.0

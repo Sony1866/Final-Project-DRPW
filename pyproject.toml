@@ -1,0 +1,23 @@
+[project]
+name = "online-retail-pipeline"
+version = "1.0.0"
+description = "End-to-end data processing workflow: Online Retail II -> DuckDB star schema -> RFM segmentation"
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["notebooks", ".airflow"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["B008", "SIM108"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["E501"]
+"scripts/draw_diagrams.py" = ["E501"]  # diagram label strings
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = ["ignore::DeprecationWarning"]

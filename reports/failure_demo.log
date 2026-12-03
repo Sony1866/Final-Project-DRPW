@@ -1,0 +1,34 @@
+
+==========================================================================================
+STEP 0  warehouse before: 1,027,015 fact rows, watermarks={'ingested_until': '2011-12', 'loaded_until': '2011-12', 'source_sha256': '32569a66f3842a82b0d8c4d63b263c5d98a76bde5d1f65c6c01bf457e541d3a9'}
+==========================================================================================
+
+==========================================================================================
+STEP 1  inject schema drift: drop column 'Price' from raw partition 2011-11
+==========================================================================================
+
+==========================================================================================
+STEP 2  run the pipeline -> must fail in 'validate'
+==========================================================================================
+2026-12-03 16:22:30,149 ERROR [pipeline.alerting] ALERT ERROR: Pipeline task 'validate' failed {"run_id": "demo_failure_run", "error": "SchemaContractError: missing columns ['Price']; got ['Invoice', 'StockCode', 'Description', 'Quantity', 'InvoiceDate', 'Customer ID', 'Country', '_source_row', '_batch_id', '_source_file', '_source_sha256', '_ingested_at']", "trace": "Traceback (most recent call last):\n  File \"/home/sony/Downloads/Final Project DPW/src/common/audit.py\", line 64, in wrapper\n    metrics = fn(run_id, *args, **kwargs) or {}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  Fi
+pipeline failed as expected: SchemaContractError: missing columns ['Price']; got ['Invoice', 'StockCode', 'Description', 'Quantity', 'InvoiceDate', 'Customer ID', 'Country', '_source_row', '_batch_id', '_source_file', '_source_sha256', '_ingested_at']
+
+==========================================================================================
+STEP 3  detection: alert + audit trail + warehouse untouched
+==========================================================================================
+ALERT [ERROR] Pipeline task 'validate' failed :: SchemaContractError: missing columns ['Price']; got ['Invoice', 'StockCode', 'Description', 'Quantity', 'InvoiceDate', 'Customer ID', 'Country', '_source_row', '_batch_id', '_source_file', '_source_sha256', '_ingested_at']
+audit.task_runs: ('ingest_retail', 'success', None)
+audit.task_runs: ('ingest_fx', 'success', None)
+audit.task_runs: ('validate', 'failed', "SchemaContractError: missing columns ['Price']; got ['Invoice', 'StockCode', 'Description', 'Quantity', 'InvoiceDate', 'Customer ID', 'Country', '_source_row', '_batch_id', '_source_file', '_source_sha256', '_ingested_at']")
+fact rows after failed run: 1,027,015 (unchanged: True); loaded_until=2011-10
+
+==========================================================================================
+STEP 4  recovery: re-ingest months >= 2011-11 from landing and re-run
+==========================================================================================
+2026-12-03 16:22:30,192 WARNING [pipeline.pipeline] watermarks rewound to 2011-10: months >= 2011-11 will be re-ingested and reloaded
+fact rows after recovery: 1,027,015 (identical to before: True)
+watermarks: {'ingested_until': '2011-12', 'loaded_until': '2011-12', 'source_sha256': '32569a66f3842a82b0d8c4d63b263c5d98a76bde5d1f65c6c01bf457e541d3a9'}
+
+==========================================================================================
+DEMO OK: failure detected, alerted, isolated and recovered idempotently
+==========================================================================================

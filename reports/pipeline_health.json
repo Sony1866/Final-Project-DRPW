@@ -1,0 +1,395 @@
+{
+  "generated_at": "2026-12-03T09:23:32",
+  "run_id": "manual__2026-12-03T00_00_00_00_00",
+  "status": "healthy",
+  "issues": [],
+  "freshness_hours": 0.0,
+  "runs": [
+    {
+      "run_id": "manual__2026-12-03T00_00_00_00_00",
+      "started": "2026-12-03T09:23:13.004",
+      "ended": "2026-12-03T09:23:32.142",
+      "tasks": 9,
+      "failed": 0,
+      "status": "success"
+    },
+    {
+      "run_id": "demo_recovery_run",
+      "started": "2026-12-03T09:22:30.192",
+      "ended": "2026-12-03T09:22:57.014",
+      "tasks": 10,
+      "failed": 0,
+      "status": "success"
+    },
+    {
+      "run_id": "demo_failure_run",
+      "started": "2026-12-03T09:22:22.509",
+      "ended": "2026-12-03T09:22:30.078",
+      "tasks": 3,
+      "failed": 1,
+      "status": "failed"
+    },
+    {
+      "run_id": "manual__20261203T091707_62fe16",
+      "started": "2026-12-03T09:17:07.546",
+      "ended": "2026-12-03T09:17:15.194",
+      "tasks": 1,
+      "failed": 0,
+      "status": "success"
+    },
+    {
+      "run_id": "manual__20261203T091627_8050d1",
+      "started": "2026-12-03T09:16:27.801",
+      "ended": "2026-12-03T09:16:48.653",
+      "tasks": 10,
+      "failed": 0,
+      "status": "success"
+    },
+    {
+      "run_id": "manual__20261203T091543_a74425",
+      "started": "2026-12-03T09:15:43.051",
+      "ended": "2026-12-03T09:16:22.474",
+      "tasks": 10,
+      "failed": 0,
+      "status": "success"
+    },
+    {
+      "run_id": "manual__20261203T091449_5a4060",
+      "started": "2026-12-03T09:14:49.122",
+      "ended": "2026-12-03T09:15:28.981",
+      "tasks": 10,
+      "failed": 0,
+      "status": "success"
+    }
+  ],
+  "task_durations_last_success": {
+    "build_marts": 0.53,
+    "eda_report": 1.95,
+    "health_report": 0.07,
+    "ingest_fx": 0.02,
+    "ingest_retail": 7.08,
+    "load_warehouse": 0.27,
+    "segmentation": 7.71,
+    "transform": 0.02,
+    "validate": 0.01,
+    "warehouse_checks": 0.36
+  },
+  "failures": [
+    {
+      "run_id": "demo_failure_run",
+      "task": "validate",
+      "started_at": "2026-12-03T09:22:30.014",
+      "error": "SchemaContractError: missing columns ['Price']; got ['Invoice', 'StockCode', 'Description', 'Quantity', 'InvoiceDate', 'Customer ID', 'Country', '_source_row', '_batch_id', '_source_file', '_source_sha256', '_ingested_at']"
+    }
+  ],
+  "dq": [
+    {
+      "layer": "validated",
+      "rule": "cancellation_has_negative_qty",
+      "severity": "reject",
+      "failed": 1.0,
+      "total": 1067371.0,
+      "pass_rate": 0.999999
+    },
+    {
+      "layer": "validated",
+      "rule": "customer_id_present",
+      "severity": "warn",
+      "failed": 243007.0,
+      "total": 1067371.0,
+      "pass_rate": 0.772331
+    },
+    {
+      "layer": "validated",
+      "rule": "customer_id_range",
+      "severity": "warn",
+      "failed": 0.0,
+      "total": 1067371.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "validated",
+      "rule": "description_present",
+      "severity": "warn",
+      "failed": 4382.0,
+      "total": 1067371.0,
+      "pass_rate": 0.995895
+    },
+    {
+      "layer": "validated",
+      "rule": "invoice_date_range",
+      "severity": "reject",
+      "failed": 0.0,
+      "total": 1067371.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "validated",
+      "rule": "invoice_format",
+      "severity": "reject",
+      "failed": 6.0,
+      "total": 1067371.0,
+      "pass_rate": 0.999994
+    },
+    {
+      "layer": "validated",
+      "rule": "negative_qty_is_cancellation",
+      "severity": "reject",
+      "failed": 3457.0,
+      "total": 1067371.0,
+      "pass_rate": 0.996761
+    },
+    {
+      "layer": "validated",
+      "rule": "price_non_negative",
+      "severity": "reject",
+      "failed": 5.0,
+      "total": 1067371.0,
+      "pass_rate": 0.999995
+    },
+    {
+      "layer": "validated",
+      "rule": "price_positive",
+      "severity": "reject",
+      "failed": 6207.0,
+      "total": 1067371.0,
+      "pass_rate": 0.994185
+    },
+    {
+      "layer": "validated",
+      "rule": "quantity_non_zero",
+      "severity": "reject",
+      "failed": 0.0,
+      "total": 1067371.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "validated",
+      "rule": "quantity_range",
+      "severity": "reject",
+      "failed": 0.0,
+      "total": 1067371.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "validated",
+      "rule": "required_country",
+      "severity": "reject",
+      "failed": 0.0,
+      "total": 1067371.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "validated",
+      "rule": "required_invoice_no",
+      "severity": "reject",
+      "failed": 0.0,
+      "total": 1067371.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "validated",
+      "rule": "required_invoice_ts",
+      "severity": "reject",
+      "failed": 0.0,
+      "total": 1067371.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "validated",
+      "rule": "required_quantity",
+      "severity": "reject",
+      "failed": 0.0,
+      "total": 1067371.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "validated",
+      "rule": "required_stock_code",
+      "severity": "reject",
+      "failed": 0.0,
+      "total": 1067371.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "validated",
+      "rule": "required_unit_price",
+      "severity": "reject",
+      "failed": 0.0,
+      "total": 1067371.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "validated",
+      "rule": "stock_code_format",
+      "severity": "warn",
+      "failed": 6093.0,
+      "total": 1067371.0,
+      "pass_rate": 0.994292
+    },
+    {
+      "layer": "validated",
+      "rule": "type_country",
+      "severity": "reject",
+      "failed": 0.0,
+      "total": 1067371.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "validated",
+      "rule": "type_customer_id",
+      "severity": "reject",
+      "failed": 0.0,
+      "total": 1067371.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "validated",
+      "rule": "type_description",
+      "severity": "reject",
+      "failed": 0.0,
+      "total": 1067371.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "validated",
+      "rule": "type_invoice_no",
+      "severity": "reject",
+      "failed": 0.0,
+      "total": 1067371.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "validated",
+      "rule": "type_invoice_ts",
+      "severity": "reject",
+      "failed": 0.0,
+      "total": 1067371.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "validated",
+      "rule": "type_quantity",
+      "severity": "reject",
+      "failed": 0.0,
+      "total": 1067371.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "validated",
+      "rule": "type_stock_code",
+      "severity": "reject",
+      "failed": 0.0,
+      "total": 1067371.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "validated",
+      "rule": "type_unit_price",
+      "severity": "reject",
+      "failed": 0.0,
+      "total": 1067371.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "warehouse",
+      "rule": "amount_consistency",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1027015.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "warehouse",
+      "rule": "cancellation_sign",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1027015.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "warehouse",
+      "rule": "dim_customer_unique_id",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1027015.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "warehouse",
+      "rule": "dim_product_unique_code",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1027015.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "warehouse",
+      "rule": "fact_pk_unique",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1027015.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "warehouse",
+      "rule": "fk_country",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1027015.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "warehouse",
+      "rule": "fk_customer",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1027015.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "warehouse",
+      "rule": "fk_date",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1027015.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "warehouse",
+      "rule": "fk_product",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1027015.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "warehouse",
+      "rule": "fx_coverage",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1027015.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "warehouse",
+      "rule": "no_month_gaps",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1027015.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "warehouse",
+      "rule": "staging_fact_reconciliation",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1027015.0,
+      "pass_rate": 1.0
+    }
+  ],
+  "reconciliation_ok": true,
+  "months_loaded": 25,
+  "fact_rows": 1027015,
+  "volume_anomalies": []
+}

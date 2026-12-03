@@ -1,0 +1,11 @@
+.git
+.airflow
+.env
+logs
+reports
+notebooks
+data
+!data/sample
+**/__pycache__
+.pytest_cache
+.ruff_cache

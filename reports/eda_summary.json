@@ -1,0 +1,442 @@
+{
+  "run_id": "manual__2026-12-03T00_00_00_00_00",
+  "months": 25,
+  "net_revenue_gbp_total": 18881092.1,
+  "net_revenue_usd_total": 29806384.41,
+  "orders_total": 39511,
+  "uk_revenue_share": 0.8547,
+  "guest_revenue_share": 0.1361,
+  "median_order_value_gbp": 301.2,
+  "avg_cancellation_rate": 0.1588,
+  "peak_month": "2011-11",
+  "nov_yoy_growth": 0.036,
+  "top_countries_ex_uk": [
+    {
+      "country_name": "Ireland",
+      "net_revenue_gbp": 603116.61
+    },
+    {
+      "country_name": "Netherlands",
+      "net_revenue_gbp": 546095.43
+    },
+    {
+      "country_name": "Germany",
+      "net_revenue_gbp": 374573.51
+    },
+    {
+      "country_name": "France",
+      "net_revenue_gbp": 293431.2
+    },
+    {
+      "country_name": "Australia",
+      "net_revenue_gbp": 166282.15
+    },
+    {
+      "country_name": "Switzerland",
+      "net_revenue_gbp": 92918.06
+    },
+    {
+      "country_name": "Spain",
+      "net_revenue_gbp": 84811.56
+    },
+    {
+      "country_name": "Sweden",
+      "net_revenue_gbp": 84345.17
+    },
+    {
+      "country_name": "Belgium",
+      "net_revenue_gbp": 56598.89
+    },
+    {
+      "country_name": "Denmark",
+      "net_revenue_gbp": 48314.55
+    }
+  ],
+  "top_products": [
+    {
+      "stock_code": "22423",
+      "description": "REGENCY CAKESTAND 3 TIER",
+      "net_revenue_gbp": 314045.02
+    },
+    {
+      "stock_code": "85123A",
+      "description": "WHITE HANGING HEART T-LIGHT HOLDER",
+      "net_revenue_gbp": 251781.63
+    },
+    {
+      "stock_code": "85099B",
+      "description": "JUMBO BAG RED RETROSPOT",
+      "net_revenue_gbp": 180512.16
+    },
+    {
+      "stock_code": "47566",
+      "description": "PARTY BUNTING",
+      "net_revenue_gbp": 147079.73
+    },
+    {
+      "stock_code": "84879",
+      "description": "ASSORTED COLOUR BIRD ORNAMENT",
+      "net_revenue_gbp": 128550.42
+    },
+    {
+      "stock_code": "22086",
+      "description": "PAPER CHAIN KIT 50'S CHRISTMAS",
+      "net_revenue_gbp": 116298.59
+    },
+    {
+      "stock_code": "79321",
+      "description": "CHILLI LIGHTS",
+      "net_revenue_gbp": 79905.13
+    },
+    {
+      "stock_code": "22197",
+      "description": "SMALL POPCORN HOLDER",
+      "net_revenue_gbp": 78903.62
+    },
+    {
+      "stock_code": "22386",
+      "description": "JUMBO BAG PINK POLKADOT",
+      "net_revenue_gbp": 75457.64
+    },
+    {
+      "stock_code": "20725",
+      "description": "LUNCH BAG RED RETROSPOT",
+      "net_revenue_gbp": 69722.54
+    }
+  ],
+  "busiest_hour": 12,
+  "cleaning_impact": [
+    {
+      "step": "Raw (as downloaded)",
+      "lines": 1067371,
+      "net_revenue_gbp": 19287251.0,
+      "customers": 5942
+    },
+    {
+      "step": "After validation + de-duplication",
+      "lines": 1027015,
+      "net_revenue_gbp": 19002774.0,
+      "customers": 5939
+    },
+    {
+      "step": "Excluding service lines (postage, fees)",
+      "lines": 1021252,
+      "net_revenue_gbp": 18927421.0,
+      "customers": 5875
+    },
+    {
+      "step": "Excluding extreme outliers",
+      "lines": 1021216,
+      "net_revenue_gbp": 18881092.0,
+      "customers": 5875
+    },
+    {
+      "step": "Identified customers only (segmentation input)",
+      "lines": 794127,
+      "net_revenue_gbp": 16312286.0,
+      "customers": 5875
+    }
+  ],
+  "monthly": [
+    {
+      "year_month": "2009-12",
+      "gross_revenue_gbp": 796605.16,
+      "returns_gbp": 19558.08,
+      "net_revenue_gbp": 777047.08,
+      "net_revenue_usd": 1272449.06,
+      "net_revenue_eur": 862295.39,
+      "orders": 1666,
+      "active_customers": 1040,
+      "avg_order_value_gbp": 478.15,
+      "cancellation_rate": 0.1853
+    },
+    {
+      "year_month": "2010-01",
+      "gross_revenue_gbp": 608663.58,
+      "returns_gbp": 7465.63,
+      "net_revenue_gbp": 601197.95,
+      "net_revenue_usd": 970163.43,
+      "net_revenue_eur": 680125.0,
+      "orders": 1049,
+      "active_customers": 744,
+      "avg_order_value_gbp": 580.23,
+      "cancellation_rate": 0.1868
+    },
+    {
+      "year_month": "2010-02",
+      "gross_revenue_gbp": 532153.27,
+      "returns_gbp": 12575.44,
+      "net_revenue_gbp": 519577.83,
+      "net_revenue_usd": 809999.33,
+      "net_revenue_eur": 593198.53,
+      "orders": 1188,
+      "active_customers": 803,
+      "avg_order_value_gbp": 447.94,
+      "cancellation_rate": 0.1557
+    },
+    {
+      "year_month": "2010-03",
+      "gross_revenue_gbp": 746055.18,
+      "returns_gbp": 9603.85,
+      "net_revenue_gbp": 736451.33,
+      "net_revenue_usd": 1108143.74,
+      "net_revenue_eur": 817419.07,
+      "orders": 1646,
+      "active_customers": 1094,
+      "avg_order_value_gbp": 453.25,
+      "cancellation_rate": 0.1758
+    },
+    {
+      "year_month": "2010-04",
+      "gross_revenue_gbp": 646340.93,
+      "returns_gbp": 10025.26,
+      "net_revenue_gbp": 636315.67,
+      "net_revenue_usd": 975077.22,
+      "net_revenue_eur": 728058.13,
+      "orders": 1435,
+      "active_customers": 987,
+      "avg_order_value_gbp": 450.41,
+      "cancellation_rate": 0.1549
+    },
+    {
+      "year_month": "2010-05",
+      "gross_revenue_gbp": 643492.03,
+      "returns_gbp": 37192.89,
+      "net_revenue_gbp": 606299.14,
+      "net_revenue_usd": 888874.34,
+      "net_revenue_eur": 706970.52,
+      "orders": 1484,
+      "active_customers": 1059,
+      "avg_order_value_gbp": 433.62,
+      "cancellation_rate": 0.2068
+    },
+    {
+      "year_month": "2010-06",
+      "gross_revenue_gbp": 696583.19,
+      "returns_gbp": 26336.86,
+      "net_revenue_gbp": 670246.33,
+      "net_revenue_usd": 987911.75,
+      "net_revenue_eur": 810611.99,
+      "orders": 1612,
+      "active_customers": 1080,
+      "avg_order_value_gbp": 432.12,
+      "cancellation_rate": 0.1648
+    },
+    {
+      "year_month": "2010-07",
+      "gross_revenue_gbp": 632994.32,
+      "returns_gbp": 17132.73,
+      "net_revenue_gbp": 615861.59,
+      "net_revenue_usd": 941257.46,
+      "net_revenue_eur": 736921.91,
+      "orders": 1507,
+      "active_customers": 984,
+      "avg_order_value_gbp": 420.04,
+      "cancellation_rate": 0.1724
+    },
+    {
+      "year_month": "2010-08",
+      "gross_revenue_gbp": 672141.72,
+      "returns_gbp": 12397.6,
+      "net_revenue_gbp": 659744.12,
+      "net_revenue_usd": 1031855.43,
+      "net_revenue_eur": 800548.39,
+      "orders": 1402,
+      "active_customers": 963,
+      "avg_order_value_gbp": 479.42,
+      "cancellation_rate": 0.1472
+    },
+    {
+      "year_month": "2010-09",
+      "gross_revenue_gbp": 865992.8,
+      "returns_gbp": 25790.42,
+      "net_revenue_gbp": 840202.38,
+      "net_revenue_usd": 1310568.75,
+      "net_revenue_eur": 997606.81,
+      "orders": 1789,
+      "active_customers": 1186,
+      "avg_order_value_gbp": 484.07,
+      "cancellation_rate": 0.1513
+    },
+    {
+      "year_month": "2010-10",
+      "gross_revenue_gbp": 1094421.23,
+      "returns_gbp": 25451.07,
+      "net_revenue_gbp": 1068970.16,
+      "net_revenue_usd": 1696672.21,
+      "net_revenue_eur": 1220165.16,
+      "orders": 2244,
+      "active_customers": 1554,
+      "avg_order_value_gbp": 487.71,
+      "cancellation_rate": 0.1532
+    },
+    {
+      "year_month": "2010-11",
+      "gross_revenue_gbp": 1412678.54,
+      "returns_gbp": 35098.98,
+      "net_revenue_gbp": 1377579.56,
+      "net_revenue_usd": 2201191.06,
+      "net_revenue_eur": 1612447.71,
+      "orders": 2718,
+      "active_customers": 1681,
+      "avg_order_value_gbp": 519.75,
+      "cancellation_rate": 0.1668
+    },
+    {
+      "year_month": "2010-12",
+      "gross_revenue_gbp": 775638.36,
+      "returns_gbp": 17267.06,
+      "net_revenue_gbp": 758371.3,
+      "net_revenue_usd": 1188760.54,
+      "net_revenue_eur": 897546.9,
+      "orders": 1550,
+      "active_customers": 947,
+      "avg_order_value_gbp": 500.41,
+      "cancellation_rate": 0.1622
+    },
+    {
+      "year_month": "2011-01",
+      "gross_revenue_gbp": 593196.64,
+      "returns_gbp": 14341.45,
+      "net_revenue_gbp": 578855.19,
+      "net_revenue_usd": 911989.69,
+      "net_revenue_eur": 685339.67,
+      "orders": 1080,
+      "active_customers": 779,
+      "avg_order_value_gbp": 549.26,
+      "cancellation_rate": 0.1855
+    },
+    {
+      "year_month": "2011-02",
+      "gross_revenue_gbp": 507799.87,
+      "returns_gbp": 8335.52,
+      "net_revenue_gbp": 499464.35,
+      "net_revenue_usd": 805630.78,
+      "net_revenue_eur": 590548.41,
+      "orders": 1093,
+      "active_customers": 791,
+      "avg_order_value_gbp": 464.59,
+      "cancellation_rate": 0.1488
+    },
+    {
+      "year_month": "2011-03",
+      "gross_revenue_gbp": 689833.51,
+      "returns_gbp": 10504.3,
+      "net_revenue_gbp": 679329.21,
+      "net_revenue_usd": 1096720.86,
+      "net_revenue_eur": 782646.89,
+      "orders": 1440,
+      "active_customers": 1017,
+      "avg_order_value_gbp": 479.05,
+      "cancellation_rate": 0.1633
+    },
+    {
+      "year_month": "2011-04",
+      "gross_revenue_gbp": 515377.99,
+      "returns_gbp": 33316.06,
+      "net_revenue_gbp": 482061.93,
+      "net_revenue_usd": 787571.45,
+      "net_revenue_eur": 546275.32,
+      "orders": 1235,
+      "active_customers": 896,
+      "avg_order_value_gbp": 417.31,
+      "cancellation_rate": 0.1512
+    },
+    {
+      "year_month": "2011-05",
+      "gross_revenue_gbp": 739953.0,
+      "returns_gbp": 8948.23,
+      "net_revenue_gbp": 731004.77,
+      "net_revenue_usd": 1192477.43,
+      "net_revenue_eur": 833226.56,
+      "orders": 1668,
+      "active_customers": 1076,
+      "avg_order_value_gbp": 443.62,
+      "cancellation_rate": 0.138
+    },
+    {
+      "year_month": "2011-06",
+      "gross_revenue_gbp": 737558.98,
+      "returns_gbp": 13713.84,
+      "net_revenue_gbp": 723845.14,
+      "net_revenue_usd": 1174861.35,
+      "net_revenue_eur": 815698.42,
+      "orders": 1525,
+      "active_customers": 1049,
+      "avg_order_value_gbp": 483.65,
+      "cancellation_rate": 0.1639
+    },
+    {
+      "year_month": "2011-07",
+      "gross_revenue_gbp": 688219.34,
+      "returns_gbp": 11407.26,
+      "net_revenue_gbp": 676812.08,
+      "net_revenue_usd": 1092410.06,
+      "net_revenue_eur": 765617.02,
+      "orders": 1452,
+      "active_customers": 982,
+      "avg_order_value_gbp": 473.98,
+      "cancellation_rate": 0.1398
+    },
+    {
+      "year_month": "2011-08",
+      "gross_revenue_gbp": 724216.5,
+      "returns_gbp": 22926.57,
+      "net_revenue_gbp": 701289.93,
+      "net_revenue_usd": 1147354.46,
+      "net_revenue_eur": 800753.24,
+      "orders": 1339,
+      "active_customers": 977,
+      "avg_order_value_gbp": 540.86,
+      "cancellation_rate": 0.152
+    },
+    {
+      "year_month": "2011-09",
+      "gross_revenue_gbp": 1028320.38,
+      "returns_gbp": 16980.64,
+      "net_revenue_gbp": 1011339.74,
+      "net_revenue_usd": 1595319.32,
+      "net_revenue_eur": 1160294.39,
+      "orders": 1818,
+      "active_customers": 1295,
+      "avg_order_value_gbp": 565.63,
+      "cancellation_rate": 0.1412
+    },
+    {
+      "year_month": "2011-10",
+      "gross_revenue_gbp": 1103314.25,
+      "returns_gbp": 41613.03,
+      "net_revenue_gbp": 1061701.22,
+      "net_revenue_usd": 1670993.35,
+      "net_revenue_eur": 1220489.76,
+      "orders": 2005,
+      "active_customers": 1422,
+      "avg_order_value_gbp": 550.28,
+      "cancellation_rate": 0.1332
+    },
+    {
+      "year_month": "2011-11",
+      "gross_revenue_gbp": 1452115.98,
+      "returns_gbp": 24991.44,
+      "net_revenue_gbp": 1427124.54,
+      "net_revenue_usd": 2257963.8,
+      "net_revenue_eur": 1664494.09,
+      "orders": 2751,
+      "active_customers": 1705,
+      "avg_order_value_gbp": 527.85,
+      "cancellation_rate": 0.1258
+    },
+    {
+      "year_month": "2011-12",
+      "gross_revenue_gbp": 446021.32,
+      "returns_gbp": 5621.76,
+      "net_revenue_gbp": 440399.56,
+      "net_revenue_usd": 690167.54,
+      "net_revenue_eur": 513732.08,
+      "orders": 815,
+      "active_customers": 683,
+      "avg_order_value_gbp": 547.27,
+      "cancellation_rate": 0.143
+    }
+  ]
+}

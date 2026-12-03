@@ -1,0 +1,98 @@
+{
+  "run_id": "manual__2026-12-03T00_00_00_00_00",
+  "model_version": "rfm-kmeans-1.0",
+  "snapshot_date": "2011-12-10",
+  "customers_scored": 5832,
+  "customers_total": 5875,
+  "customers_excluded_non_positive": 43,
+  "k": 4,
+  "silhouette": 0.3639,
+  "davies_bouldin": 0.93,
+  "bootstrap_ari": 0.9503,
+  "k_selection": [
+    {
+      "k": 2,
+      "inertia": 8513.6659,
+      "silhouette": 0.4379,
+      "davies_bouldin": 0.8727
+    },
+    {
+      "k": 3,
+      "inertia": 6283.0626,
+      "silhouette": 0.3464,
+      "davies_bouldin": 1.0353
+    },
+    {
+      "k": 4,
+      "inertia": 4853.6167,
+      "silhouette": 0.3639,
+      "davies_bouldin": 0.93
+    },
+    {
+      "k": 5,
+      "inertia": 4032.9871,
+      "silhouette": 0.3456,
+      "davies_bouldin": 0.9467
+    },
+    {
+      "k": 6,
+      "inertia": 3509.5232,
+      "silhouette": 0.3351,
+      "davies_bouldin": 0.9637
+    },
+    {
+      "k": 7,
+      "inertia": 3145.6326,
+      "silhouette": 0.3125,
+      "davies_bouldin": 0.9839
+    },
+    {
+      "k": 8,
+      "inertia": 2862.0012,
+      "silhouette": 0.2955,
+      "davies_bouldin": 0.9997
+    }
+  ],
+  "segments": [
+    {
+      "segment": "Champions",
+      "customers": 1186,
+      "recency_median": 17.0,
+      "frequency_median": 13.0,
+      "monetary_median": 4825.965,
+      "monetary_total": 12012353.71,
+      "customer_share": 0.2034,
+      "revenue_share": 0.7363
+    },
+    {
+      "segment": "At Risk",
+      "customers": 1440,
+      "recency_median": 184.5,
+      "frequency_median": 4.0,
+      "monetary_median": 1432.425,
+      "monetary_total": 2661251.57,
+      "customer_share": 0.2469,
+      "revenue_share": 0.1631
+    },
+    {
+      "segment": "New / Promising",
+      "customers": 1255,
+      "recency_median": 24.0,
+      "frequency_median": 3.0,
+      "monetary_median": 706.02,
+      "monetary_total": 1032679.5,
+      "customer_share": 0.2152,
+      "revenue_share": 0.0633
+    },
+    {
+      "segment": "Lost / Hibernating",
+      "customers": 1951,
+      "recency_median": 402.0,
+      "frequency_median": 1.0,
+      "monetary_median": 266.45,
+      "monetary_total": 608956.55,
+      "customer_share": 0.3345,
+      "revenue_share": 0.0373
+    }
+  ]
+}
