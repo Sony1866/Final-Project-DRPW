@@ -1,15 +1,15 @@
 # Pipeline Health Report
 
-- Generated: 2026-12-03T09:23:32 UTC (run `manual__2026-12-03T00_00_00_00_00`)
+- Generated: 2026-12-03T09:40:39 UTC (run `manual__20261203T094038_5a7f42`)
 - Status: **HEALTHY**
-- Freshness: 0.0 h since last successful load (SLA 26 h)
+- Freshness: 0.29 h since last successful load (SLA 26 h)
 - Warehouse: 1,027,015 fact rows in 25 monthly partitions; layer reconciliation OK
 
 ## Recent runs
 
 | run_id | started | tasks | failed | status |
 |---|---|---|---|---|
-| manual__2026-12-03T00_00_00_00_00 | 2026-12-03T09:23:13 | 9 | 0 | success |
+| manual__2026-12-03T00_00_00_00_00 | 2026-12-03T09:23:13 | 10 | 0 | success |
 | demo_recovery_run | 2026-12-03T09:22:30 | 10 | 0 | success |
 | demo_failure_run | 2026-12-03T09:22:22 | 3 | 1 | failed |
 | manual__20261203T091707_62fe16 | 2026-12-03T09:17:07 | 1 | 0 | success |
@@ -23,7 +23,7 @@
 |---|---|
 | build_marts | 0.53 |
 | eda_report | 1.95 |
-| health_report | 0.07 |
+| health_report | 0.09 |
 | ingest_fx | 0.02 |
 | ingest_retail | 7.08 |
 | load_warehouse | 0.27 |

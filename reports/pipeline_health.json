@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-03T09:23:32",
-  "run_id": "manual__2026-12-03T00_00_00_00_00",
+  "generated_at": "2026-12-03T09:40:39",
+  "run_id": "manual__20261203T094038_5a7f42",
   "status": "healthy",
   "issues": [],
-  "freshness_hours": 0.0,
+  "freshness_hours": 0.29,
   "runs": [
     {
       "run_id": "manual__2026-12-03T00_00_00_00_00",
       "started": "2026-12-03T09:23:13.004",
-      "ended": "2026-12-03T09:23:32.142",
-      "tasks": 9,
+      "ended": "2026-12-03T09:23:32.371",
+      "tasks": 10,
       "failed": 0,
       "status": "success"
     },
@@ -65,7 +65,7 @@
   "task_durations_last_success": {
     "build_marts": 0.53,
     "eda_report": 1.95,
-    "health_report": 0.07,
+    "health_report": 0.09,
     "ingest_fx": 0.02,
     "ingest_retail": 7.08,
     "load_warehouse": 0.27,

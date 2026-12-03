@@ -177,7 +177,7 @@ DAG `online_retail_pipeline` (`dags/online_retail_pipeline.py`) terdiri dari 12 
 - **Keandalan**: `retries=2` dengan *exponential backoff*, `execution_timeout` 30 menit, serta `on_retry_callback` dan `on_failure_callback` yang mengirim alert.
 - **Idempoten**: setiap task aman dijalankan ulang (overwrite partisi atomik, delete+insert, upsert, `CREATE OR REPLACE`). Watermark `loaded_until` hanya bergerak setelah load berhasil. DuckDB hanya mengizinkan satu penulis, sehingga koneksi menunggu *file lock* dengan backoff agar task paralel tidak saling menggagalkan.
 
-**Bukti eksekusi.** Perintah `airflow dags test online_retail_pipeline` menghasilkan status SUCCESS untuk ke-12 task dan `DagRun Finished … state=success` (log lengkap di `reports/airflow_dags_test.log`). Selain itu pipeline telah dijalankan 7 kali (incremental, re-run, demo kegagalan, dan pemulihan) dan seluruhnya tercatat di `audit.task_runs`.
+**Bukti eksekusi.** Perintah `airflow dags test online_retail_pipeline` menghasilkan status SUCCESS untuk ke-12 task dan `DagRun Finished … state=success` (log lengkap di `reports/airflow_dags_test.log`). Selain itu pipeline telah dijalankan 8 kali (incremental, re-run, demo kegagalan, dan pemulihan) dan seluruhnya tercatat di `audit.task_runs`.
 
 ```
 INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=ingest_retail ...

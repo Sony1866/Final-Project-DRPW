@@ -75,10 +75,11 @@ def collect() -> dict[str, str]:
 
     with connect(read_only=True) as con:
         q = lambda sql: con.execute(sql).fetchone()[0]  # noqa: E731
-        latest = """(invoice_month, layer, recorded_at) IN (SELECT invoice_month, layer, max(recorded_at)
-                      FROM audit.layer_counts GROUP BY 1, 2)"""
+        # latest count per (month, layer); correlated subquery works on DuckDB 1.x and 2.x
+        latest = """lc.recorded_at = (SELECT max(l2.recorded_at) FROM audit.layer_counts l2
+                      WHERE l2.invoice_month = lc.invoice_month AND l2.layer = lc.layer)"""
         layers = dict(
-            con.execute(f"SELECT layer, sum(row_count) FROM audit.layer_counts WHERE {latest} GROUP BY 1").fetchall()
+            con.execute(f"SELECT layer, sum(row_count) FROM audit.layer_counts lc WHERE {latest} GROUP BY 1").fetchall()
         )
         v["raw_rows"] = fmt_int(layers["raw"])
         v["quarantine_rows"] = fmt_int(layers["quarantine"])
@@ -95,14 +96,15 @@ def collect() -> dict[str, str]:
         rej = con.execute(
             f"""SELECT invoice_month, max(CASE WHEN layer='quarantine' THEN row_count END)::DOUBLE
                        / max(CASE WHEN layer='raw' THEN row_count END)
-                FROM audit.layer_counts WHERE {latest} GROUP BY 1 ORDER BY 2 DESC LIMIT 1"""
+                FROM audit.layer_counts lc WHERE {latest} GROUP BY 1 ORDER BY 2 DESC LIMIT 1"""
         ).fetchone()
         v["max_month_reject"] = f"{pct(rej[1], 2)} ({rej[0]})"
 
         dq = con.execute(
-            """SELECT rule, severity, sum(failed) FROM audit.dq_results
-               WHERE layer='validated' AND (batch, checked_at) IN
-                     (SELECT batch, max(checked_at) FROM audit.dq_results WHERE layer='validated' GROUP BY 1)
+            """SELECT d.rule, d.severity, sum(d.failed) FROM audit.dq_results d
+               JOIN (SELECT batch, max(checked_at) AS checked_at FROM audit.dq_results
+                     WHERE layer='validated' GROUP BY 1) l USING (batch, checked_at)
+               WHERE d.layer='validated'
                GROUP BY 1, 2 ORDER BY 3 DESC, 1"""
         ).fetchall()
         named = [r for r in dq if not r[0].startswith(("type_", "required_"))]

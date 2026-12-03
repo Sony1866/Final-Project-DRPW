@@ -58,10 +58,11 @@ def build_health_report(run_id: str) -> dict:
     with connect() as con:
         tasks = con.execute("SELECT * FROM audit.task_runs ORDER BY started_at DESC LIMIT 500").df()
         dq = con.execute(
-            """SELECT layer, rule, severity, sum(failed) AS failed, sum(total) AS total
-               FROM audit.dq_results
-               WHERE (layer, batch, checked_at) IN (
-                   SELECT layer, batch, max(checked_at) FROM audit.dq_results GROUP BY 1, 2)
+            # latest result per (layer, batch); a JOIN instead of a row-value IN keeps DuckDB 1.x compatible
+            """SELECT d.layer, d.rule, d.severity, sum(d.failed) AS failed, sum(d.total) AS total
+               FROM audit.dq_results d
+               JOIN (SELECT layer, batch, max(checked_at) AS checked_at
+                     FROM audit.dq_results GROUP BY 1, 2) l USING (layer, batch, checked_at)
                GROUP BY 1, 2, 3 ORDER BY 1, 2"""
         ).df()
         counts = con.execute("SELECT * FROM audit.layer_counts").df()

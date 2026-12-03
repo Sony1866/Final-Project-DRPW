@@ -1,0 +1,78 @@
+2026-12-03 09:39:57,176 INFO [pipeline.pipeline] pipeline run manual__20261203T093957_09785b started
+2026-12-03 09:39:57,176 INFO [pipeline.audit] task=ingest_retail run_id=manual__20261203T093957_09785b started
+2026-12-03 09:39:59,105 INFO [pipeline.ingestion.retail] raw partitions written: ['2009-12', '2010-01', '2010-02', '2010-03', '2010-04', '2010-05', '2010-06', '2010-07', '2010-08', '2010-09', '2010-10', '2010-11', '2010-12', '2011-01', '2011-02', '2011-03', '2011-04', '2011-05', '2011-06', '2011-07', '2011-08', '2011-09', '2011-10', '2011-11', '2011-12'] (rows=21454)
+2026-12-03 09:39:59,283 INFO [pipeline.audit] task=ingest_retail run_id=manual__20261203T093957_09785b success in 2.1s metrics={"source": "local-sample", "source_sha256": "0e2d3906cbd27fe6", "months_written": ["2009-12", "2010-01", "2010-02", "2010-03", "2010-04", "2010-05", "2010-06", "2010-07", "2010-08", "2010-09", "2010-10", "2010-11", "2010-12", "2011-01", "2011-02", "2011-03", "2011-04", "2011-05", "2011-06", "2011-07", "2011-08", "2011-09", "2011-10", "2011-11", "2011-12"], "rows_written": 21454, "raw_partitions_to
+2026-12-03 09:39:59,284 INFO [pipeline.audit] task=ingest_fx run_id=manual__20261203T093957_09785b started
+2026-12-03 09:39:59,304 INFO [pipeline.ingestion.fx] fx ingestion: 0 pages, 1116 new rows
+2026-12-03 09:39:59,391 INFO [pipeline.audit] task=ingest_fx run_id=manual__20261203T093957_09785b success in 0.1s metrics={"pages": 0, "rows_new": 1116, "rows_total": 1116, "last_date": "2011-12-31"}
+2026-12-03 09:39:59,392 INFO [pipeline.audit] task=validate run_id=manual__20261203T093957_09785b started
+2026-12-03 09:40:00,027 INFO [pipeline.validation] validated 2009-12: 939 valid / 7 quarantined (0.74%)
+2026-12-03 09:40:00,571 INFO [pipeline.validation] validated 2010-01: 630 valid / 3 quarantined (0.47%)
+2026-12-03 09:40:01,083 INFO [pipeline.validation] validated 2010-02: 575 valid / 23 quarantined (3.85%)
+2026-12-03 09:40:01,706 INFO [pipeline.validation] validated 2010-03: 829 valid / 6 quarantined (0.72%)
+2026-12-03 09:40:02,226 INFO [pipeline.validation] validated 2010-04: 680 valid / 4 quarantined (0.58%)
+2026-12-03 09:40:02,771 INFO [pipeline.validation] validated 2010-05: 690 valid / 21 quarantined (2.95%)
+2026-12-03 09:40:03,318 INFO [pipeline.validation] validated 2010-06: 795 valid / 6 quarantined (0.75%)
+2026-12-03 09:40:03,861 INFO [pipeline.validation] validated 2010-07: 666 valid / 3 quarantined (0.45%)
+2026-12-03 09:40:04,424 INFO [pipeline.validation] validated 2010-08: 657 valid / 12 quarantined (1.79%)
+2026-12-03 09:40:04,975 INFO [pipeline.validation] validated 2010-09: 839 valid / 3 quarantined (0.36%)
+2026-12-03 09:40:05,549 INFO [pipeline.validation] validated 2010-10: 1177 valid / 10 quarantined (0.84%)
+2026-12-03 09:40:06,098 INFO [pipeline.validation] validated 2010-11: 1552 valid / 12 quarantined (0.77%)
+2026-12-03 09:40:06,711 INFO [pipeline.validation] validated 2010-12: 1292 valid / 11 quarantined (0.84%)
+2026-12-03 09:40:07,256 INFO [pipeline.validation] validated 2011-01: 701 valid / 4 quarantined (0.57%)
+2026-12-03 09:40:07,788 INFO [pipeline.validation] validated 2011-02: 549 valid / 5 quarantined (0.90%)
+2026-12-03 09:40:08,350 INFO [pipeline.validation] validated 2011-03: 730 valid / 10 quarantined (1.35%)
+2026-12-03 09:40:08,872 INFO [pipeline.validation] validated 2011-04: 592 valid / 11 quarantined (1.82%)
+2026-12-03 09:40:09,421 INFO [pipeline.validation] validated 2011-05: 736 valid / 6 quarantined (0.81%)
+2026-12-03 09:40:09,964 INFO [pipeline.validation] validated 2011-06: 732 valid / 6 quarantined (0.81%)
+2026-12-03 09:40:10,492 INFO [pipeline.validation] validated 2011-07: 785 valid / 6 quarantined (0.76%)
+2026-12-03 09:40:11,061 INFO [pipeline.validation] validated 2011-08: 702 valid / 8 quarantined (1.13%)
+2026-12-03 09:40:11,662 INFO [pipeline.validation] validated 2011-09: 1002 valid / 3 quarantined (0.30%)
+2026-12-03 09:40:12,235 INFO [pipeline.validation] validated 2011-10: 1211 valid / 5 quarantined (0.41%)
+2026-12-03 09:40:12,811 INFO [pipeline.validation] validated 2011-11: 1692 valid / 3 quarantined (0.18%)
+2026-12-03 09:40:13,339 INFO [pipeline.validation] validated 2011-12: 509 valid / 4 quarantined (0.78%)
+2026-12-03 09:40:13,403 INFO [pipeline.audit] task=validate run_id=manual__20261203T093957_09785b success in 14.0s metrics={"months": ["2009-12", "2010-01", "2010-02", "2010-03", "2010-04", "2010-05", "2010-06", "2010-07", "2010-08", "2010-09", "2010-10", "2010-11", "2010-12", "2011-01", "2011-02", "2011-03", "2011-04", "2011-05", "2011-06", "2011-07", "2011-08", "2011-09", "2011-10", "2011-11", "2011-12"], "rows_in": 21454, "rows_valid": 21262, "rows_quarantined": 192, "reject_reasons": {"price_positive": 191, "negat
+2026-12-03 09:40:13,404 INFO [pipeline.audit] task=transform run_id=manual__20261203T093957_09785b started
+2026-12-03 09:40:13,635 INFO [pipeline.transformation] transformed 2009-12: 920 rows, {'duplicates_removed': 19, 'cancellations': 27, 'non_product_lines': 2, 'outliers': 0, 'missing_customer': 245}
+2026-12-03 09:40:13,802 INFO [pipeline.transformation] transformed 2010-01: 630 rows, {'duplicates_removed': 0, 'cancellations': 6, 'non_product_lines': 3, 'outliers': 0, 'missing_customer': 186}
+2026-12-03 09:40:13,981 INFO [pipeline.transformation] transformed 2010-02: 574 rows, {'duplicates_removed': 1, 'cancellations': 16, 'non_product_lines': 1, 'outliers': 0, 'missing_customer': 97}
+2026-12-03 09:40:14,173 INFO [pipeline.transformation] transformed 2010-03: 829 rows, {'duplicates_removed': 0, 'cancellations': 19, 'non_product_lines': 5, 'outliers': 0, 'missing_customer': 162}
+2026-12-03 09:40:14,335 INFO [pipeline.transformation] transformed 2010-04: 680 rows, {'duplicates_removed': 0, 'cancellations': 12, 'non_product_lines': 2, 'outliers': 0, 'missing_customer': 130}
+2026-12-03 09:40:14,500 INFO [pipeline.transformation] transformed 2010-05: 690 rows, {'duplicates_removed': 0, 'cancellations': 16, 'non_product_lines': 6, 'outliers': 0, 'missing_customer': 80}
+2026-12-03 09:40:14,683 INFO [pipeline.transformation] transformed 2010-06: 795 rows, {'duplicates_removed': 0, 'cancellations': 17, 'non_product_lines': 7, 'outliers': 0, 'missing_customer': 141}
+2026-12-03 09:40:14,882 INFO [pipeline.transformation] transformed 2010-07: 666 rows, {'duplicates_removed': 0, 'cancellations': 18, 'non_product_lines': 3, 'outliers': 0, 'missing_customer': 113}
+2026-12-03 09:40:15,066 INFO [pipeline.transformation] transformed 2010-08: 657 rows, {'duplicates_removed': 0, 'cancellations': 12, 'non_product_lines': 3, 'outliers': 0, 'missing_customer': 129}
+2026-12-03 09:40:15,262 INFO [pipeline.transformation] transformed 2010-09: 839 rows, {'duplicates_removed': 0, 'cancellations': 13, 'non_product_lines': 6, 'outliers': 0, 'missing_customer': 149}
+2026-12-03 09:40:15,471 INFO [pipeline.transformation] transformed 2010-10: 1177 rows, {'duplicates_removed': 0, 'cancellations': 23, 'non_product_lines': 4, 'outliers': 0, 'missing_customer': 177}
+2026-12-03 09:40:15,686 INFO [pipeline.transformation] transformed 2010-11: 1551 rows, {'duplicates_removed': 1, 'cancellations': 30, 'non_product_lines': 7, 'outliers': 1, 'missing_customer': 319}
+2026-12-03 09:40:15,904 INFO [pipeline.transformation] transformed 2010-12: 1282 rows, {'duplicates_removed': 10, 'cancellations': 16, 'non_product_lines': 5, 'outliers': 1, 'missing_customer': 474}
+2026-12-03 09:40:16,082 INFO [pipeline.transformation] transformed 2011-01: 700 rows, {'duplicates_removed': 1, 'cancellations': 15, 'non_product_lines': 6, 'outliers': 0, 'missing_customer': 265}
+2026-12-03 09:40:16,269 INFO [pipeline.transformation] transformed 2011-02: 549 rows, {'duplicates_removed': 0, 'cancellations': 18, 'non_product_lines': 1, 'outliers': 0, 'missing_customer': 152}
+2026-12-03 09:40:16,475 INFO [pipeline.transformation] transformed 2011-03: 730 rows, {'duplicates_removed': 0, 'cancellations': 14, 'non_product_lines': 6, 'outliers': 0, 'missing_customer': 162}
+2026-12-03 09:40:16,716 INFO [pipeline.transformation] transformed 2011-04: 592 rows, {'duplicates_removed': 0, 'cancellations': 11, 'non_product_lines': 3, 'outliers': 0, 'missing_customer': 125}
+2026-12-03 09:40:16,914 INFO [pipeline.transformation] transformed 2011-05: 736 rows, {'duplicates_removed': 0, 'cancellations': 13, 'non_product_lines': 3, 'outliers': 0, 'missing_customer': 168}
+2026-12-03 09:40:17,114 INFO [pipeline.transformation] transformed 2011-06: 731 rows, {'duplicates_removed': 1, 'cancellations': 14, 'non_product_lines': 5, 'outliers': 0, 'missing_customer': 174}
+2026-12-03 09:40:17,335 INFO [pipeline.transformation] transformed 2011-07: 784 rows, {'duplicates_removed': 1, 'cancellations': 13, 'non_product_lines': 4, 'outliers': 0, 'missing_customer': 248}
+2026-12-03 09:40:17,552 INFO [pipeline.transformation] transformed 2011-08: 702 rows, {'duplicates_removed': 0, 'cancellations': 18, 'non_product_lines': 3, 'outliers': 0, 'missing_customer': 139}
+2026-12-03 09:40:17,845 INFO [pipeline.transformation] transformed 2011-09: 1002 rows, {'duplicates_removed': 0, 'cancellations': 11, 'non_product_lines': 4, 'outliers': 0, 'missing_customer': 185}
+2026-12-03 09:40:18,118 INFO [pipeline.transformation] transformed 2011-10: 1211 rows, {'duplicates_removed': 0, 'cancellations': 26, 'non_product_lines': 8, 'outliers': 0, 'missing_customer': 191}
+2026-12-03 09:40:18,359 INFO [pipeline.transformation] transformed 2011-11: 1691 rows, {'duplicates_removed': 1, 'cancellations': 12, 'non_product_lines': 7, 'outliers': 0, 'missing_customer': 388}
+2026-12-03 09:40:18,549 INFO [pipeline.transformation] transformed 2011-12: 509 rows, {'duplicates_removed': 0, 'cancellations': 7, 'non_product_lines': 1, 'outliers': 1, 'missing_customer': 170}
+2026-12-03 09:40:18,623 INFO [pipeline.audit] task=transform run_id=manual__20261203T093957_09785b success in 5.2s metrics={"months": ["2009-12", "2010-01", "2010-02", "2010-03", "2010-04", "2010-05", "2010-06", "2010-07", "2010-08", "2010-09", "2010-10", "2010-11", "2010-12", "2011-01", "2011-02", "2011-03", "2011-04", "2011-05", "2011-06", "2011-07", "2011-08", "2011-09", "2011-10", "2011-11", "2011-12"], "rows_out": 21227, "duplicates_removed": 35, "cancellations": 397, "non_product_lines": 105, "outliers": 3, "mis
+2026-12-03 09:40:18,623 INFO [pipeline.audit] task=load_warehouse run_id=manual__20261203T093957_09785b started
+2026-12-03 09:40:23,144 INFO [pipeline.warehouse] warehouse load: staged=21227 fact=21227 dims={'dim_date': 761, 'dim_country': 39, 'dim_product': 3303, 'dim_customer': 3693}
+2026-12-03 09:40:23,271 INFO [pipeline.audit] task=load_warehouse run_id=manual__20261203T093957_09785b success in 4.6s metrics={"months": ["2009-12", "2010-01", "2010-02", "2010-03", "2010-04", "2010-05", "2010-06", "2010-07", "2010-08", "2010-09", "2010-10", "2010-11", "2010-12", "2011-01", "2011-02", "2011-03", "2011-04", "2011-05", "2011-06", "2011-07", "2011-08", "2011-09", "2011-10", "2011-11", "2011-12"], "staged_rows": 21227, "fact_rows_loaded": 21227, "dim_date": 761, "dim_country": 39, "dim_product": 3303, "dim_c
+2026-12-03 09:40:23,272 INFO [pipeline.audit] task=warehouse_checks run_id=manual__20261203T093957_09785b started
+2026-12-03 09:40:23,607 INFO [pipeline.audit] task=warehouse_checks run_id=manual__20261203T093957_09785b success in 0.3s metrics={"checks": 12, "failed": 0, "fact_rows": 21227}
+2026-12-03 09:40:23,607 INFO [pipeline.audit] task=build_marts run_id=manual__20261203T093957_09785b started
+2026-12-03 09:40:23,936 INFO [pipeline.audit] task=build_marts run_id=manual__20261203T093957_09785b success in 0.3s metrics={"monthly_sales": 25, "country_sales": 39, "product_sales": 3294}
+2026-12-03 09:40:23,937 INFO [pipeline.audit] task=segmentation run_id=manual__20261203T093957_09785b started
+2026-12-03 09:40:31,100 INFO [pipeline.analytics.segmentation] segmentation: k=4 silhouette=0.355 ARI=0.892
+2026-12-03 09:40:31,204 INFO [pipeline.audit] task=segmentation run_id=manual__20261203T093957_09785b success in 7.3s metrics={"customers_scored": 3629, "k": 4, "silhouette": 0.355, "davies_bouldin": 0.9741, "bootstrap_ari": 0.8921}
+2026-12-03 09:40:31,204 INFO [pipeline.audit] task=eda_report run_id=manual__20261203T093957_09785b started
+2026-12-03 09:40:32,928 INFO [pipeline.analytics.eda] EDA written: 25 months, total net revenue £413684
+2026-12-03 09:40:33,073 INFO [pipeline.audit] task=eda_report run_id=manual__20261203T093957_09785b success in 1.9s metrics={"months": 25, "net_revenue_gbp_total": 413684.16, "orders_total": 12356, "peak_month": "2011-11"}
+2026-12-03 09:40:33,073 INFO [pipeline.audit] task=health_report run_id=manual__20261203T093957_09785b started
+2026-12-03 09:40:33,152 INFO [pipeline.monitoring] health: healthy []
+2026-12-03 09:40:33,296 INFO [pipeline.audit] task=health_report run_id=manual__20261203T093957_09785b success in 0.2s metrics={"status": "healthy", "issues": [], "fact_rows": 21227}
+2026-12-03 09:40:33,296 INFO [pipeline.pipeline] pipeline run manual__20261203T093957_09785b finished successfully
