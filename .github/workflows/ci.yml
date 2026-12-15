@@ -84,4 +84,12 @@ jobs:
         run: |
           REPO="ghcr.io/${GITHUB_REPOSITORY,,}"
           docker build -t "$REPO:${GITHUB_SHA::7}" -t "$REPO:latest" .
-          docker push --all-tags "$REPO"
+          # one tag at a time, with retries: ghcr.io can answer "denied" while it is still
+          # creating the package on the very first push
+          for tag in "${GITHUB_SHA::7}" latest; do
+            for attempt in 1 2 3; do
+              if docker push "$REPO:$tag"; then break; fi
+              if [ "$attempt" = 3 ]; then exit 1; fi
+              sleep 15
+            done
+          done
