@@ -1,78 +1,189 @@
-2026-12-03 09:39:57,176 INFO [pipeline.pipeline] pipeline run manual__20261203T093957_09785b started
-2026-12-03 09:39:57,176 INFO [pipeline.audit] task=ingest_retail run_id=manual__20261203T093957_09785b started
-2026-12-03 09:39:59,105 INFO [pipeline.ingestion.retail] raw partitions written: ['2009-12', '2010-01', '2010-02', '2010-03', '2010-04', '2010-05', '2010-06', '2010-07', '2010-08', '2010-09', '2010-10', '2010-11', '2010-12', '2011-01', '2011-02', '2011-03', '2011-04', '2011-05', '2011-06', '2011-07', '2011-08', '2011-09', '2011-10', '2011-11', '2011-12'] (rows=21454)
-2026-12-03 09:39:59,283 INFO [pipeline.audit] task=ingest_retail run_id=manual__20261203T093957_09785b success in 2.1s metrics={"source": "local-sample", "source_sha256": "0e2d3906cbd27fe6", "months_written": ["2009-12", "2010-01", "2010-02", "2010-03", "2010-04", "2010-05", "2010-06", "2010-07", "2010-08", "2010-09", "2010-10", "2010-11", "2010-12", "2011-01", "2011-02", "2011-03", "2011-04", "2011-05", "2011-06", "2011-07", "2011-08", "2011-09", "2011-10", "2011-11", "2011-12"], "rows_written": 21454, "raw_partitions_to
-2026-12-03 09:39:59,284 INFO [pipeline.audit] task=ingest_fx run_id=manual__20261203T093957_09785b started
-2026-12-03 09:39:59,304 INFO [pipeline.ingestion.fx] fx ingestion: 0 pages, 1116 new rows
-2026-12-03 09:39:59,391 INFO [pipeline.audit] task=ingest_fx run_id=manual__20261203T093957_09785b success in 0.1s metrics={"pages": 0, "rows_new": 1116, "rows_total": 1116, "last_date": "2011-12-31"}
-2026-12-03 09:39:59,392 INFO [pipeline.audit] task=validate run_id=manual__20261203T093957_09785b started
-2026-12-03 09:40:00,027 INFO [pipeline.validation] validated 2009-12: 939 valid / 7 quarantined (0.74%)
-2026-12-03 09:40:00,571 INFO [pipeline.validation] validated 2010-01: 630 valid / 3 quarantined (0.47%)
-2026-12-03 09:40:01,083 INFO [pipeline.validation] validated 2010-02: 575 valid / 23 quarantined (3.85%)
-2026-12-03 09:40:01,706 INFO [pipeline.validation] validated 2010-03: 829 valid / 6 quarantined (0.72%)
-2026-12-03 09:40:02,226 INFO [pipeline.validation] validated 2010-04: 680 valid / 4 quarantined (0.58%)
-2026-12-03 09:40:02,771 INFO [pipeline.validation] validated 2010-05: 690 valid / 21 quarantined (2.95%)
-2026-12-03 09:40:03,318 INFO [pipeline.validation] validated 2010-06: 795 valid / 6 quarantined (0.75%)
-2026-12-03 09:40:03,861 INFO [pipeline.validation] validated 2010-07: 666 valid / 3 quarantined (0.45%)
-2026-12-03 09:40:04,424 INFO [pipeline.validation] validated 2010-08: 657 valid / 12 quarantined (1.79%)
-2026-12-03 09:40:04,975 INFO [pipeline.validation] validated 2010-09: 839 valid / 3 quarantined (0.36%)
-2026-12-03 09:40:05,549 INFO [pipeline.validation] validated 2010-10: 1177 valid / 10 quarantined (0.84%)
-2026-12-03 09:40:06,098 INFO [pipeline.validation] validated 2010-11: 1552 valid / 12 quarantined (0.77%)
-2026-12-03 09:40:06,711 INFO [pipeline.validation] validated 2010-12: 1292 valid / 11 quarantined (0.84%)
-2026-12-03 09:40:07,256 INFO [pipeline.validation] validated 2011-01: 701 valid / 4 quarantined (0.57%)
-2026-12-03 09:40:07,788 INFO [pipeline.validation] validated 2011-02: 549 valid / 5 quarantined (0.90%)
-2026-12-03 09:40:08,350 INFO [pipeline.validation] validated 2011-03: 730 valid / 10 quarantined (1.35%)
-2026-12-03 09:40:08,872 INFO [pipeline.validation] validated 2011-04: 592 valid / 11 quarantined (1.82%)
-2026-12-03 09:40:09,421 INFO [pipeline.validation] validated 2011-05: 736 valid / 6 quarantined (0.81%)
-2026-12-03 09:40:09,964 INFO [pipeline.validation] validated 2011-06: 732 valid / 6 quarantined (0.81%)
-2026-12-03 09:40:10,492 INFO [pipeline.validation] validated 2011-07: 785 valid / 6 quarantined (0.76%)
-2026-12-03 09:40:11,061 INFO [pipeline.validation] validated 2011-08: 702 valid / 8 quarantined (1.13%)
-2026-12-03 09:40:11,662 INFO [pipeline.validation] validated 2011-09: 1002 valid / 3 quarantined (0.30%)
-2026-12-03 09:40:12,235 INFO [pipeline.validation] validated 2011-10: 1211 valid / 5 quarantined (0.41%)
-2026-12-03 09:40:12,811 INFO [pipeline.validation] validated 2011-11: 1692 valid / 3 quarantined (0.18%)
-2026-12-03 09:40:13,339 INFO [pipeline.validation] validated 2011-12: 509 valid / 4 quarantined (0.78%)
-2026-12-03 09:40:13,403 INFO [pipeline.audit] task=validate run_id=manual__20261203T093957_09785b success in 14.0s metrics={"months": ["2009-12", "2010-01", "2010-02", "2010-03", "2010-04", "2010-05", "2010-06", "2010-07", "2010-08", "2010-09", "2010-10", "2010-11", "2010-12", "2011-01", "2011-02", "2011-03", "2011-04", "2011-05", "2011-06", "2011-07", "2011-08", "2011-09", "2011-10", "2011-11", "2011-12"], "rows_in": 21454, "rows_valid": 21262, "rows_quarantined": 192, "reject_reasons": {"price_positive": 191, "negat
-2026-12-03 09:40:13,404 INFO [pipeline.audit] task=transform run_id=manual__20261203T093957_09785b started
-2026-12-03 09:40:13,635 INFO [pipeline.transformation] transformed 2009-12: 920 rows, {'duplicates_removed': 19, 'cancellations': 27, 'non_product_lines': 2, 'outliers': 0, 'missing_customer': 245}
-2026-12-03 09:40:13,802 INFO [pipeline.transformation] transformed 2010-01: 630 rows, {'duplicates_removed': 0, 'cancellations': 6, 'non_product_lines': 3, 'outliers': 0, 'missing_customer': 186}
-2026-12-03 09:40:13,981 INFO [pipeline.transformation] transformed 2010-02: 574 rows, {'duplicates_removed': 1, 'cancellations': 16, 'non_product_lines': 1, 'outliers': 0, 'missing_customer': 97}
-2026-12-03 09:40:14,173 INFO [pipeline.transformation] transformed 2010-03: 829 rows, {'duplicates_removed': 0, 'cancellations': 19, 'non_product_lines': 5, 'outliers': 0, 'missing_customer': 162}
-2026-12-03 09:40:14,335 INFO [pipeline.transformation] transformed 2010-04: 680 rows, {'duplicates_removed': 0, 'cancellations': 12, 'non_product_lines': 2, 'outliers': 0, 'missing_customer': 130}
-2026-12-03 09:40:14,500 INFO [pipeline.transformation] transformed 2010-05: 690 rows, {'duplicates_removed': 0, 'cancellations': 16, 'non_product_lines': 6, 'outliers': 0, 'missing_customer': 80}
-2026-12-03 09:40:14,683 INFO [pipeline.transformation] transformed 2010-06: 795 rows, {'duplicates_removed': 0, 'cancellations': 17, 'non_product_lines': 7, 'outliers': 0, 'missing_customer': 141}
-2026-12-03 09:40:14,882 INFO [pipeline.transformation] transformed 2010-07: 666 rows, {'duplicates_removed': 0, 'cancellations': 18, 'non_product_lines': 3, 'outliers': 0, 'missing_customer': 113}
-2026-12-03 09:40:15,066 INFO [pipeline.transformation] transformed 2010-08: 657 rows, {'duplicates_removed': 0, 'cancellations': 12, 'non_product_lines': 3, 'outliers': 0, 'missing_customer': 129}
-2026-12-03 09:40:15,262 INFO [pipeline.transformation] transformed 2010-09: 839 rows, {'duplicates_removed': 0, 'cancellations': 13, 'non_product_lines': 6, 'outliers': 0, 'missing_customer': 149}
-2026-12-03 09:40:15,471 INFO [pipeline.transformation] transformed 2010-10: 1177 rows, {'duplicates_removed': 0, 'cancellations': 23, 'non_product_lines': 4, 'outliers': 0, 'missing_customer': 177}
-2026-12-03 09:40:15,686 INFO [pipeline.transformation] transformed 2010-11: 1551 rows, {'duplicates_removed': 1, 'cancellations': 30, 'non_product_lines': 7, 'outliers': 1, 'missing_customer': 319}
-2026-12-03 09:40:15,904 INFO [pipeline.transformation] transformed 2010-12: 1282 rows, {'duplicates_removed': 10, 'cancellations': 16, 'non_product_lines': 5, 'outliers': 1, 'missing_customer': 474}
-2026-12-03 09:40:16,082 INFO [pipeline.transformation] transformed 2011-01: 700 rows, {'duplicates_removed': 1, 'cancellations': 15, 'non_product_lines': 6, 'outliers': 0, 'missing_customer': 265}
-2026-12-03 09:40:16,269 INFO [pipeline.transformation] transformed 2011-02: 549 rows, {'duplicates_removed': 0, 'cancellations': 18, 'non_product_lines': 1, 'outliers': 0, 'missing_customer': 152}
-2026-12-03 09:40:16,475 INFO [pipeline.transformation] transformed 2011-03: 730 rows, {'duplicates_removed': 0, 'cancellations': 14, 'non_product_lines': 6, 'outliers': 0, 'missing_customer': 162}
-2026-12-03 09:40:16,716 INFO [pipeline.transformation] transformed 2011-04: 592 rows, {'duplicates_removed': 0, 'cancellations': 11, 'non_product_lines': 3, 'outliers': 0, 'missing_customer': 125}
-2026-12-03 09:40:16,914 INFO [pipeline.transformation] transformed 2011-05: 736 rows, {'duplicates_removed': 0, 'cancellations': 13, 'non_product_lines': 3, 'outliers': 0, 'missing_customer': 168}
-2026-12-03 09:40:17,114 INFO [pipeline.transformation] transformed 2011-06: 731 rows, {'duplicates_removed': 1, 'cancellations': 14, 'non_product_lines': 5, 'outliers': 0, 'missing_customer': 174}
-2026-12-03 09:40:17,335 INFO [pipeline.transformation] transformed 2011-07: 784 rows, {'duplicates_removed': 1, 'cancellations': 13, 'non_product_lines': 4, 'outliers': 0, 'missing_customer': 248}
-2026-12-03 09:40:17,552 INFO [pipeline.transformation] transformed 2011-08: 702 rows, {'duplicates_removed': 0, 'cancellations': 18, 'non_product_lines': 3, 'outliers': 0, 'missing_customer': 139}
-2026-12-03 09:40:17,845 INFO [pipeline.transformation] transformed 2011-09: 1002 rows, {'duplicates_removed': 0, 'cancellations': 11, 'non_product_lines': 4, 'outliers': 0, 'missing_customer': 185}
-2026-12-03 09:40:18,118 INFO [pipeline.transformation] transformed 2011-10: 1211 rows, {'duplicates_removed': 0, 'cancellations': 26, 'non_product_lines': 8, 'outliers': 0, 'missing_customer': 191}
-2026-12-03 09:40:18,359 INFO [pipeline.transformation] transformed 2011-11: 1691 rows, {'duplicates_removed': 1, 'cancellations': 12, 'non_product_lines': 7, 'outliers': 0, 'missing_customer': 388}
-2026-12-03 09:40:18,549 INFO [pipeline.transformation] transformed 2011-12: 509 rows, {'duplicates_removed': 0, 'cancellations': 7, 'non_product_lines': 1, 'outliers': 1, 'missing_customer': 170}
-2026-12-03 09:40:18,623 INFO [pipeline.audit] task=transform run_id=manual__20261203T093957_09785b success in 5.2s metrics={"months": ["2009-12", "2010-01", "2010-02", "2010-03", "2010-04", "2010-05", "2010-06", "2010-07", "2010-08", "2010-09", "2010-10", "2010-11", "2010-12", "2011-01", "2011-02", "2011-03", "2011-04", "2011-05", "2011-06", "2011-07", "2011-08", "2011-09", "2011-10", "2011-11", "2011-12"], "rows_out": 21227, "duplicates_removed": 35, "cancellations": 397, "non_product_lines": 105, "outliers": 3, "mis
-2026-12-03 09:40:18,623 INFO [pipeline.audit] task=load_warehouse run_id=manual__20261203T093957_09785b started
-2026-12-03 09:40:23,144 INFO [pipeline.warehouse] warehouse load: staged=21227 fact=21227 dims={'dim_date': 761, 'dim_country': 39, 'dim_product': 3303, 'dim_customer': 3693}
-2026-12-03 09:40:23,271 INFO [pipeline.audit] task=load_warehouse run_id=manual__20261203T093957_09785b success in 4.6s metrics={"months": ["2009-12", "2010-01", "2010-02", "2010-03", "2010-04", "2010-05", "2010-06", "2010-07", "2010-08", "2010-09", "2010-10", "2010-11", "2010-12", "2011-01", "2011-02", "2011-03", "2011-04", "2011-05", "2011-06", "2011-07", "2011-08", "2011-09", "2011-10", "2011-11", "2011-12"], "staged_rows": 21227, "fact_rows_loaded": 21227, "dim_date": 761, "dim_country": 39, "dim_product": 3303, "dim_c
-2026-12-03 09:40:23,272 INFO [pipeline.audit] task=warehouse_checks run_id=manual__20261203T093957_09785b started
-2026-12-03 09:40:23,607 INFO [pipeline.audit] task=warehouse_checks run_id=manual__20261203T093957_09785b success in 0.3s metrics={"checks": 12, "failed": 0, "fact_rows": 21227}
-2026-12-03 09:40:23,607 INFO [pipeline.audit] task=build_marts run_id=manual__20261203T093957_09785b started
-2026-12-03 09:40:23,936 INFO [pipeline.audit] task=build_marts run_id=manual__20261203T093957_09785b success in 0.3s metrics={"monthly_sales": 25, "country_sales": 39, "product_sales": 3294}
-2026-12-03 09:40:23,937 INFO [pipeline.audit] task=segmentation run_id=manual__20261203T093957_09785b started
-2026-12-03 09:40:31,100 INFO [pipeline.analytics.segmentation] segmentation: k=4 silhouette=0.355 ARI=0.892
-2026-12-03 09:40:31,204 INFO [pipeline.audit] task=segmentation run_id=manual__20261203T093957_09785b success in 7.3s metrics={"customers_scored": 3629, "k": 4, "silhouette": 0.355, "davies_bouldin": 0.9741, "bootstrap_ari": 0.8921}
-2026-12-03 09:40:31,204 INFO [pipeline.audit] task=eda_report run_id=manual__20261203T093957_09785b started
-2026-12-03 09:40:32,928 INFO [pipeline.analytics.eda] EDA written: 25 months, total net revenue £413684
-2026-12-03 09:40:33,073 INFO [pipeline.audit] task=eda_report run_id=manual__20261203T093957_09785b success in 1.9s metrics={"months": 25, "net_revenue_gbp_total": 413684.16, "orders_total": 12356, "peak_month": "2011-11"}
-2026-12-03 09:40:33,073 INFO [pipeline.audit] task=health_report run_id=manual__20261203T093957_09785b started
-2026-12-03 09:40:33,152 INFO [pipeline.monitoring] health: healthy []
-2026-12-03 09:40:33,296 INFO [pipeline.audit] task=health_report run_id=manual__20261203T093957_09785b success in 0.2s metrics={"status": "healthy", "issues": [], "fact_rows": 21227}
-2026-12-03 09:40:33,296 INFO [pipeline.pipeline] pipeline run manual__20261203T093957_09785b finished successfully
+2026-12-03 11:45:12,949 INFO [pipeline.pipeline] pipeline run manual__20261203T114512_f07f65 started
+2026-12-03 11:45:12,950 INFO [pipeline.audit] task=ingest_retail run_id=manual__20261203T114512_f07f65 started
+2026-12-03 11:45:17,951 INFO [pipeline.ingestion.retail] raw partitions written: ['2009-12', '2010-01', '2010-02', '2010-03', '2010-04', '2010-05', '2010-06', '2010-07', '2010-08', '2010-09', '2010-10', '2010-11', '2010-12', '2011-01', '2011-02', '2011-03', '2011-04', '2011-05', '2011-06', '2011-07', '2011-08', '2011-09', '2011-10', '2011-11', '2011-12'] (rows=21454)
+2026-12-03 11:45:18,070 INFO [pipeline.audit] task=ingest_retail run_id=manual__20261203T114512_f07f65 success in 5.1s metrics={"source": "local-sample", "source_sha256": "0e2d3906cbd27fe6", "months_written": ["2009-12", "2010-01", "2010-02", "2010-03", "2010-04", "2010-05", "2010-06", "2010-07", "2010-08", "2010-09", "2010-10", "2010-11", "2010-12", "2011-01", "2011-02", "2011-03", "2011-04", "2011-05", "2011-06", "2011-07", "2011-08", "2011-09", "2011-10", "2011-11", "2011-12"], "rows_written": 21454, "raw_partitions_to
+2026-12-03 11:45:18,071 INFO [pipeline.audit] task=ingest_fx run_id=manual__20261203T114512_f07f65 started
+2026-12-03 11:45:18,115 INFO [pipeline.ingestion.fx] fx ingestion: 0 pages, 1116 new rows
+2026-12-03 11:45:18,195 INFO [pipeline.audit] task=ingest_fx run_id=manual__20261203T114512_f07f65 success in 0.1s metrics={"pages": 0, "rows_new": 1116, "rows_total": 1116, "last_date": "2011-12-31"}
+2026-12-03 11:45:18,195 INFO [pipeline.audit] task=validate run_id=manual__20261203T114512_f07f65 started
+2026-12-03 11:45:19,023 INFO [pipeline.validation] validated 2009-12: 939 valid / 7 quarantined (0.74%)
+2026-12-03 11:45:19,432 INFO [pipeline.validation] validated 2010-01: 630 valid / 3 quarantined (0.47%)
+2026-12-03 11:45:19,847 INFO [pipeline.validation] validated 2010-02: 575 valid / 23 quarantined (3.85%)
+2026-12-03 11:45:20,319 INFO [pipeline.validation] validated 2010-03: 829 valid / 6 quarantined (0.72%)
+2026-12-03 11:45:20,738 INFO [pipeline.validation] validated 2010-04: 680 valid / 4 quarantined (0.58%)
+2026-12-03 11:45:21,225 INFO [pipeline.validation] validated 2010-05: 690 valid / 21 quarantined (2.95%)
+2026-12-03 11:45:21,677 INFO [pipeline.validation] validated 2010-06: 795 valid / 6 quarantined (0.75%)
+2026-12-03 11:45:22,109 INFO [pipeline.validation] validated 2010-07: 666 valid / 3 quarantined (0.45%)
+2026-12-03 11:45:22,572 INFO [pipeline.validation] validated 2010-08: 657 valid / 12 quarantined (1.79%)
+2026-12-03 11:45:23,020 INFO [pipeline.validation] validated 2010-09: 839 valid / 3 quarantined (0.36%)
+2026-12-03 11:45:23,471 INFO [pipeline.validation] validated 2010-10: 1177 valid / 10 quarantined (0.84%)
+2026-12-03 11:45:23,928 INFO [pipeline.validation] validated 2010-11: 1552 valid / 12 quarantined (0.77%)
+2026-12-03 11:45:24,393 INFO [pipeline.validation] validated 2010-12: 1292 valid / 11 quarantined (0.84%)
+2026-12-03 11:45:24,902 INFO [pipeline.validation] validated 2011-01: 701 valid / 4 quarantined (0.57%)
+2026-12-03 11:45:25,400 INFO [pipeline.validation] validated 2011-02: 549 valid / 5 quarantined (0.90%)
+2026-12-03 11:45:25,825 INFO [pipeline.validation] validated 2011-03: 730 valid / 10 quarantined (1.35%)
+2026-12-03 11:45:26,283 INFO [pipeline.validation] validated 2011-04: 592 valid / 11 quarantined (1.82%)
+2026-12-03 11:45:26,742 INFO [pipeline.validation] validated 2011-05: 736 valid / 6 quarantined (0.81%)
+2026-12-03 11:45:27,217 INFO [pipeline.validation] validated 2011-06: 732 valid / 6 quarantined (0.81%)
+2026-12-03 11:45:27,699 INFO [pipeline.validation] validated 2011-07: 785 valid / 6 quarantined (0.76%)
+2026-12-03 11:45:28,137 INFO [pipeline.validation] validated 2011-08: 702 valid / 8 quarantined (1.13%)
+2026-12-03 11:45:28,598 INFO [pipeline.validation] validated 2011-09: 1002 valid / 3 quarantined (0.30%)
+2026-12-03 11:45:29,061 INFO [pipeline.validation] validated 2011-10: 1211 valid / 5 quarantined (0.41%)
+2026-12-03 11:45:29,535 INFO [pipeline.validation] validated 2011-11: 1692 valid / 3 quarantined (0.18%)
+2026-12-03 11:45:30,013 INFO [pipeline.validation] validated 2011-12: 509 valid / 4 quarantined (0.78%)
+2026-12-03 11:45:30,073 INFO [pipeline.audit] task=validate run_id=manual__20261203T114512_f07f65 success in 11.9s metrics={"months": ["2009-12", "2010-01", "2010-02", "2010-03", "2010-04", "2010-05", "2010-06", "2010-07", "2010-08", "2010-09", "2010-10", "2010-11", "2010-12", "2011-01", "2011-02", "2011-03", "2011-04", "2011-05", "2011-06", "2011-07", "2011-08", "2011-09", "2011-10", "2011-11", "2011-12"], "rows_in": 21454, "rows_valid": 21262, "rows_quarantined": 192, "reject_reasons": {"price_positive": 191, "negat
+2026-12-03 11:45:30,074 INFO [pipeline.audit] task=transform run_id=manual__20261203T114512_f07f65 started
+2026-12-03 11:45:30,359 INFO [pipeline.transformation] transformed 2009-12: 920 rows, {'duplicates_removed': 19, 'cancellations': 27, 'non_product_lines': 2, 'outliers': 0, 'missing_customer': 245}
+2026-12-03 11:45:30,571 INFO [pipeline.transformation] transformed 2010-01: 630 rows, {'duplicates_removed': 0, 'cancellations': 6, 'non_product_lines': 3, 'outliers': 0, 'missing_customer': 186}
+2026-12-03 11:45:30,767 INFO [pipeline.transformation] transformed 2010-02: 574 rows, {'duplicates_removed': 1, 'cancellations': 16, 'non_product_lines': 1, 'outliers': 0, 'missing_customer': 97}
+2026-12-03 11:45:30,982 INFO [pipeline.transformation] transformed 2010-03: 829 rows, {'duplicates_removed': 0, 'cancellations': 19, 'non_product_lines': 5, 'outliers': 0, 'missing_customer': 162}
+2026-12-03 11:45:31,191 INFO [pipeline.transformation] transformed 2010-04: 680 rows, {'duplicates_removed': 0, 'cancellations': 12, 'non_product_lines': 2, 'outliers': 0, 'missing_customer': 130}
+2026-12-03 11:45:31,418 INFO [pipeline.transformation] transformed 2010-05: 690 rows, {'duplicates_removed': 0, 'cancellations': 16, 'non_product_lines': 6, 'outliers': 0, 'missing_customer': 80}
+2026-12-03 11:45:31,624 INFO [pipeline.transformation] transformed 2010-06: 795 rows, {'duplicates_removed': 0, 'cancellations': 17, 'non_product_lines': 7, 'outliers': 0, 'missing_customer': 141}
+2026-12-03 11:45:31,824 INFO [pipeline.transformation] transformed 2010-07: 666 rows, {'duplicates_removed': 0, 'cancellations': 18, 'non_product_lines': 3, 'outliers': 0, 'missing_customer': 113}
+2026-12-03 11:45:32,027 INFO [pipeline.transformation] transformed 2010-08: 657 rows, {'duplicates_removed': 0, 'cancellations': 12, 'non_product_lines': 3, 'outliers': 0, 'missing_customer': 129}
+2026-12-03 11:45:32,245 INFO [pipeline.transformation] transformed 2010-09: 839 rows, {'duplicates_removed': 0, 'cancellations': 13, 'non_product_lines': 6, 'outliers': 0, 'missing_customer': 149}
+2026-12-03 11:45:32,469 INFO [pipeline.transformation] transformed 2010-10: 1177 rows, {'duplicates_removed': 0, 'cancellations': 23, 'non_product_lines': 4, 'outliers': 0, 'missing_customer': 177}
+2026-12-03 11:45:32,709 INFO [pipeline.transformation] transformed 2010-11: 1551 rows, {'duplicates_removed': 1, 'cancellations': 30, 'non_product_lines': 7, 'outliers': 1, 'missing_customer': 319}
+2026-12-03 11:45:32,932 INFO [pipeline.transformation] transformed 2010-12: 1282 rows, {'duplicates_removed': 10, 'cancellations': 16, 'non_product_lines': 5, 'outliers': 1, 'missing_customer': 474}
+2026-12-03 11:45:33,175 INFO [pipeline.transformation] transformed 2011-01: 700 rows, {'duplicates_removed': 1, 'cancellations': 15, 'non_product_lines': 6, 'outliers': 0, 'missing_customer': 265}
+2026-12-03 11:45:33,376 INFO [pipeline.transformation] transformed 2011-02: 549 rows, {'duplicates_removed': 0, 'cancellations': 18, 'non_product_lines': 1, 'outliers': 0, 'missing_customer': 152}
+2026-12-03 11:45:33,597 INFO [pipeline.transformation] transformed 2011-03: 730 rows, {'duplicates_removed': 0, 'cancellations': 14, 'non_product_lines': 6, 'outliers': 0, 'missing_customer': 162}
+2026-12-03 11:45:33,797 INFO [pipeline.transformation] transformed 2011-04: 592 rows, {'duplicates_removed': 0, 'cancellations': 11, 'non_product_lines': 3, 'outliers': 0, 'missing_customer': 125}
+2026-12-03 11:45:34,003 INFO [pipeline.transformation] transformed 2011-05: 736 rows, {'duplicates_removed': 0, 'cancellations': 13, 'non_product_lines': 3, 'outliers': 0, 'missing_customer': 168}
+2026-12-03 11:45:34,216 INFO [pipeline.transformation] transformed 2011-06: 731 rows, {'duplicates_removed': 1, 'cancellations': 14, 'non_product_lines': 5, 'outliers': 0, 'missing_customer': 174}
+2026-12-03 11:45:34,419 INFO [pipeline.transformation] transformed 2011-07: 784 rows, {'duplicates_removed': 1, 'cancellations': 13, 'non_product_lines': 4, 'outliers': 0, 'missing_customer': 248}
+2026-12-03 11:45:34,629 INFO [pipeline.transformation] transformed 2011-08: 702 rows, {'duplicates_removed': 0, 'cancellations': 18, 'non_product_lines': 3, 'outliers': 0, 'missing_customer': 139}
+2026-12-03 11:45:34,839 INFO [pipeline.transformation] transformed 2011-09: 1002 rows, {'duplicates_removed': 0, 'cancellations': 11, 'non_product_lines': 4, 'outliers': 0, 'missing_customer': 185}
+2026-12-03 11:45:35,080 INFO [pipeline.transformation] transformed 2011-10: 1211 rows, {'duplicates_removed': 0, 'cancellations': 26, 'non_product_lines': 8, 'outliers': 0, 'missing_customer': 191}
+2026-12-03 11:45:35,326 INFO [pipeline.transformation] transformed 2011-11: 1691 rows, {'duplicates_removed': 1, 'cancellations': 12, 'non_product_lines': 7, 'outliers': 0, 'missing_customer': 388}
+2026-12-03 11:45:35,536 INFO [pipeline.transformation] transformed 2011-12: 509 rows, {'duplicates_removed': 0, 'cancellations': 7, 'non_product_lines': 1, 'outliers': 1, 'missing_customer': 170}
+2026-12-03 11:45:35,604 INFO [pipeline.audit] task=transform run_id=manual__20261203T114512_f07f65 success in 5.5s metrics={"months": ["2009-12", "2010-01", "2010-02", "2010-03", "2010-04", "2010-05", "2010-06", "2010-07", "2010-08", "2010-09", "2010-10", "2010-11", "2010-12", "2011-01", "2011-02", "2011-03", "2011-04", "2011-05", "2011-06", "2011-07", "2011-08", "2011-09", "2011-10", "2011-11", "2011-12"], "rows_out": 21227, "duplicates_removed": 35, "cancellations": 397, "non_product_lines": 105, "outliers": 3, "mis
+2026-12-03 11:45:35,605 INFO [pipeline.audit] task=load_warehouse run_id=manual__20261203T114512_f07f65 started
+2026-12-03 11:45:39,013 INFO [pipeline.warehouse] warehouse load: staged=21227 fact=21227 dims={'dim_date': 761, 'dim_country': 39, 'dim_product': 3303, 'dim_customer': 3693}
+2026-12-03 11:45:39,101 INFO [pipeline.audit] task=load_warehouse run_id=manual__20261203T114512_f07f65 success in 3.5s metrics={"months": ["2009-12", "2010-01", "2010-02", "2010-03", "2010-04", "2010-05", "2010-06", "2010-07", "2010-08", "2010-09", "2010-10", "2010-11", "2010-12", "2011-01", "2011-02", "2011-03", "2011-04", "2011-05", "2011-06", "2011-07", "2011-08", "2011-09", "2011-10", "2011-11", "2011-12"], "staged_rows": 21227, "fact_rows_loaded": 21227, "dim_date": 761, "dim_country": 39, "dim_product": 3303, "dim_c
+2026-12-03 11:45:39,101 INFO [pipeline.audit] task=warehouse_checks run_id=manual__20261203T114512_f07f65 started
+2026-12-03 11:45:39,402 INFO [pipeline.audit] task=warehouse_checks run_id=manual__20261203T114512_f07f65 success in 0.3s metrics={"checks": 12, "failed": 0, "fact_rows": 21227}
+2026-12-03 11:45:39,403 INFO [pipeline.audit] task=build_marts run_id=manual__20261203T114512_f07f65 started
+2026-12-03 11:45:39,408 INFO [pipeline.dbt] running: /home/airflow/dbt-venv/bin/dbt build --project-dir /opt/project/dbt --profiles-dir /opt/project/dbt --target-path /tmp/data/dbt/target --log-path /tmp/data/dbt/logs --no-use-colors
+2026-12-03 11:45:55,985 INFO [pipeline.dbt] dbt | 11:45:45  Running with dbt=1.12.8
+2026-12-03 11:45:55,986 INFO [pipeline.dbt] dbt | 11:45:46  Registered adapter: duckdb=1.11.1
+2026-12-03 11:45:55,986 INFO [pipeline.dbt] dbt | 11:45:46  Unable to do partial parsing because saved manifest not found. Starting full parse.
+2026-12-03 11:45:55,987 INFO [pipeline.dbt] dbt | 11:45:51  Found 4 models, 44 data tests, 5 sources, 517 macros
+2026-12-03 11:45:55,987 INFO [pipeline.dbt] dbt | 11:45:51
+2026-12-03 11:45:55,987 INFO [pipeline.dbt] dbt | 11:45:51  Concurrency: 1 threads (target='prod')
+2026-12-03 11:45:55,988 INFO [pipeline.dbt] dbt | 11:45:51
+2026-12-03 11:45:55,988 INFO [pipeline.dbt] dbt | 11:45:52  1 of 48 START test source_accepted_values_dw_dim_product_product_type__merchandise__service  [RUN]
+2026-12-03 11:45:55,988 INFO [pipeline.dbt] dbt | 11:45:52  1 of 48 PASS source_accepted_values_dw_dim_product_product_type__merchandise__service  [PASS in 0.13s]
+2026-12-03 11:45:55,988 INFO [pipeline.dbt] dbt | 11:45:52  2 of 48 START test source_not_null_dw_dim_country_country_key .................. [RUN]
+2026-12-03 11:45:55,989 INFO [pipeline.dbt] dbt | 11:45:52  2 of 48 PASS source_not_null_dw_dim_country_country_key ........................ [PASS in 0.04s]
+2026-12-03 11:45:55,989 INFO [pipeline.dbt] dbt | 11:45:52  3 of 48 START test source_not_null_dw_dim_country_country_name ................. [RUN]
+2026-12-03 11:45:55,989 INFO [pipeline.dbt] dbt | 11:45:52  3 of 48 PASS source_not_null_dw_dim_country_country_name ....................... [PASS in 0.04s]
+2026-12-03 11:45:55,989 INFO [pipeline.dbt] dbt | 11:45:52  4 of 48 START test source_not_null_dw_dim_customer_customer_key ................ [RUN]
+2026-12-03 11:45:55,990 INFO [pipeline.dbt] dbt | 11:45:52  4 of 48 PASS source_not_null_dw_dim_customer_customer_key ...................... [PASS in 0.04s]
+2026-12-03 11:45:55,990 INFO [pipeline.dbt] dbt | 11:45:52  5 of 48 START test source_not_null_dw_dim_date_date_key ........................ [RUN]
+2026-12-03 11:45:55,990 INFO [pipeline.dbt] dbt | 11:45:52  5 of 48 PASS source_not_null_dw_dim_date_date_key .............................. [PASS in 0.04s]
+2026-12-03 11:45:55,990 INFO [pipeline.dbt] dbt | 11:45:52  6 of 48 START test source_not_null_dw_dim_product_product_key .................. [RUN]
+2026-12-03 11:45:55,990 INFO [pipeline.dbt] dbt | 11:45:52  6 of 48 PASS source_not_null_dw_dim_product_product_key ........................ [PASS in 0.05s]
+2026-12-03 11:45:55,991 INFO [pipeline.dbt] dbt | 11:45:52  7 of 48 START test source_not_null_dw_dim_product_stock_code ................... [RUN]
+2026-12-03 11:45:55,991 INFO [pipeline.dbt] dbt | 11:45:52  7 of 48 PASS source_not_null_dw_dim_product_stock_code ......................... [PASS in 0.04s]
+2026-12-03 11:45:55,991 INFO [pipeline.dbt] dbt | 11:45:52  8 of 48 START test source_not_null_dw_fact_sales_amount_eur .................... [RUN]
+2026-12-03 11:45:55,991 INFO [pipeline.dbt] dbt | 11:45:52  8 of 48 PASS source_not_null_dw_fact_sales_amount_eur .......................... [PASS in 0.04s]
+2026-12-03 11:45:55,992 INFO [pipeline.dbt] dbt | 11:45:52  9 of 48 START test source_not_null_dw_fact_sales_amount_usd .................... [RUN]
+2026-12-03 11:45:55,992 INFO [pipeline.dbt] dbt | 11:45:52  9 of 48 PASS source_not_null_dw_fact_sales_amount_usd .......................... [PASS in 0.04s]
+2026-12-03 11:45:55,992 INFO [pipeline.dbt] dbt | 11:45:52  10 of 48 START test source_not_null_dw_fact_sales_country_key .................. [RUN]
+2026-12-03 11:45:55,992 INFO [pipeline.dbt] dbt | 11:45:52  10 of 48 PASS source_not_null_dw_fact_sales_country_key ........................ [PASS in 0.04s]
+2026-12-03 11:45:55,993 INFO [pipeline.dbt] dbt | 11:45:52  11 of 48 START test source_not_null_dw_fact_sales_customer_key ................. [RUN]
+2026-12-03 11:45:55,993 INFO [pipeline.dbt] dbt | 11:45:52  11 of 48 PASS source_not_null_dw_fact_sales_customer_key ....................... [PASS in 0.04s]
+2026-12-03 11:45:55,993 INFO [pipeline.dbt] dbt | 11:45:52  12 of 48 START test source_not_null_dw_fact_sales_date_key ..................... [RUN]
+2026-12-03 11:45:55,993 INFO [pipeline.dbt] dbt | 11:45:52  12 of 48 PASS source_not_null_dw_fact_sales_date_key ........................... [PASS in 0.06s]
+2026-12-03 11:45:55,994 INFO [pipeline.dbt] dbt | 11:45:52  13 of 48 START test source_not_null_dw_fact_sales_product_key .................. [RUN]
+2026-12-03 11:45:55,994 INFO [pipeline.dbt] dbt | 11:45:52  13 of 48 PASS source_not_null_dw_fact_sales_product_key ........................ [PASS in 0.04s]
+2026-12-03 11:45:55,994 INFO [pipeline.dbt] dbt | 11:45:52  14 of 48 START test source_not_null_dw_fact_sales_sales_line_id ................ [RUN]
+2026-12-03 11:45:55,995 INFO [pipeline.dbt] dbt | 11:45:53  14 of 48 PASS source_not_null_dw_fact_sales_sales_line_id ...................... [PASS in 0.04s]
+2026-12-03 11:45:55,995 INFO [pipeline.dbt] dbt | 11:45:53  15 of 48 START test source_relationships_dw_fact_sales_country_key__country_key__source_dw_dim_country_  [RUN]
+2026-12-03 11:45:55,995 INFO [pipeline.dbt] dbt | 11:45:53  15 of 48 PASS source_relationships_dw_fact_sales_country_key__country_key__source_dw_dim_country_  [PASS in 0.05s]
+2026-12-03 11:45:55,995 INFO [pipeline.dbt] dbt | 11:45:53  16 of 48 START test source_relationships_dw_fact_sales_customer_key__customer_key__source_dw_dim_customer_  [RUN]
+2026-12-03 11:45:55,996 INFO [pipeline.dbt] dbt | 11:45:53  16 of 48 PASS source_relationships_dw_fact_sales_customer_key__customer_key__source_dw_dim_customer_  [PASS in 0.05s]
+2026-12-03 11:45:55,996 INFO [pipeline.dbt] dbt | 11:45:53  17 of 48 START test source_relationships_dw_fact_sales_date_key__date_key__source_dw_dim_date_  [RUN]
+2026-12-03 11:45:55,996 INFO [pipeline.dbt] dbt | 11:45:53  17 of 48 PASS source_relationships_dw_fact_sales_date_key__date_key__source_dw_dim_date_  [PASS in 0.05s]
+2026-12-03 11:45:55,996 INFO [pipeline.dbt] dbt | 11:45:53  18 of 48 START test source_relationships_dw_fact_sales_product_key__product_key__source_dw_dim_product_  [RUN]
+2026-12-03 11:45:55,996 INFO [pipeline.dbt] dbt | 11:45:53  18 of 48 PASS source_relationships_dw_fact_sales_product_key__product_key__source_dw_dim_product_  [PASS in 0.05s]
+2026-12-03 11:45:55,997 INFO [pipeline.dbt] dbt | 11:45:53  19 of 48 START test source_unique_dw_dim_country_country_key ................... [RUN]
+2026-12-03 11:45:55,997 INFO [pipeline.dbt] dbt | 11:45:53  19 of 48 PASS source_unique_dw_dim_country_country_key ......................... [PASS in 0.04s]
+2026-12-03 11:45:55,997 INFO [pipeline.dbt] dbt | 11:45:53  20 of 48 START test source_unique_dw_dim_country_country_name .................. [RUN]
+2026-12-03 11:45:55,998 INFO [pipeline.dbt] dbt | 11:45:53  20 of 48 PASS source_unique_dw_dim_country_country_name ........................ [PASS in 0.04s]
+2026-12-03 11:45:55,998 INFO [pipeline.dbt] dbt | 11:45:53  21 of 48 START test source_unique_dw_dim_customer_customer_id .................. [RUN]
+2026-12-03 11:45:55,998 INFO [pipeline.dbt] dbt | 11:45:53  21 of 48 PASS source_unique_dw_dim_customer_customer_id ........................ [PASS in 0.04s]
+2026-12-03 11:45:55,998 INFO [pipeline.dbt] dbt | 11:45:53  22 of 48 START test source_unique_dw_dim_customer_customer_key ................. [RUN]
+2026-12-03 11:45:55,999 INFO [pipeline.dbt] dbt | 11:45:53  22 of 48 PASS source_unique_dw_dim_customer_customer_key ....................... [PASS in 0.04s]
+2026-12-03 11:45:55,999 INFO [pipeline.dbt] dbt | 11:45:53  23 of 48 START test source_unique_dw_dim_date_date_key ......................... [RUN]
+2026-12-03 11:45:55,999 INFO [pipeline.dbt] dbt | 11:45:53  23 of 48 PASS source_unique_dw_dim_date_date_key ............................... [PASS in 0.04s]
+2026-12-03 11:45:55,999 INFO [pipeline.dbt] dbt | 11:45:53  24 of 48 START test source_unique_dw_dim_product_product_key ................... [RUN]
+2026-12-03 11:45:55,999 INFO [pipeline.dbt] dbt | 11:45:53  24 of 48 PASS source_unique_dw_dim_product_product_key ......................... [PASS in 0.04s]
+2026-12-03 11:45:56,000 INFO [pipeline.dbt] dbt | 11:45:53  25 of 48 START test source_unique_dw_dim_product_stock_code .................... [RUN]
+2026-12-03 11:45:56,000 INFO [pipeline.dbt] dbt | 11:45:53  25 of 48 PASS source_unique_dw_dim_product_stock_code .......................... [PASS in 0.04s]
+2026-12-03 11:45:56,000 INFO [pipeline.dbt] dbt | 11:45:53  26 of 48 START test source_unique_dw_fact_sales_sales_line_id .................. [RUN]
+2026-12-03 11:45:56,000 INFO [pipeline.dbt] dbt | 11:45:53  26 of 48 PASS source_unique_dw_fact_sales_sales_line_id ........................ [PASS in 0.04s]
+2026-12-03 11:45:56,001 INFO [pipeline.dbt] dbt | 11:45:53  27 of 48 START sql view model dw.v_sales ....................................... [RUN]
+2026-12-03 11:45:56,001 INFO [pipeline.dbt] dbt | 11:45:53  27 of 48 OK created sql view model dw.v_sales .................................. [OK in 0.17s]
+2026-12-03 11:45:56,001 INFO [pipeline.dbt] dbt | 11:45:53  28 of 48 START test not_null_v_sales_sales_line_id ............................. [RUN]
+2026-12-03 11:45:56,001 INFO [pipeline.dbt] dbt | 11:45:53  28 of 48 PASS not_null_v_sales_sales_line_id ................................... [PASS in 0.04s]
+2026-12-03 11:45:56,002 INFO [pipeline.dbt] dbt | 11:45:53  29 of 48 START test not_null_v_sales_year_month ................................ [RUN]
+2026-12-03 11:45:56,002 INFO [pipeline.dbt] dbt | 11:45:53  29 of 48 PASS not_null_v_sales_year_month ...................................... [PASS in 0.05s]
+2026-12-03 11:45:56,002 INFO [pipeline.dbt] dbt | 11:45:53  30 of 48 START test unique_v_sales_sales_line_id ............................... [RUN]
+2026-12-03 11:45:56,002 INFO [pipeline.dbt] dbt | 11:45:53  30 of 48 PASS unique_v_sales_sales_line_id ..................................... [PASS in 0.05s]
+2026-12-03 11:45:56,003 INFO [pipeline.dbt] dbt | 11:45:53  31 of 48 START sql table model mart.country_sales .............................. [RUN]
+2026-12-03 11:45:56,003 INFO [pipeline.dbt] dbt | 11:45:54  31 of 48 OK created sql table model mart.country_sales ......................... [OK in 0.25s]
+2026-12-03 11:45:56,003 INFO [pipeline.dbt] dbt | 11:45:54  32 of 48 START sql table model mart.monthly_sales .............................. [RUN]
+2026-12-03 11:45:56,003 INFO [pipeline.dbt] dbt | 11:45:54  32 of 48 OK created sql table model mart.monthly_sales ......................... [OK in 0.12s]
+2026-12-03 11:45:56,004 INFO [pipeline.dbt] dbt | 11:45:54  33 of 48 START sql table model mart.product_sales .............................. [RUN]
+2026-12-03 11:45:56,004 INFO [pipeline.dbt] dbt | 11:45:54  33 of 48 OK created sql table model mart.product_sales ......................... [OK in 0.11s]
+2026-12-03 11:45:56,004 INFO [pipeline.dbt] dbt | 11:45:54  34 of 48 START test not_null_country_sales_country_name ........................ [RUN]
+2026-12-03 11:45:56,004 INFO [pipeline.dbt] dbt | 11:45:54  34 of 48 PASS not_null_country_sales_country_name .............................. [PASS in 0.04s]
+2026-12-03 11:45:56,005 INFO [pipeline.dbt] dbt | 11:45:54  35 of 48 START test not_null_country_sales_region .............................. [RUN]
+2026-12-03 11:45:56,005 INFO [pipeline.dbt] dbt | 11:45:54  35 of 48 PASS not_null_country_sales_region .................................... [PASS in 0.03s]
+2026-12-03 11:45:56,005 INFO [pipeline.dbt] dbt | 11:45:54  36 of 48 START test relationships_country_sales_country_name__country_name__source_dw_dim_country_  [RUN]
+2026-12-03 11:45:56,005 INFO [pipeline.dbt] dbt | 11:45:54  36 of 48 PASS relationships_country_sales_country_name__country_name__source_dw_dim_country_  [PASS in 0.05s]
+2026-12-03 11:45:56,006 INFO [pipeline.dbt] dbt | 11:45:54  37 of 48 START test unique_country_sales_country_name .......................... [RUN]
+2026-12-03 11:45:56,006 INFO [pipeline.dbt] dbt | 11:45:54  37 of 48 PASS unique_country_sales_country_name ................................ [PASS in 0.04s]
+2026-12-03 11:45:56,006 INFO [pipeline.dbt] dbt | 11:45:54  38 of 48 START test assert_monthly_sales_covers_every_month .................... [RUN]
+2026-12-03 11:45:56,006 INFO [pipeline.dbt] dbt | 11:45:54  38 of 48 PASS assert_monthly_sales_covers_every_month .......................... [PASS in 0.05s]
+2026-12-03 11:45:56,007 INFO [pipeline.dbt] dbt | 11:45:54  39 of 48 START test not_null_monthly_sales_orders .............................. [RUN]
+2026-12-03 11:45:56,007 INFO [pipeline.dbt] dbt | 11:45:54  39 of 48 PASS not_null_monthly_sales_orders .................................... [PASS in 0.04s]
+2026-12-03 11:45:56,007 INFO [pipeline.dbt] dbt | 11:45:54  40 of 48 START test not_null_monthly_sales_year_month .......................... [RUN]
+2026-12-03 11:45:56,008 INFO [pipeline.dbt] dbt | 11:45:54  40 of 48 PASS not_null_monthly_sales_year_month ................................ [PASS in 0.04s]
+2026-12-03 11:45:56,008 INFO [pipeline.dbt] dbt | 11:45:54  41 of 48 START test unique_monthly_sales_year_month ............................ [RUN]
+2026-12-03 11:45:56,008 INFO [pipeline.dbt] dbt | 11:45:54  41 of 48 PASS unique_monthly_sales_year_month .................................. [PASS in 0.04s]
+2026-12-03 11:45:56,008 INFO [pipeline.dbt] dbt | 11:45:54  42 of 48 START test value_between_monthly_sales_cancellation_rate__1__0 ........ [RUN]
+2026-12-03 11:45:56,008 INFO [pipeline.dbt] dbt | 11:45:54  42 of 48 PASS value_between_monthly_sales_cancellation_rate__1__0 .............. [PASS in 0.04s]
+2026-12-03 11:45:56,009 INFO [pipeline.dbt] dbt | 11:45:54  43 of 48 START test value_between_monthly_sales_gross_revenue_gbp__1_0e12__0 ... [RUN]
+2026-12-03 11:45:56,009 INFO [pipeline.dbt] dbt | 11:45:54  43 of 48 PASS value_between_monthly_sales_gross_revenue_gbp__1_0e12__0 ......... [PASS in 0.04s]
+2026-12-03 11:45:56,009 INFO [pipeline.dbt] dbt | 11:45:54  44 of 48 START test value_between_monthly_sales_orders__1000000__0 ............. [RUN]
+2026-12-03 11:45:56,009 INFO [pipeline.dbt] dbt | 11:45:54  44 of 48 PASS value_between_monthly_sales_orders__1000000__0 ................... [PASS in 0.04s]
+2026-12-03 11:45:56,010 INFO [pipeline.dbt] dbt | 11:45:54  45 of 48 START test assert_marts_reconcile_with_fact ........................... [RUN]
+2026-12-03 11:45:56,010 INFO [pipeline.dbt] dbt | 11:45:54  45 of 48 PASS assert_marts_reconcile_with_fact ................................. [PASS in 0.05s]
+2026-12-03 11:45:56,010 INFO [pipeline.dbt] dbt | 11:45:54  46 of 48 START test not_null_product_sales_stock_code .......................... [RUN]
+2026-12-03 11:45:56,010 INFO [pipeline.dbt] dbt | 11:45:54  46 of 48 PASS not_null_product_sales_stock_code ................................ [PASS in 0.04s]
+2026-12-03 11:45:56,011 INFO [pipeline.dbt] dbt | 11:45:54  47 of 48 START test relationships_product_sales_stock_code__stock_code__source_dw_dim_product_  [RUN]
+2026-12-03 11:45:56,011 INFO [pipeline.dbt] dbt | 11:45:55  47 of 48 PASS relationships_product_sales_stock_code__stock_code__source_dw_dim_product_  [PASS in 0.05s]
+2026-12-03 11:45:56,011 INFO [pipeline.dbt] dbt | 11:45:55  48 of 48 START test unique_product_sales_stock_code ............................ [RUN]
+2026-12-03 11:45:56,011 INFO [pipeline.dbt] dbt | 11:45:55  48 of 48 PASS unique_product_sales_stock_code .................................. [PASS in 0.06s]
+2026-12-03 11:45:56,012 INFO [pipeline.dbt] dbt | 11:45:55
+2026-12-03 11:45:56,012 INFO [pipeline.dbt] dbt | 11:45:55  Finished running 3 table models, 44 data tests, 1 view model in 0 hours 0 minutes and 3.23 seconds (3.23s).
+2026-12-03 11:45:56,012 INFO [pipeline.dbt] dbt | 11:45:55
+2026-12-03 11:45:56,013 INFO [pipeline.dbt] dbt | 11:45:55  Completed successfully
+2026-12-03 11:45:56,013 INFO [pipeline.dbt] dbt | 11:45:55
+2026-12-03 11:45:56,013 INFO [pipeline.dbt] dbt | 11:45:55  Done. PASS=48 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=48
+2026-12-03 11:45:56,284 INFO [pipeline.dbt] dbt build: 4 models, 44 tests, status {'pass': 44, 'success': 4}
+2026-12-03 11:45:56,394 INFO [pipeline.audit] task=build_marts run_id=manual__20261203T114512_f07f65 success in 17.0s metrics={"dbt_models": 4, "dbt_tests": 44, "dbt_status": {"pass": 44, "success": 4}, "monthly_sales": 25, "country_sales": 39, "product_sales": 3294}
+2026-12-03 11:45:56,395 INFO [pipeline.audit] task=segmentation run_id=manual__20261203T114512_f07f65 started
+2026-12-03 11:46:11,107 INFO [pipeline.analytics.segmentation] segmentation: k=4 silhouette=0.355 ARI=0.936
+2026-12-03 11:46:11,209 INFO [pipeline.audit] task=segmentation run_id=manual__20261203T114512_f07f65 success in 14.8s metrics={"customers_scored": 3629, "k": 4, "silhouette": 0.355, "davies_bouldin": 0.9741, "bootstrap_ari": 0.9358}
+2026-12-03 11:46:11,210 INFO [pipeline.audit] task=eda_report run_id=manual__20261203T114512_f07f65 started
+2026-12-03 11:46:14,321 INFO [pipeline.analytics.eda] EDA written: 25 months, total net revenue £413684
+2026-12-03 11:46:14,416 INFO [pipeline.audit] task=eda_report run_id=manual__20261203T114512_f07f65 success in 3.2s metrics={"months": 25, "net_revenue_gbp_total": 413684.16, "orders_total": 12356, "peak_month": "2011-11"}
+2026-12-03 11:46:14,416 INFO [pipeline.audit] task=health_report run_id=manual__20261203T114512_f07f65 started
+2026-12-03 11:46:14,515 INFO [pipeline.monitoring] health: healthy []
+2026-12-03 11:46:14,621 INFO [pipeline.audit] task=health_report run_id=manual__20261203T114512_f07f65 success in 0.2s metrics={"status": "healthy", "issues": [], "fact_rows": 21227}
+2026-12-03 11:46:14,622 INFO [pipeline.pipeline] pipeline run manual__20261203T114512_f07f65 finished successfully

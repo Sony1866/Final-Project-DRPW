@@ -20,8 +20,9 @@
 4. **transform**: de-duplicate, standardise, add flags, compute amounts, run the FX as-of join, and write `staging/`.
 5. **load_warehouse**: delete+insert staging and fact rows per month, upsert dimensions (SCD1 with stable keys), then advance the `loaded_until` watermark. The watermark moves only on success, which is the recovery mechanism.
 6. **warehouse_checks**: 12 post-load SQL tests (PK uniqueness, FKs, reconciliation, FX coverage, month gaps …). Any failure fails the run.
-7. **build_marts**, **segmentation**, **eda_report**: analytical outputs, all stamped with the run_id.
-8. **health_report**: freshness, volume anomalies, layer reconciliation, DQ pass rates → `reports/pipeline_health.md`, plus a WARNING alert on issues.
+7. **build_marts**: `dbt build` of the dbt project in `dbt/` (star-schema tables declared as sources; `dw.v_sales` view and `mart.*` tables as models; source, schema and singular tests). A failing dbt test skips the downstream models and fails the task; every test result is written to `audit.dq_results` (layer `dbt`).
+8. **segmentation**, **eda_report**: analytical outputs, all stamped with the run_id.
+9. **health_report**: freshness, volume anomalies, layer reconciliation, DQ pass rates → `reports/pipeline_health.md`, plus a WARNING alert on issues.
 
 ## Idempotency summary
 
@@ -32,11 +33,11 @@
 | FX raw | upsert on natural key |
 | staging table, fact | `DELETE … WHERE invoice_month IN (batch)` followed by `INSERT` |
 | dimensions | insert new natural keys with max(key)+n, update attributes (SCD1) |
-| marts / segments | `CREATE OR REPLACE` |
+| marts (dbt) / segments | dbt `table`/`view` materialisation (full rebuild) / `CREATE OR REPLACE` |
 | watermarks | JSON file written atomically; `loaded_until` advances only after a successful load |
 
 ## Failure handling
 
 * Airflow: 2 retries with exponential backoff and `on_retry_callback` / `on_failure_callback` alerts.
-* Each step is wrapped by `@tracked`, which writes `audit.task_runs` and sends an ERROR alert to `logs/alerts.jsonl` and to the optional webhook (`ALERT_WEBHOOK_URL`).
+* Each step is wrapped by `@tracked`, which writes `audit.task_runs` and sends an ERROR alert to `logs/alerts.jsonl`, Telegram Bot (`TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID`), and/or the optional webhook (`ALERT_WEBHOOK_URL`). Inside Airflow, `on_retry_callback` / `on_failure_callback` owns alerting to avoid duplicate alerts on retries.
 * Demonstrated scenario: schema drift in one monthly batch (`scripts/demo_failure.py`, output in `reports/failure_demo.log`).

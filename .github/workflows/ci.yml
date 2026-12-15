@@ -15,11 +15,15 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: requirements-dev.txt
+          cache-dependency-path: "requirements*.txt"
       - run: pip install -r requirements-dev.txt
       - name: Lint (ruff)
         run: ruff check .
-      - name: Unit tests + data-quality tests (offline, committed sample)
+      - name: dbt project compiles (dbt parse)
+        run: dbt parse --project-dir dbt --profiles-dir dbt --target-path /tmp/dbt-target
+        env:
+          WAREHOUSE_PATH: /tmp/dbt-parse.duckdb
+      - name: Unit tests + data-quality tests incl. dbt build (offline, committed sample)
         run: pytest tests/unit tests/data_quality --junitxml=test-results.xml
       - uses: actions/upload-artifact@v4
         if: always()
@@ -36,7 +40,7 @@ jobs:
           python-version: "3.12"
       - name: Install Airflow (official constraints) + pipeline deps
         run: |
-          pip install "apache-airflow==2.10.2" -r requirements-dev.txt \
+          pip install "apache-airflow==2.10.2" -r requirements.txt "pytest>=8" \
             --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.10.2/constraints-3.12.txt"
       - name: DAG integrity tests
         env:

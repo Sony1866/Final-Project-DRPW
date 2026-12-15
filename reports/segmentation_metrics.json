@@ -6,93 +6,93 @@
   "customers_total": 5875,
   "customers_excluded_non_positive": 43,
   "k": 4,
-  "silhouette": 0.3639,
-  "davies_bouldin": 0.93,
-  "bootstrap_ari": 0.9503,
+  "silhouette": 0.3664,
+  "davies_bouldin": 0.9298,
+  "bootstrap_ari": 0.9367,
   "k_selection": [
     {
       "k": 2,
-      "inertia": 8513.6659,
-      "silhouette": 0.4379,
+      "inertia": 8513.6708,
+      "silhouette": 0.4373,
       "davies_bouldin": 0.8727
     },
     {
       "k": 3,
-      "inertia": 6283.0626,
-      "silhouette": 0.3464,
-      "davies_bouldin": 1.0353
+      "inertia": 6283.0059,
+      "silhouette": 0.348,
+      "davies_bouldin": 1.0326
     },
     {
       "k": 4,
-      "inertia": 4853.6167,
-      "silhouette": 0.3639,
-      "davies_bouldin": 0.93
+      "inertia": 4853.6614,
+      "silhouette": 0.3663,
+      "davies_bouldin": 0.9296
     },
     {
       "k": 5,
-      "inertia": 4032.9871,
-      "silhouette": 0.3456,
-      "davies_bouldin": 0.9467
+      "inertia": 4033.5498,
+      "silhouette": 0.3427,
+      "davies_bouldin": 0.945
     },
     {
       "k": 6,
-      "inertia": 3509.5232,
-      "silhouette": 0.3351,
-      "davies_bouldin": 0.9637
+      "inertia": 3508.9427,
+      "silhouette": 0.3322,
+      "davies_bouldin": 0.9617
     },
     {
       "k": 7,
-      "inertia": 3145.6326,
-      "silhouette": 0.3125,
-      "davies_bouldin": 0.9839
+      "inertia": 3145.6558,
+      "silhouette": 0.3127,
+      "davies_bouldin": 0.9833
     },
     {
       "k": 8,
-      "inertia": 2862.0012,
-      "silhouette": 0.2955,
-      "davies_bouldin": 0.9997
+      "inertia": 2865.5572,
+      "silhouette": 0.2851,
+      "davies_bouldin": 1.0281
     }
   ],
   "segments": [
     {
       "segment": "Champions",
-      "customers": 1186,
+      "customers": 1189,
       "recency_median": 17.0,
       "frequency_median": 13.0,
-      "monetary_median": 4825.965,
-      "monetary_total": 12012353.71,
-      "customer_share": 0.2034,
-      "revenue_share": 0.7363
+      "monetary_median": 4808.94,
+      "monetary_total": 12019679.89,
+      "customer_share": 0.2039,
+      "revenue_share": 0.7367
     },
     {
       "segment": "At Risk",
       "customers": 1440,
-      "recency_median": 184.5,
-      "frequency_median": 4.0,
-      "monetary_median": 1432.425,
-      "monetary_total": 2661251.57,
+      "recency_median": 183.5,
+      "frequency_median": 4.5,
+      "monetary_median": 1433.175,
+      "monetary_total": 2662865.29,
       "customer_share": 0.2469,
-      "revenue_share": 0.1631
+      "revenue_share": 0.1632
     },
     {
       "segment": "New / Promising",
-      "customers": 1255,
+      "customers": 1250,
       "recency_median": 24.0,
       "frequency_median": 3.0,
-      "monetary_median": 706.02,
-      "monetary_total": 1032679.5,
-      "customer_share": 0.2152,
-      "revenue_share": 0.0633
+      "monetary_median": 704.295,
+      "monetary_total": 1022217.41,
+      "customer_share": 0.2143,
+      "revenue_share": 0.0627
     },
     {
       "segment": "Lost / Hibernating",
-      "customers": 1951,
+      "customers": 1953,
       "recency_median": 402.0,
       "frequency_median": 1.0,
-      "monetary_median": 266.45,
-      "monetary_total": 608956.55,
-      "customer_share": 0.3345,
-      "revenue_share": 0.0373
+      "monetary_median": 266.59,
+      "monetary_total": 610478.74,
+      "customer_share": 0.3349,
+      "revenue_share": 0.0374
     }
   ]
 }

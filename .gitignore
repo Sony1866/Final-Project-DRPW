@@ -11,3 +11,8 @@ data/*
 *.duckdb
 *.duckdb.wal
 .venv/
+# dbt artefacts when dbt is run by hand from dbt/
+dbt/target/
+dbt/logs/
+dbt/data/
+dbt/.user.yml

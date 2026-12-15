@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: v_sales
+    description: Fact sales joined to all dimensions. One row per sales_line_id.
+    columns:
+      - name: sales_line_id
+        tests: [unique, not_null]
+      - name: year_month
+        tests: [not_null]

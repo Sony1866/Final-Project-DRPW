@@ -251,12 +251,18 @@ def load_warehouse(run_id: str, months: list[str]) -> dict:
 
 
 def build_marts(run_id: str) -> dict:
-    with connect() as con:
-        run_sql_file(con, "02_marts.sql")
-        return {
-            t: con.execute(f"SELECT count(*) FROM mart.{t}").fetchone()[0]
-            for t in ("monthly_sales", "country_sales", "product_sales")
-        }
+    """Build dw.v_sales and the mart.* tables with dbt (see dbt/), including dbt tests."""
+    from src.modeling.dbt_runner import run_dbt_build
+
+    summary = run_dbt_build(run_id)  # dbt holds the DuckDB write lock while it runs
+    with connect(read_only=True) as con:
+        summary.update(
+            {
+                t: con.execute(f"SELECT count(*) FROM mart.{t}").fetchone()[0]
+                for t in ("monthly_sales", "country_sales", "product_sales")
+            }
+        )
+    return summary
 
 
 # --------------------------------------------------------------------------- post-load tests

@@ -17,8 +17,10 @@ def apply_style() -> None:
     plt.rcParams.update(
         {
             "figure.dpi": 110,
+        "font.family": "serif",
+        "font.serif": ["Times New Roman", "Liberation Serif", "DejaVu Serif"],
             "savefig.dpi": 160,
-            "font.size": 9,
+            "font.size": 10,
             "axes.titlesize": 10.5,
             "axes.titleweight": "bold",
             "axes.titlelocation": "left",

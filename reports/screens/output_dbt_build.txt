@@ -1,0 +1,31 @@
+$ dbt build --project-dir dbt --profiles-dir dbt | tail -n 30
+12:08:58  37 of 48 START test unique_country_sales_country_name .......................... [RUN]
+12:08:58  37 of 48 PASS unique_country_sales_country_name ................................ [PASS in 0.05s]
+12:08:58  38 of 48 START test assert_monthly_sales_covers_every_month .................... [RUN]
+12:08:58  38 of 48 PASS assert_monthly_sales_covers_every_month .......................... [PASS in 0.09s]
+12:08:58  39 of 48 START test not_null_monthly_sales_orders .............................. [RUN]
+12:08:58  39 of 48 PASS not_null_monthly_sales_orders .................................... [PASS in 0.04s]
+12:08:58  40 of 48 START test not_null_monthly_sales_year_month .......................... [RUN]
+12:08:58  40 of 48 PASS not_null_monthly_sales_year_month ................................ [PASS in 0.04s]
+12:08:58  41 of 48 START test unique_monthly_sales_year_month ............................ [RUN]
+12:08:58  41 of 48 PASS unique_monthly_sales_year_month .................................. [PASS in 0.04s]
+12:08:58  42 of 48 START test value_between_monthly_sales_cancellation_rate__1__0 ........ [RUN]
+12:08:58  42 of 48 PASS value_between_monthly_sales_cancellation_rate__1__0 .............. [PASS in 0.04s]
+12:08:58  43 of 48 START test value_between_monthly_sales_gross_revenue_gbp__1_0e12__0 ... [RUN]
+12:08:58  43 of 48 PASS value_between_monthly_sales_gross_revenue_gbp__1_0e12__0 ......... [PASS in 0.05s]
+12:08:58  44 of 48 START test value_between_monthly_sales_orders__1000000__0 ............. [RUN]
+12:08:58  44 of 48 PASS value_between_monthly_sales_orders__1000000__0 ................... [PASS in 0.04s]
+12:08:58  45 of 48 START test assert_marts_reconcile_with_fact ........................... [RUN]
+12:08:58  45 of 48 PASS assert_marts_reconcile_with_fact ................................. [PASS in 0.09s]
+12:08:58  46 of 48 START test not_null_product_sales_stock_code .......................... [RUN]
+12:08:58  46 of 48 PASS not_null_product_sales_stock_code ................................ [PASS in 0.04s]
+12:08:58  47 of 48 START test relationships_product_sales_stock_code__stock_code__source_dw_dim_product_  [RUN]
+12:08:58  47 of 48 PASS relationships_product_sales_stock_code__stock_code__source_dw_dim_product_  [PASS in 0.06s]
+12:08:58  48 of 48 START test unique_product_sales_stock_code ............................ [RUN]
+12:08:59  48 of 48 PASS unique_product_sales_stock_code .................................. [PASS in 0.05s]
+12:08:59  
+12:08:59  Finished running 3 table models, 44 data tests, 1 view model in 0 hours 0 minutes and 5.34 seconds (5.34s).
+12:08:59  
+12:08:59  Completed successfully
+12:08:59  
+12:08:59  Done. PASS=48 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=48

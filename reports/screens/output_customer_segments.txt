@@ -1,0 +1,19 @@
+retail.duckdb> SELECT customer_id, recency_days, frequency, round(monetary_gbp, 2) AS monetary_gbp, country,
+               segment, model_version, snapshot_date FROM mart.customer_segments ORDER BY monetary_gbp DESC
+               LIMIT 10;
+┌─────────────┬──────────────┬───────────┬──────────────┬────────────────┬───────────┬────────────────┬───────────────┐
+│ customer_id │ recency_days │ frequency │ monetary_gbp │    country     │  segment  │ model_version  │ snapshot_date │
+│    int64    │    int64     │   int64   │    double    │    varchar     │  varchar  │    varchar     │     date      │
+├─────────────┼──────────────┼───────────┼──────────────┼────────────────┼───────────┼────────────────┼───────────────┤
+│       18102 │            1 │       145 │    578408.64 │ United Kingdom │ Champions │ rfm-kmeans-1.0 │ 2011-12-10    │
+│       14646 │            2 │       145 │    523202.74 │ Netherlands    │ Champions │ rfm-kmeans-1.0 │ 2011-12-10    │
+│       14156 │           10 │       144 │    297775.01 │ Ireland        │ Champions │ rfm-kmeans-1.0 │ 2011-12-10    │
+│       14911 │            2 │       373 │    258522.43 │ Ireland        │ Champions │ rfm-kmeans-1.0 │ 2011-12-10    │
+│       17450 │            9 │        51 │    233643.91 │ United Kingdom │ Champions │ rfm-kmeans-1.0 │ 2011-12-10    │
+│       13694 │            4 │       143 │     190391.5 │ United Kingdom │ Champions │ rfm-kmeans-1.0 │ 2011-12-10    │
+│       17511 │            3 │        60 │    168504.44 │ United Kingdom │ Champions │ rfm-kmeans-1.0 │ 2011-12-10    │
+│       12415 │           25 │        24 │    143107.02 │ Australia      │ Champions │ rfm-kmeans-1.0 │ 2011-12-10    │
+│       16684 │            5 │        55 │    141530.29 │ United Kingdom │ Champions │ rfm-kmeans-1.0 │ 2011-12-10    │
+│       15061 │            4 │       127 │    124982.13 │ United Kingdom │ Champions │ rfm-kmeans-1.0 │ 2011-12-10    │
+└─────────────┴──────────────┴───────────┴──────────────┴────────────────┴───────────┴────────────────┴───────────────┘
+  10 rows                                                                                                   8 columns

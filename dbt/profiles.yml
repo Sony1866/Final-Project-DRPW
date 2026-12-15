@@ -1,0 +1,9 @@
+# The pipeline passes WAREHOUSE_PATH (see src/modeling/dbt_runner.py), so dbt always
+# writes to the same DuckDB file as the rest of the pipeline.
+retail:
+  target: prod
+  outputs:
+    prod:
+      type: duckdb
+      path: "{{ env_var('WAREHOUSE_PATH', '../data/warehouse/retail.duckdb') }}"
+      threads: 1   # DuckDB allows a single writer

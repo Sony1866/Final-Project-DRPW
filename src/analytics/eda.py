@@ -86,11 +86,10 @@ def run_eda(run_id: str) -> dict:
     ax.plot(x, monthly["net_revenue_gbp"] / 1e3, marker="o", ms=4, color=PALETTE[0])
     ax.set_xticks(x[::2])
     ax.set_xticklabels(monthly["year_month"].iloc[::2], rotation=45, ha="right")
-    ax.set_ylabel("Net revenue (GBP thousand)")
-    ax.set_title("Monthly net revenue (merchandise, after returns)")
+    ax.set_ylabel("Pendapatan bersih (ribu GBP)")
     peak = int(monthly["net_revenue_gbp"].idxmax())
     ax.annotate(
-        f"peak {monthly['year_month'][peak]}: £{monthly['net_revenue_gbp'][peak] / 1e6:.2f}M",
+        f"puncak {monthly['year_month'][peak]}: £{monthly['net_revenue_gbp'][peak] / 1e6:.2f} juta",
         (peak, monthly["net_revenue_gbp"][peak] / 1e3),
         xytext=(-110, -5),
         textcoords="offset points",
@@ -99,7 +98,7 @@ def run_eda(run_id: str) -> dict:
     )
     if monthly["year_month"].iloc[-1] == "2011-12":
         ax.annotate(
-            "Dec 2011: partial month (to 9 Dec)",
+            "Des 2011: data hanya s.d. 9 Des",
             (x[-1], monthly["net_revenue_gbp"].iloc[-1] / 1e3),
             xytext=(-160, 10),
             textcoords="offset points",
@@ -114,8 +113,7 @@ def run_eda(run_id: str) -> dict:
     top = country[country["country_name"] != "United Kingdom"].head(10).iloc[::-1]
     fig, ax = plt.subplots(figsize=(7, 3.6))
     ax.barh(top["country_name"], top["net_revenue_gbp"] / 1e3, color=PALETTE[0], height=0.6)
-    ax.set_xlabel("Net revenue (GBP thousand)")
-    ax.set_title(f"Top-10 export countries (UK = {share_uk:.0%} of revenue, not shown)")
+    ax.set_xlabel("Pendapatan bersih (ribu GBP)")
     ax.grid(axis="y", visible=False)
     savefig(fig, "eda_top_countries.png")
 
@@ -123,8 +121,7 @@ def run_eda(run_id: str) -> dict:
     tp = product.iloc[::-1]
     fig, ax = plt.subplots(figsize=(7, 3.6))
     ax.barh(tp["description"].str.slice(0, 34), tp["net_revenue_gbp"] / 1e3, color=PALETTE[0], height=0.6)
-    ax.set_xlabel("Net revenue (GBP thousand)")
-    ax.set_title("Top-10 products by net revenue")
+    ax.set_xlabel("Pendapatan bersih (ribu GBP)")
     ax.grid(axis="y", visible=False)
     savefig(fig, "eda_top_products.png")
 
@@ -135,14 +132,13 @@ def run_eda(run_id: str) -> dict:
     cmap = LinearSegmentedColormap.from_list("seq", ["#f4f8fd"] + SEQUENTIAL)
     fig, ax = plt.subplots(figsize=(9, 2.8))
     im = ax.imshow(pivot.values / 1e3, aspect="auto", cmap=cmap)
-    days = {1: "Mon", 2: "Tue", 3: "Wed", 4: "Thu", 5: "Fri", 6: "Sat", 7: "Sun"}
+    days = {1: "Senin", 2: "Selasa", 3: "Rabu", 4: "Kamis", 5: "Jumat", 6: "Sabtu", 7: "Minggu"}
     ax.set_yticks(range(len(pivot.index)))
     ax.set_yticklabels([days[d] for d in pivot.index])
     ax.set_xticks(range(len(pivot.columns)))
     ax.set_xticklabels([f"{h:02d}" for h in pivot.columns])
-    ax.set_xlabel("Hour of day")
+    ax.set_xlabel("Jam")
     ax.grid(False)
-    ax.set_title("When is revenue generated? (GBP thousand, all months)")
     fig.colorbar(im, ax=ax, fraction=0.025)
     savefig(fig, "eda_weekday_hour.png")
 
@@ -152,9 +148,8 @@ def run_eda(run_id: str) -> dict:
     ax.hist(np.log10(ov[ov > 0]), bins=60, color=PALETTE[0], edgecolor="white", linewidth=0.5)
     ax.set_xticks([0, 1, 2, 3, 4])
     ax.set_xticklabels(["£1", "£10", "£100", "£1k", "£10k"])
-    ax.set_xlabel("Order value (log scale)")
-    ax.set_ylabel("Orders")
-    ax.set_title(f"Order value distribution (median £{ov.median():.0f})")
+    ax.set_xlabel("Nilai order (skala log)")
+    ax.set_ylabel("Jumlah order")
     savefig(fig, "eda_order_value.png")
 
     # 6. cancellation rate
@@ -162,8 +157,7 @@ def run_eda(run_id: str) -> dict:
     ax.plot(x, monthly["cancellation_rate"] * 100, marker="o", ms=4, color=PALETTE[0])
     ax.set_xticks(x[::2])
     ax.set_xticklabels(monthly["year_month"].iloc[::2], rotation=45, ha="right")
-    ax.set_ylabel("% of invoices")
-    ax.set_title("Share of invoices that are cancellations")
+    ax.set_ylabel("Persentase invoice (%)")
     savefig(fig, "eda_cancellation_rate.png")
 
     # 7. quarantine reasons
@@ -171,8 +165,7 @@ def run_eda(run_id: str) -> dict:
         qd = quarantine.iloc[::-1]
         fig, ax = plt.subplots(figsize=(7, 2.6))
         ax.barh(qd["rule"], qd["failed"], color=PALETTE[0], height=0.6)
-        ax.set_xlabel("Rows failing rule (a row may fail several)")
-        ax.set_title("Quarantine reasons (data contract, reject rules)")
+        ax.set_xlabel("Jumlah baris yang melanggar aturan")
         ax.grid(axis="y", visible=False)
         savefig(fig, "dq_quarantine_reasons.png")
 

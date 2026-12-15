@@ -7,7 +7,7 @@
 
 x-airflow-common: &airflow-common
   build: .
-  image: online-retail-pipeline:latest
+  image: ${PIPELINE_IMAGE:-online-retail-pipeline:latest}
   env_file:
     - path: .env
       required: false
@@ -23,6 +23,7 @@ x-airflow-common: &airflow-common
     - ./dags:/opt/project/dags
     - ./src:/opt/project/src
     - ./sql:/opt/project/sql
+    - ./dbt:/opt/project/dbt
     - ./config:/opt/project/config
     - ./data:/opt/project/data
     - ./reports:/opt/project/reports
@@ -49,11 +50,13 @@ services:
 
   airflow-init:
     <<: *airflow-common
-    entrypoint: /bin/bash
+    entrypoint: /entrypoint
     command:
+      - bash
       - -c
       - |
-        airflow db migrate &&
+        set -e
+        airflow db migrate
         airflow users create --role Admin --username "$${_AIRFLOW_WWW_USER_USERNAME:-airflow}" \
           --password "$${_AIRFLOW_WWW_USER_PASSWORD:-airflow}" --firstname Admin --lastname User \
           --email admin@example.org || true
@@ -63,7 +66,7 @@ services:
     <<: *airflow-common
     command: webserver
     ports:
-      - "8080:8080"
+      - "${AIRFLOW_PORT:-8080}:8080"
     healthcheck:
       test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
       interval: 30s

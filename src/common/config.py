@@ -10,6 +10,25 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
+def _load_dotenv() -> None:
+    """Load key=value pairs from PROJECT_ROOT/.env for local CLI runs (Docker Compose
+    loads .env itself). Skipped under pytest; never overrides already-set env vars."""
+    if os.getenv("PYTEST_CURRENT_TEST"):
+        return
+    env_file = PROJECT_ROOT / ".env"
+    if not env_file.is_file():
+        return
+    for raw in env_file.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, val = line.partition("=")
+        key = key.strip()
+        val = val.strip().strip('"').strip("'")
+        if key:
+            os.environ.setdefault(key, val)
+
+
 def _env_path(name: str, default: Path) -> Path:
     value = os.getenv(name)
     return Path(value).resolve() if value else default
@@ -53,6 +72,8 @@ class Settings:
 
     # Monitoring / alerting
     alert_webhook_url: str | None = field(default_factory=lambda: os.getenv("ALERT_WEBHOOK_URL") or None)
+    telegram_bot_token: str | None = field(default_factory=lambda: os.getenv("TELEGRAM_BOT_TOKEN") or None)
+    telegram_chat_id: str | None = field(default_factory=lambda: os.getenv("TELEGRAM_CHAT_ID") or None)
 
     # Analytics
     random_state: int = field(default_factory=lambda: int(os.getenv("RANDOM_STATE", "42")))
@@ -108,6 +129,7 @@ class Settings:
 
 def get_settings() -> Settings:
     """Settings are re-read on each call so tests can monkeypatch env vars."""
+    _load_dotenv()
     s = Settings()
     s.ensure_dirs()
     return s

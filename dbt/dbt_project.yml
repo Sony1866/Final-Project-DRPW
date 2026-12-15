@@ -1,0 +1,25 @@
+# dbt project: analytical layer (view + marts) on top of the DuckDB star schema.
+# The star schema itself (dw.dim_*, dw.fact_sales) is loaded incrementally by
+# src/modeling/warehouse.py and is declared here as a dbt *source*.
+name: retail_analytics
+version: "1.0.0"
+config-version: 2
+profile: retail
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+clean-targets: ["target", "logs"]
+
+models:
+  retail_analytics:
+    intermediate:
+      +schema: dw
+      +materialized: view
+    marts:
+      +schema: mart
+      +materialized: table
+
+vars:
+  # analysable sales = merchandise lines that are not extreme outliers
+  analysable_product_type: merchandise

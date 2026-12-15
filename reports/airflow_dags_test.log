@@ -1,178 +1,397 @@
-[2026-12-03T16:23:12.725+0700] {dagbag.py:588} INFO - Filling up the DagBag from /home/sony/Downloads/Final Project DPW/dags
-[2026-12-03T16:23:12.766+0700] {dag.py:4435} INFO - dagrun id: online_retail_pipeline
-[2026-12-03T16:23:12.775+0700] {dag.py:4451} INFO - created dagrun <DagRun online_retail_pipeline @ 2026-12-03 00:00:00+00:00: manual__2026-12-03T00:00:00+00:00, state:running, queued_at: None. externally triggered: False>
-[2026-12-03T16:23:12.858+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=prepare map_index=-1
-[2026-12-03T16:23:12.859+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.prepare manual__2026-12-03T00:00:00+00:00 [scheduled]>
-[2026-12-03 16:23:12,895] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='prepare' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:12.895+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='prepare' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:12.898+0700] {taskinstance.py:731} INFO - ::endgroup::
-[2026-12-03 16:23:12,955] {python.py:240} INFO - Done. Returned value was: {'full_refresh': False}
-[2026-12-03T16:23:12.955+0700] {python.py:240} INFO - Done. Returned value was: {'full_refresh': False}
-[2026-12-03T16:23:12.965+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
-[2026-12-03T16:23:12.966+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=prepare, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T092312
-[2026-12-03T16:23:12.972+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=prepare map_index=-1
-[2026-12-03T16:23:12.985+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=ingest_retail map_index=-1
-[2026-12-03T16:23:12.985+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.ingest_retail manual__2026-12-03T00:00:00+00:00 [scheduled]>
-[2026-12-03 16:23:13,004] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='ingest_retail' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:13.004+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='ingest_retail' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:13.004+0700] {taskinstance.py:731} INFO - ::endgroup::
-2026-12-03 16:23:13,004 INFO [pipeline.audit] task=ingest_retail run_id=manual__2026-12-03T00_00_00_00_00 started
-[2026-12-03T16:23:13.004+0700] {audit.py:62} INFO - task=ingest_retail run_id=manual__2026-12-03T00_00_00_00_00 started
-2026-12-03 16:23:13,324 INFO [pipeline.ingestion.retail] landing file present (sha256=32569a66f384...), download skipped
-[2026-12-03T16:23:13.324+0700] {retail_source.py:88} INFO - landing file present (sha256=32569a66f384...), download skipped
-2026-12-03 16:23:20,083 INFO [pipeline.ingestion.retail] raw partitions written: none (up to date) (rows=0)
-[2026-12-03T16:23:20.083+0700] {retail_source.py:181} INFO - raw partitions written: none (up to date) (rows=0)
-2026-12-03 16:23:20,151 INFO [pipeline.audit] task=ingest_retail run_id=manual__2026-12-03T00_00_00_00_00 success in 7.1s metrics={"source": "kaggle", "source_sha256": "32569a66f3842a82", "months_written": [], "rows_written": 0, "raw_partitions_total": 25, "ingested_until": "2011-12"}
-[2026-12-03T16:23:20.151+0700] {audit.py:77} INFO - task=ingest_retail run_id=manual__2026-12-03T00_00_00_00_00 success in 7.1s metrics={"source": "kaggle", "source_sha256": "32569a66f3842a82", "months_written": [], "rows_written": 0, "raw_partitions_total": 25, "ingested_until": "2011-12"}
-[2026-12-03 16:23:20,151] {python.py:240} INFO - Done. Returned value was: {'source': 'kaggle', 'source_sha256': '32569a66f3842a82', 'months_written': [], 'rows_written': 0, 'raw_partitions_total': 25, 'ingested_until': '2011-12'}
-[2026-12-03T16:23:20.151+0700] {python.py:240} INFO - Done. Returned value was: {'source': 'kaggle', 'source_sha256': '32569a66f3842a82', 'months_written': [], 'rows_written': 0, 'raw_partitions_total': 25, 'ingested_until': '2011-12'}
-[2026-12-03T16:23:20.184+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
-[2026-12-03T16:23:20.184+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=ingest_retail, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T092320
-[2026-12-03T16:23:20.194+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=ingest_retail map_index=-1
-[2026-12-03T16:23:20.195+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=ingest_fx map_index=-1
-[2026-12-03T16:23:20.195+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.ingest_fx manual__2026-12-03T00:00:00+00:00 [scheduled]>
-[2026-12-03 16:23:20,229] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='ingest_fx' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:20.229+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='ingest_fx' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:20.229+0700] {taskinstance.py:731} INFO - ::endgroup::
-2026-12-03 16:23:20,230 INFO [pipeline.audit] task=ingest_fx run_id=manual__2026-12-03T00_00_00_00_00 started
-[2026-12-03T16:23:20.230+0700] {audit.py:62} INFO - task=ingest_fx run_id=manual__2026-12-03T00_00_00_00_00 started
-2026-12-03 16:23:20,251 INFO [pipeline.ingestion.fx] fx rates up to date (watermark 2011-12-31)
-[2026-12-03T16:23:20.251+0700] {fx_api.py:128} INFO - fx rates up to date (watermark 2011-12-31)
-2026-12-03 16:23:20,319 INFO [pipeline.audit] task=ingest_fx run_id=manual__2026-12-03T00_00_00_00_00 success in 0.1s metrics={"pages": 0, "rows_new": 0, "rows_total": 1118, "last_date": "2011-12-31"}
-[2026-12-03T16:23:20.319+0700] {audit.py:77} INFO - task=ingest_fx run_id=manual__2026-12-03T00_00_00_00_00 success in 0.1s metrics={"pages": 0, "rows_new": 0, "rows_total": 1118, "last_date": "2011-12-31"}
-[2026-12-03 16:23:20,319] {python.py:240} INFO - Done. Returned value was: {'pages': 0, 'rows_new': 0, 'rows_total': 1118, 'last_date': '2011-12-31'}
-[2026-12-03T16:23:20.319+0700] {python.py:240} INFO - Done. Returned value was: {'pages': 0, 'rows_new': 0, 'rows_total': 1118, 'last_date': '2011-12-31'}
-[2026-12-03T16:23:20.331+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
-[2026-12-03T16:23:20.331+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=ingest_fx, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T092320
-[2026-12-03T16:23:20.339+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=ingest_fx map_index=-1
-[2026-12-03T16:23:20.358+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=validate map_index=-1
-[2026-12-03T16:23:20.359+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.validate manual__2026-12-03T00:00:00+00:00 [scheduled]>
-[2026-12-03 16:23:20,479] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:20.479+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:20.480+0700] {taskinstance.py:731} INFO - ::endgroup::
-2026-12-03 16:23:20,480 INFO [pipeline.audit] task=validate run_id=manual__2026-12-03T00_00_00_00_00 started
-[2026-12-03T16:23:20.480+0700] {audit.py:62} INFO - task=validate run_id=manual__2026-12-03T00_00_00_00_00 started
-2026-12-03 16:23:20,572 INFO [pipeline.audit] task=validate run_id=manual__2026-12-03T00_00_00_00_00 success in 0.1s metrics={"months": [], "rows_in": 0, "rows_valid": 0, "rows_quarantined": 0, "reject_reasons": {}}
-[2026-12-03T16:23:20.572+0700] {audit.py:77} INFO - task=validate run_id=manual__2026-12-03T00_00_00_00_00 success in 0.1s metrics={"months": [], "rows_in": 0, "rows_valid": 0, "rows_quarantined": 0, "reject_reasons": {}}
-[2026-12-03 16:23:20,573] {python.py:240} INFO - Done. Returned value was: {'months': [], 'rows_in': 0, 'rows_valid': 0, 'rows_quarantined': 0, 'reject_reasons': {}}
-[2026-12-03T16:23:20.573+0700] {python.py:240} INFO - Done. Returned value was: {'months': [], 'rows_in': 0, 'rows_valid': 0, 'rows_quarantined': 0, 'reject_reasons': {}}
-[2026-12-03T16:23:20.584+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
-[2026-12-03T16:23:20.585+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=validate, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T092320
-[2026-12-03T16:23:20.597+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=validate map_index=-1
-[2026-12-03T16:23:20.617+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=transform map_index=-1
-[2026-12-03T16:23:20.617+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.transform manual__2026-12-03T00:00:00+00:00 [scheduled]>
-[2026-12-03 16:23:20,641] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='transform' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:20.641+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='transform' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:20.642+0700] {taskinstance.py:731} INFO - ::endgroup::
-2026-12-03 16:23:20,642 INFO [pipeline.audit] task=transform run_id=manual__2026-12-03T00_00_00_00_00 started
-[2026-12-03T16:23:20.642+0700] {audit.py:62} INFO - task=transform run_id=manual__2026-12-03T00_00_00_00_00 started
-2026-12-03 16:23:20,711 INFO [pipeline.audit] task=transform run_id=manual__2026-12-03T00_00_00_00_00 success in 0.1s metrics={"months": [], "rows_out": 0, "duplicates_removed": 0, "cancellations": 0, "non_product_lines": 0, "outliers": 0, "missing_customer": 0}
-[2026-12-03T16:23:20.711+0700] {audit.py:77} INFO - task=transform run_id=manual__2026-12-03T00_00_00_00_00 success in 0.1s metrics={"months": [], "rows_out": 0, "duplicates_removed": 0, "cancellations": 0, "non_product_lines": 0, "outliers": 0, "missing_customer": 0}
-[2026-12-03 16:23:20,711] {python.py:240} INFO - Done. Returned value was: {'months': [], 'rows_out': 0, 'duplicates_removed': 0, 'cancellations': 0, 'non_product_lines': 0, 'outliers': 0, 'missing_customer': 0}
-[2026-12-03T16:23:20.711+0700] {python.py:240} INFO - Done. Returned value was: {'months': [], 'rows_out': 0, 'duplicates_removed': 0, 'cancellations': 0, 'non_product_lines': 0, 'outliers': 0, 'missing_customer': 0}
-[2026-12-03T16:23:20.721+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
-[2026-12-03T16:23:20.722+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=transform, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T092320
-[2026-12-03T16:23:20.729+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=transform map_index=-1
-[2026-12-03T16:23:20.743+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=load_warehouse map_index=-1
-[2026-12-03T16:23:20.743+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.load_warehouse manual__2026-12-03T00:00:00+00:00 [scheduled]>
-[2026-12-03 16:23:20,763] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='load_warehouse' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:20.763+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='load_warehouse' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:20.764+0700] {taskinstance.py:731} INFO - ::endgroup::
-2026-12-03 16:23:20,764 INFO [pipeline.audit] task=load_warehouse run_id=manual__2026-12-03T00_00_00_00_00 started
-[2026-12-03T16:23:20.764+0700] {audit.py:62} INFO - task=load_warehouse run_id=manual__2026-12-03T00_00_00_00_00 started
-2026-12-03 16:23:21,038 INFO [pipeline.warehouse] warehouse load: staged=0 fact=0 dims={'dim_date': 761, 'dim_country': 43, 'dim_product': 4759, 'dim_customer': 5940}
-[2026-12-03T16:23:21.038+0700] {warehouse.py:249} INFO - warehouse load: staged=0 fact=0 dims={'dim_date': 761, 'dim_country': 43, 'dim_product': 4759, 'dim_customer': 5940}
-2026-12-03 16:23:21,114 INFO [pipeline.audit] task=load_warehouse run_id=manual__2026-12-03T00_00_00_00_00 success in 0.3s metrics={"months": [], "staged_rows": 0, "fact_rows_loaded": 0, "dim_date": 761, "dim_country": 43, "dim_product": 4759, "dim_customer": 5940}
-[2026-12-03T16:23:21.114+0700] {audit.py:77} INFO - task=load_warehouse run_id=manual__2026-12-03T00_00_00_00_00 success in 0.3s metrics={"months": [], "staged_rows": 0, "fact_rows_loaded": 0, "dim_date": 761, "dim_country": 43, "dim_product": 4759, "dim_customer": 5940}
-[2026-12-03 16:23:21,115] {python.py:240} INFO - Done. Returned value was: {'months': [], 'staged_rows': 0, 'fact_rows_loaded': 0, 'dim_date': 761, 'dim_country': 43, 'dim_product': 4759, 'dim_customer': 5940}
-[2026-12-03T16:23:21.115+0700] {python.py:240} INFO - Done. Returned value was: {'months': [], 'staged_rows': 0, 'fact_rows_loaded': 0, 'dim_date': 761, 'dim_country': 43, 'dim_product': 4759, 'dim_customer': 5940}
-[2026-12-03T16:23:21.126+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
-[2026-12-03T16:23:21.126+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=load_warehouse, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T092321
-[2026-12-03T16:23:21.133+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=load_warehouse map_index=-1
-[2026-12-03T16:23:21.151+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=warehouse_checks map_index=-1
-[2026-12-03T16:23:21.151+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.warehouse_checks manual__2026-12-03T00:00:00+00:00 [scheduled]>
-[2026-12-03 16:23:21,178] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='warehouse_checks' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:21.178+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='warehouse_checks' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:21.179+0700] {taskinstance.py:731} INFO - ::endgroup::
-2026-12-03 16:23:21,179 INFO [pipeline.audit] task=warehouse_checks run_id=manual__2026-12-03T00_00_00_00_00 started
-[2026-12-03T16:23:21.179+0700] {audit.py:62} INFO - task=warehouse_checks run_id=manual__2026-12-03T00_00_00_00_00 started
-2026-12-03 16:23:21,615 INFO [pipeline.audit] task=warehouse_checks run_id=manual__2026-12-03T00_00_00_00_00 success in 0.4s metrics={"checks": 12, "failed": 0, "fact_rows": 1027015}
-[2026-12-03T16:23:21.615+0700] {audit.py:77} INFO - task=warehouse_checks run_id=manual__2026-12-03T00_00_00_00_00 success in 0.4s metrics={"checks": 12, "failed": 0, "fact_rows": 1027015}
-[2026-12-03 16:23:21,615] {python.py:240} INFO - Done. Returned value was: {'checks': 12, 'failed': 0, 'fact_rows': 1027015}
-[2026-12-03T16:23:21.615+0700] {python.py:240} INFO - Done. Returned value was: {'checks': 12, 'failed': 0, 'fact_rows': 1027015}
-[2026-12-03T16:23:21.625+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
-[2026-12-03T16:23:21.625+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=warehouse_checks, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T092321
-[2026-12-03T16:23:21.634+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=warehouse_checks map_index=-1
-[2026-12-03T16:23:21.652+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=build_marts map_index=-1
-[2026-12-03T16:23:21.652+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.build_marts manual__2026-12-03T00:00:00+00:00 [scheduled]>
-[2026-12-03 16:23:21,682] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='build_marts' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:21.682+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='build_marts' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:21.682+0700] {taskinstance.py:731} INFO - ::endgroup::
-2026-12-03 16:23:21,683 INFO [pipeline.audit] task=build_marts run_id=manual__2026-12-03T00_00_00_00_00 started
-[2026-12-03T16:23:21.683+0700] {audit.py:62} INFO - task=build_marts run_id=manual__2026-12-03T00_00_00_00_00 started
-2026-12-03 16:23:22,287 INFO [pipeline.audit] task=build_marts run_id=manual__2026-12-03T00_00_00_00_00 success in 0.6s metrics={"monthly_sales": 25, "country_sales": 43, "product_sales": 4736}
-[2026-12-03T16:23:22.287+0700] {audit.py:77} INFO - task=build_marts run_id=manual__2026-12-03T00_00_00_00_00 success in 0.6s metrics={"monthly_sales": 25, "country_sales": 43, "product_sales": 4736}
-[2026-12-03 16:23:22,287] {python.py:240} INFO - Done. Returned value was: {'monthly_sales': 25, 'country_sales': 43, 'product_sales': 4736}
-[2026-12-03T16:23:22.287+0700] {python.py:240} INFO - Done. Returned value was: {'monthly_sales': 25, 'country_sales': 43, 'product_sales': 4736}
-[2026-12-03T16:23:22.299+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
-[2026-12-03T16:23:22.300+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=build_marts, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T092322
-[2026-12-03T16:23:22.308+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=build_marts map_index=-1
-[2026-12-03T16:23:22.325+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=segmentation map_index=-1
-[2026-12-03T16:23:22.325+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.segmentation manual__2026-12-03T00:00:00+00:00 [scheduled]>
-[2026-12-03 16:23:22,353] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='segmentation' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:22.353+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='segmentation' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:22.353+0700] {taskinstance.py:731} INFO - ::endgroup::
-2026-12-03 16:23:22,354 INFO [pipeline.audit] task=segmentation run_id=manual__2026-12-03T00_00_00_00_00 started
-[2026-12-03T16:23:22.354+0700] {audit.py:62} INFO - task=segmentation run_id=manual__2026-12-03T00_00_00_00_00 started
-2026-12-03 16:23:30,060 INFO [pipeline.analytics.segmentation] segmentation: k=4 silhouette=0.364 ARI=0.950
-[2026-12-03T16:23:30.060+0700] {segmentation.py:199} INFO - segmentation: k=4 silhouette=0.364 ARI=0.950
-2026-12-03 16:23:30,123 INFO [pipeline.audit] task=segmentation run_id=manual__2026-12-03T00_00_00_00_00 success in 7.8s metrics={"customers_scored": 5832, "k": 4, "silhouette": 0.3639, "davies_bouldin": 0.93, "bootstrap_ari": 0.9503}
-[2026-12-03T16:23:30.123+0700] {audit.py:77} INFO - task=segmentation run_id=manual__2026-12-03T00_00_00_00_00 success in 7.8s metrics={"customers_scored": 5832, "k": 4, "silhouette": 0.3639, "davies_bouldin": 0.93, "bootstrap_ari": 0.9503}
-[2026-12-03 16:23:30,123] {python.py:240} INFO - Done. Returned value was: {'customers_scored': 5832, 'k': 4, 'silhouette': 0.3639, 'davies_bouldin': 0.93, 'bootstrap_ari': 0.9503}
-[2026-12-03T16:23:30.123+0700] {python.py:240} INFO - Done. Returned value was: {'customers_scored': 5832, 'k': 4, 'silhouette': 0.3639, 'davies_bouldin': 0.93, 'bootstrap_ari': 0.9503}
-[2026-12-03T16:23:30.134+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
-[2026-12-03T16:23:30.134+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=segmentation, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T092330
-[2026-12-03T16:23:30.143+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=segmentation map_index=-1
-[2026-12-03T16:23:30.160+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=eda_report map_index=-1
-[2026-12-03T16:23:30.160+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.eda_report manual__2026-12-03T00:00:00+00:00 [scheduled]>
-[2026-12-03 16:23:30,191] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='eda_report' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:30.191+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='eda_report' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:30.193+0700] {taskinstance.py:731} INFO - ::endgroup::
-2026-12-03 16:23:30,193 INFO [pipeline.audit] task=eda_report run_id=manual__2026-12-03T00_00_00_00_00 started
-[2026-12-03T16:23:30.193+0700] {audit.py:62} INFO - task=eda_report run_id=manual__2026-12-03T00_00_00_00_00 started
-2026-12-03 16:23:32,141 INFO [pipeline.analytics.eda] EDA written: 25 months, total net revenue £18881092
-[2026-12-03T16:23:32.141+0700] {eda.py:202} INFO - EDA written: 25 months, total net revenue £18881092
-2026-12-03 16:23:32,206 INFO [pipeline.audit] task=eda_report run_id=manual__2026-12-03T00_00_00_00_00 success in 2.0s metrics={"months": 25, "net_revenue_gbp_total": 18881092.1, "orders_total": 39511, "peak_month": "2011-11"}
-[2026-12-03T16:23:32.206+0700] {audit.py:77} INFO - task=eda_report run_id=manual__2026-12-03T00_00_00_00_00 success in 2.0s metrics={"months": 25, "net_revenue_gbp_total": 18881092.1, "orders_total": 39511, "peak_month": "2011-11"}
-[2026-12-03 16:23:32,207] {python.py:240} INFO - Done. Returned value was: {'months': 25, 'net_revenue_gbp_total': 18881092.1, 'orders_total': 39511, 'peak_month': '2011-11'}
-[2026-12-03T16:23:32.207+0700] {python.py:240} INFO - Done. Returned value was: {'months': 25, 'net_revenue_gbp_total': 18881092.1, 'orders_total': 39511, 'peak_month': '2011-11'}
-[2026-12-03T16:23:32.222+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
-[2026-12-03T16:23:32.222+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=eda_report, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T092332
-[2026-12-03T16:23:32.229+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=eda_report map_index=-1
-[2026-12-03T16:23:32.247+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=health_report map_index=-1
-[2026-12-03T16:23:32.247+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.health_report manual__2026-12-03T00:00:00+00:00 [scheduled]>
-[2026-12-03 16:23:32,277] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='health_report' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:32.277+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='health_report' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:32.277+0700] {taskinstance.py:731} INFO - ::endgroup::
-2026-12-03 16:23:32,278 INFO [pipeline.audit] task=health_report run_id=manual__2026-12-03T00_00_00_00_00 started
-[2026-12-03T16:23:32.278+0700] {audit.py:62} INFO - task=health_report run_id=manual__2026-12-03T00_00_00_00_00 started
-2026-12-03 16:23:32,370 INFO [pipeline.monitoring] health: healthy []
-[2026-12-03T16:23:32.370+0700] {health.py:130} INFO - health: healthy []
-2026-12-03 16:23:32,437 INFO [pipeline.audit] task=health_report run_id=manual__2026-12-03T00_00_00_00_00 success in 0.2s metrics={"status": "healthy", "issues": [], "fact_rows": 1027015}
-[2026-12-03T16:23:32.437+0700] {audit.py:77} INFO - task=health_report run_id=manual__2026-12-03T00_00_00_00_00 success in 0.2s metrics={"status": "healthy", "issues": [], "fact_rows": 1027015}
-[2026-12-03 16:23:32,437] {python.py:240} INFO - Done. Returned value was: {'status': 'healthy', 'issues': [], 'fact_rows': 1027015}
-[2026-12-03T16:23:32.437+0700] {python.py:240} INFO - Done. Returned value was: {'status': 'healthy', 'issues': [], 'fact_rows': 1027015}
-[2026-12-03T16:23:32.447+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
-[2026-12-03T16:23:32.447+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=health_report, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T092332
-[2026-12-03T16:23:32.457+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=health_report map_index=-1
-[2026-12-03T16:23:32.472+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=end map_index=-1
-[2026-12-03T16:23:32.472+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.end manual__2026-12-03T00:00:00+00:00 [scheduled]>
-[2026-12-03 16:23:32,500] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='end' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:32.500+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='end' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
-[2026-12-03T16:23:32.501+0700] {taskinstance.py:731} INFO - ::endgroup::
-[2026-12-03T16:23:32.504+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
-[2026-12-03T16:23:32.505+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=end, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T092332
-[2026-12-03T16:23:32.513+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=end map_index=-1
-[2026-12-03T16:23:32.518+0700] {dagrun.py:854} INFO - Marking run <DagRun online_retail_pipeline @ 2026-12-03 00:00:00+00:00: manual__2026-12-03T00:00:00+00:00, state:running, queued_at: None. externally triggered: False> successful
-[2026-12-03T16:23:32.519+0700] {dagrun.py:905} INFO - DagRun Finished: dag_id=online_retail_pipeline, execution_date=2026-12-03 00:00:00+00:00, run_id=manual__2026-12-03T00:00:00+00:00, run_start_date=2026-12-03 00:00:00+00:00, run_end_date=2026-12-03 09:23:32.519758+00:00, run_duration=33812.519758, state=success, external_trigger=False, run_type=manual, data_interval_start=2026-12-01 02:00:00+00:00, data_interval_end=2026-12-02 02:00:00+00:00, dag_hash=None
-airflow dags test online_retail_pipeline 2026-12-03  27.29s user 2.27s system 133% cpu 22.098 total
+[2026-12-03T18:44:18.773+0700] {dagbag.py:588} INFO - Filling up the DagBag from /home/sony/Downloads/Final Project DPW/dags
+[2026-12-03T18:44:18.936+0700] {dag.py:4435} INFO - dagrun id: online_retail_pipeline
+[2026-12-03T18:44:19.131+0700] {dag.py:4451} INFO - created dagrun <DagRun online_retail_pipeline @ 2026-12-03 00:00:00+00:00: manual__2026-12-03T00:00:00+00:00, state:running, queued_at: None. externally triggered: False>
+[2026-12-03T18:44:19.181+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=prepare map_index=-1
+[2026-12-03T18:44:19.181+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.prepare manual__2026-12-03T00:00:00+00:00 [scheduled]>
+[2026-12-03 18:44:19,278] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='prepare' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:44:19.278+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='prepare' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:44:19.283+0700] {taskinstance.py:731} INFO - ::endgroup::
+[2026-12-03 18:44:19,428] {python.py:240} INFO - Done. Returned value was: {'full_refresh': False}
+[2026-12-03T18:44:19.428+0700] {python.py:240} INFO - Done. Returned value was: {'full_refresh': False}
+[2026-12-03T18:44:19.450+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-03T18:44:19.451+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=prepare, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T114419
+[2026-12-03T18:44:19.463+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=prepare map_index=-1
+[2026-12-03T18:44:19.490+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=ingest_fx map_index=-1
+[2026-12-03T18:44:19.491+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.ingest_fx manual__2026-12-03T00:00:00+00:00 [scheduled]>
+[2026-12-03 18:44:19,528] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='ingest_fx' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:44:19.528+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='ingest_fx' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:44:19.529+0700] {taskinstance.py:731} INFO - ::endgroup::
+2026-12-03 18:44:19,530 INFO [pipeline.audit] task=ingest_fx run_id=manual__2026-12-03T00_00_00_00_00 started
+[2026-12-03T18:44:19.530+0700] {audit.py:62} INFO - task=ingest_fx run_id=manual__2026-12-03T00_00_00_00_00 started
+2026-12-03 18:44:20,226 INFO [pipeline.ingestion.fx] fx rates up to date (watermark 2011-12-31)
+[2026-12-03T18:44:20.226+0700] {fx_api.py:128} INFO - fx rates up to date (watermark 2011-12-31)
+2026-12-03 18:44:20,337 INFO [pipeline.audit] task=ingest_fx run_id=manual__2026-12-03T00_00_00_00_00 success in 0.8s metrics={"pages": 0, "rows_new": 0, "rows_total": 1118, "last_date": "2011-12-31"}
+[2026-12-03T18:44:20.337+0700] {audit.py:77} INFO - task=ingest_fx run_id=manual__2026-12-03T00_00_00_00_00 success in 0.8s metrics={"pages": 0, "rows_new": 0, "rows_total": 1118, "last_date": "2011-12-31"}
+[2026-12-03 18:44:20,338] {python.py:240} INFO - Done. Returned value was: {'pages': 0, 'rows_new': 0, 'rows_total': 1118, 'last_date': '2011-12-31'}
+[2026-12-03T18:44:20.338+0700] {python.py:240} INFO - Done. Returned value was: {'pages': 0, 'rows_new': 0, 'rows_total': 1118, 'last_date': '2011-12-31'}
+[2026-12-03T18:44:20.506+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-03T18:44:20.507+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=ingest_fx, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T114420
+[2026-12-03T18:44:20.521+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=ingest_fx map_index=-1
+[2026-12-03T18:44:20.522+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=ingest_retail map_index=-1
+[2026-12-03T18:44:20.522+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.ingest_retail manual__2026-12-03T00:00:00+00:00 [scheduled]>
+[2026-12-03 18:44:20,573] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='ingest_retail' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:44:20.573+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='ingest_retail' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:44:20.575+0700] {taskinstance.py:731} INFO - ::endgroup::
+2026-12-03 18:44:20,576 INFO [pipeline.audit] task=ingest_retail run_id=manual__2026-12-03T00_00_00_00_00 started
+[2026-12-03T18:44:20.576+0700] {audit.py:62} INFO - task=ingest_retail run_id=manual__2026-12-03T00_00_00_00_00 started
+2026-12-03 18:44:20,579 INFO [pipeline.ingestion.retail] landing file present (sha256=32569a66f384...), download skipped
+[2026-12-03T18:44:20.579+0700] {retail_source.py:88} INFO - landing file present (sha256=32569a66f384...), download skipped
+2026-12-03 18:44:33,078 INFO [pipeline.ingestion.retail] raw partitions written: none (up to date) (rows=0)
+[2026-12-03T18:44:33.078+0700] {retail_source.py:181} INFO - raw partitions written: none (up to date) (rows=0)
+2026-12-03 18:44:33,167 INFO [pipeline.audit] task=ingest_retail run_id=manual__2026-12-03T00_00_00_00_00 success in 12.6s metrics={"source": "kaggle", "source_sha256": "32569a66f3842a82", "months_written": [], "rows_written": 0, "raw_partitions_total": 25, "ingested_until": "2011-12"}
+[2026-12-03T18:44:33.167+0700] {audit.py:77} INFO - task=ingest_retail run_id=manual__2026-12-03T00_00_00_00_00 success in 12.6s metrics={"source": "kaggle", "source_sha256": "32569a66f3842a82", "months_written": [], "rows_written": 0, "raw_partitions_total": 25, "ingested_until": "2011-12"}
+[2026-12-03 18:44:33,168] {python.py:240} INFO - Done. Returned value was: {'source': 'kaggle', 'source_sha256': '32569a66f3842a82', 'months_written': [], 'rows_written': 0, 'raw_partitions_total': 25, 'ingested_until': '2011-12'}
+[2026-12-03T18:44:33.168+0700] {python.py:240} INFO - Done. Returned value was: {'source': 'kaggle', 'source_sha256': '32569a66f3842a82', 'months_written': [], 'rows_written': 0, 'raw_partitions_total': 25, 'ingested_until': '2011-12'}
+[2026-12-03T18:44:33.183+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-03T18:44:33.184+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=ingest_retail, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T114433
+[2026-12-03T18:44:33.194+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=ingest_retail map_index=-1
+[2026-12-03T18:44:33.223+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=validate map_index=-1
+[2026-12-03T18:44:33.224+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.validate manual__2026-12-03T00:00:00+00:00 [scheduled]>
+[2026-12-03 18:44:33,259] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:44:33.259+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:44:33.259+0700] {taskinstance.py:731} INFO - ::endgroup::
+2026-12-03 18:44:33,260 INFO [pipeline.audit] task=validate run_id=manual__2026-12-03T00_00_00_00_00 started
+[2026-12-03T18:44:33.260+0700] {audit.py:62} INFO - task=validate run_id=manual__2026-12-03T00_00_00_00_00 started
+2026-12-03 18:44:33,367 INFO [pipeline.audit] task=validate run_id=manual__2026-12-03T00_00_00_00_00 success in 0.1s metrics={"months": [], "rows_in": 0, "rows_valid": 0, "rows_quarantined": 0, "reject_reasons": {}}
+[2026-12-03T18:44:33.367+0700] {audit.py:77} INFO - task=validate run_id=manual__2026-12-03T00_00_00_00_00 success in 0.1s metrics={"months": [], "rows_in": 0, "rows_valid": 0, "rows_quarantined": 0, "reject_reasons": {}}
+[2026-12-03 18:44:33,368] {python.py:240} INFO - Done. Returned value was: {'months': [], 'rows_in': 0, 'rows_valid': 0, 'rows_quarantined': 0, 'reject_reasons': {}}
+[2026-12-03T18:44:33.368+0700] {python.py:240} INFO - Done. Returned value was: {'months': [], 'rows_in': 0, 'rows_valid': 0, 'rows_quarantined': 0, 'reject_reasons': {}}
+[2026-12-03T18:44:33.381+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-03T18:44:33.381+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=validate, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T114433
+[2026-12-03T18:44:33.393+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=validate map_index=-1
+[2026-12-03T18:44:33.423+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=transform map_index=-1
+[2026-12-03T18:44:33.424+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.transform manual__2026-12-03T00:00:00+00:00 [scheduled]>
+[2026-12-03 18:44:33,460] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='transform' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:44:33.460+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='transform' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:44:33.461+0700] {taskinstance.py:731} INFO - ::endgroup::
+2026-12-03 18:44:33,461 INFO [pipeline.audit] task=transform run_id=manual__2026-12-03T00_00_00_00_00 started
+[2026-12-03T18:44:33.461+0700] {audit.py:62} INFO - task=transform run_id=manual__2026-12-03T00_00_00_00_00 started
+2026-12-03 18:44:33,583 INFO [pipeline.audit] task=transform run_id=manual__2026-12-03T00_00_00_00_00 success in 0.1s metrics={"months": [], "rows_out": 0, "duplicates_removed": 0, "cancellations": 0, "non_product_lines": 0, "outliers": 0, "missing_customer": 0}
+[2026-12-03T18:44:33.583+0700] {audit.py:77} INFO - task=transform run_id=manual__2026-12-03T00_00_00_00_00 success in 0.1s metrics={"months": [], "rows_out": 0, "duplicates_removed": 0, "cancellations": 0, "non_product_lines": 0, "outliers": 0, "missing_customer": 0}
+[2026-12-03 18:44:33,584] {python.py:240} INFO - Done. Returned value was: {'months': [], 'rows_out': 0, 'duplicates_removed': 0, 'cancellations': 0, 'non_product_lines': 0, 'outliers': 0, 'missing_customer': 0}
+[2026-12-03T18:44:33.584+0700] {python.py:240} INFO - Done. Returned value was: {'months': [], 'rows_out': 0, 'duplicates_removed': 0, 'cancellations': 0, 'non_product_lines': 0, 'outliers': 0, 'missing_customer': 0}
+[2026-12-03T18:44:33.597+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-03T18:44:33.598+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=transform, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T114433
+[2026-12-03T18:44:33.608+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=transform map_index=-1
+[2026-12-03T18:44:33.631+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=load_warehouse map_index=-1
+[2026-12-03T18:44:33.632+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.load_warehouse manual__2026-12-03T00:00:00+00:00 [scheduled]>
+[2026-12-03 18:44:33,673] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='load_warehouse' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:44:33.673+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='load_warehouse' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:44:33.674+0700] {taskinstance.py:731} INFO - ::endgroup::
+2026-12-03 18:44:33,675 INFO [pipeline.audit] task=load_warehouse run_id=manual__2026-12-03T00_00_00_00_00 started
+[2026-12-03T18:44:33.675+0700] {audit.py:62} INFO - task=load_warehouse run_id=manual__2026-12-03T00_00_00_00_00 started
+2026-12-03 18:44:34,076 INFO [pipeline.warehouse] warehouse load: staged=0 fact=0 dims={'dim_date': 761, 'dim_country': 43, 'dim_product': 4759, 'dim_customer': 5940}
+[2026-12-03T18:44:34.076+0700] {warehouse.py:249} INFO - warehouse load: staged=0 fact=0 dims={'dim_date': 761, 'dim_country': 43, 'dim_product': 4759, 'dim_customer': 5940}
+2026-12-03 18:44:34,168 INFO [pipeline.audit] task=load_warehouse run_id=manual__2026-12-03T00_00_00_00_00 success in 0.5s metrics={"months": [], "staged_rows": 0, "fact_rows_loaded": 0, "dim_date": 761, "dim_country": 43, "dim_product": 4759, "dim_customer": 5940}
+[2026-12-03T18:44:34.168+0700] {audit.py:77} INFO - task=load_warehouse run_id=manual__2026-12-03T00_00_00_00_00 success in 0.5s metrics={"months": [], "staged_rows": 0, "fact_rows_loaded": 0, "dim_date": 761, "dim_country": 43, "dim_product": 4759, "dim_customer": 5940}
+[2026-12-03 18:44:34,169] {python.py:240} INFO - Done. Returned value was: {'months': [], 'staged_rows': 0, 'fact_rows_loaded': 0, 'dim_date': 761, 'dim_country': 43, 'dim_product': 4759, 'dim_customer': 5940}
+[2026-12-03T18:44:34.169+0700] {python.py:240} INFO - Done. Returned value was: {'months': [], 'staged_rows': 0, 'fact_rows_loaded': 0, 'dim_date': 761, 'dim_country': 43, 'dim_product': 4759, 'dim_customer': 5940}
+[2026-12-03T18:44:34.183+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-03T18:44:34.184+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=load_warehouse, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T114434
+[2026-12-03T18:44:34.193+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=load_warehouse map_index=-1
+[2026-12-03T18:44:34.220+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=warehouse_checks map_index=-1
+[2026-12-03T18:44:34.220+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.warehouse_checks manual__2026-12-03T00:00:00+00:00 [scheduled]>
+[2026-12-03 18:44:34,257] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='warehouse_checks' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:44:34.257+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='warehouse_checks' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:44:34.258+0700] {taskinstance.py:731} INFO - ::endgroup::
+2026-12-03 18:44:34,259 INFO [pipeline.audit] task=warehouse_checks run_id=manual__2026-12-03T00_00_00_00_00 started
+[2026-12-03T18:44:34.259+0700] {audit.py:62} INFO - task=warehouse_checks run_id=manual__2026-12-03T00_00_00_00_00 started
+2026-12-03 18:44:34,835 INFO [pipeline.audit] task=warehouse_checks run_id=manual__2026-12-03T00_00_00_00_00 success in 0.6s metrics={"checks": 12, "failed": 0, "fact_rows": 1027015}
+[2026-12-03T18:44:34.835+0700] {audit.py:77} INFO - task=warehouse_checks run_id=manual__2026-12-03T00_00_00_00_00 success in 0.6s metrics={"checks": 12, "failed": 0, "fact_rows": 1027015}
+[2026-12-03 18:44:34,836] {python.py:240} INFO - Done. Returned value was: {'checks': 12, 'failed': 0, 'fact_rows': 1027015}
+[2026-12-03T18:44:34.836+0700] {python.py:240} INFO - Done. Returned value was: {'checks': 12, 'failed': 0, 'fact_rows': 1027015}
+[2026-12-03T18:44:34.849+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-03T18:44:34.850+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=warehouse_checks, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T114434
+[2026-12-03T18:44:34.864+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=warehouse_checks map_index=-1
+[2026-12-03T18:44:34.897+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=build_marts map_index=-1
+[2026-12-03T18:44:34.898+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.build_marts manual__2026-12-03T00:00:00+00:00 [scheduled]>
+[2026-12-03 18:44:34,948] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='build_marts' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:44:34.948+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='build_marts' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:44:34.950+0700] {taskinstance.py:731} INFO - ::endgroup::
+2026-12-03 18:44:34,952 INFO [pipeline.audit] task=build_marts run_id=manual__2026-12-03T00_00_00_00_00 started
+[2026-12-03T18:44:34.952+0700] {audit.py:62} INFO - task=build_marts run_id=manual__2026-12-03T00_00_00_00_00 started
+2026-12-03 18:44:34,956 INFO [pipeline.dbt] running: /home/sony/.local/bin/dbt build --project-dir /home/sony/Downloads/Final Project DPW/dbt --profiles-dir /home/sony/Downloads/Final Project DPW/dbt --target-path /home/sony/Downloads/Final Project DPW/data/dbt/target --log-path /home/sony/Downloads/Final Project DPW/data/dbt/logs --no-use-colors
+[2026-12-03T18:44:34.956+0700] {dbt_runner.py:60} INFO - running: /home/sony/.local/bin/dbt build --project-dir /home/sony/Downloads/Final Project DPW/dbt --profiles-dir /home/sony/Downloads/Final Project DPW/dbt --target-path /home/sony/Downloads/Final Project DPW/data/dbt/target --log-path /home/sony/Downloads/Final Project DPW/data/dbt/logs --no-use-colors
+2026-12-03 18:44:47,546 INFO [pipeline.dbt] dbt | 11:44:40  Running with dbt=1.12.6
+[2026-12-03T18:44:47.546+0700] {dbt_runner.py:64} INFO - dbt | 11:44:40  Running with dbt=1.12.6
+2026-12-03 18:44:47,547 INFO [pipeline.dbt] dbt | 11:44:41  Registered adapter: duckdb=1.11.0
+[2026-12-03T18:44:47.547+0700] {dbt_runner.py:64} INFO - dbt | 11:44:41  Registered adapter: duckdb=1.11.0
+2026-12-03 18:44:47,548 INFO [pipeline.dbt] dbt | 11:44:42  Found 4 models, 44 data tests, 5 sources, 503 macros
+[2026-12-03T18:44:47.548+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42  Found 4 models, 44 data tests, 5 sources, 503 macros
+2026-12-03 18:44:47,548 INFO [pipeline.dbt] dbt | 11:44:42
+[2026-12-03T18:44:47.548+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42
+2026-12-03 18:44:47,549 INFO [pipeline.dbt] dbt | 11:44:42  Concurrency: 1 threads (target='prod')
+[2026-12-03T18:44:47.549+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42  Concurrency: 1 threads (target='prod')
+2026-12-03 18:44:47,550 INFO [pipeline.dbt] dbt | 11:44:42
+[2026-12-03T18:44:47.550+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42
+2026-12-03 18:44:47,550 INFO [pipeline.dbt] dbt | 11:44:42  1 of 48 START test source_accepted_values_dw_dim_product_product_type__merchandise__service  [RUN]
+[2026-12-03T18:44:47.550+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42  1 of 48 START test source_accepted_values_dw_dim_product_product_type__merchandise__service  [RUN]
+2026-12-03 18:44:47,551 INFO [pipeline.dbt] dbt | 11:44:42  1 of 48 PASS source_accepted_values_dw_dim_product_product_type__merchandise__service  [PASS in 0.12s]
+[2026-12-03T18:44:47.551+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42  1 of 48 PASS source_accepted_values_dw_dim_product_product_type__merchandise__service  [PASS in 0.12s]
+2026-12-03 18:44:47,552 INFO [pipeline.dbt] dbt | 11:44:42  2 of 48 START test source_not_null_dw_dim_country_country_key .................. [RUN]
+[2026-12-03T18:44:47.552+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42  2 of 48 START test source_not_null_dw_dim_country_country_key .................. [RUN]
+2026-12-03 18:44:47,552 INFO [pipeline.dbt] dbt | 11:44:42  2 of 48 PASS source_not_null_dw_dim_country_country_key ........................ [PASS in 0.04s]
+[2026-12-03T18:44:47.552+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42  2 of 48 PASS source_not_null_dw_dim_country_country_key ........................ [PASS in 0.04s]
+2026-12-03 18:44:47,553 INFO [pipeline.dbt] dbt | 11:44:42  3 of 48 START test source_not_null_dw_dim_country_country_name ................. [RUN]
+[2026-12-03T18:44:47.553+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42  3 of 48 START test source_not_null_dw_dim_country_country_name ................. [RUN]
+2026-12-03 18:44:47,553 INFO [pipeline.dbt] dbt | 11:44:42  3 of 48 PASS source_not_null_dw_dim_country_country_name ....................... [PASS in 0.03s]
+[2026-12-03T18:44:47.553+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42  3 of 48 PASS source_not_null_dw_dim_country_country_name ....................... [PASS in 0.03s]
+2026-12-03 18:44:47,554 INFO [pipeline.dbt] dbt | 11:44:42  4 of 48 START test source_not_null_dw_dim_customer_customer_key ................ [RUN]
+[2026-12-03T18:44:47.554+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42  4 of 48 START test source_not_null_dw_dim_customer_customer_key ................ [RUN]
+2026-12-03 18:44:47,555 INFO [pipeline.dbt] dbt | 11:44:42  4 of 48 PASS source_not_null_dw_dim_customer_customer_key ...................... [PASS in 0.03s]
+[2026-12-03T18:44:47.555+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42  4 of 48 PASS source_not_null_dw_dim_customer_customer_key ...................... [PASS in 0.03s]
+2026-12-03 18:44:47,555 INFO [pipeline.dbt] dbt | 11:44:42  5 of 48 START test source_not_null_dw_dim_date_date_key ........................ [RUN]
+[2026-12-03T18:44:47.555+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42  5 of 48 START test source_not_null_dw_dim_date_date_key ........................ [RUN]
+2026-12-03 18:44:47,556 INFO [pipeline.dbt] dbt | 11:44:42  5 of 48 PASS source_not_null_dw_dim_date_date_key .............................. [PASS in 0.04s]
+[2026-12-03T18:44:47.556+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42  5 of 48 PASS source_not_null_dw_dim_date_date_key .............................. [PASS in 0.04s]
+2026-12-03 18:44:47,556 INFO [pipeline.dbt] dbt | 11:44:42  6 of 48 START test source_not_null_dw_dim_product_product_key .................. [RUN]
+[2026-12-03T18:44:47.556+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42  6 of 48 START test source_not_null_dw_dim_product_product_key .................. [RUN]
+2026-12-03 18:44:47,557 INFO [pipeline.dbt] dbt | 11:44:42  6 of 48 PASS source_not_null_dw_dim_product_product_key ........................ [PASS in 0.05s]
+[2026-12-03T18:44:47.557+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42  6 of 48 PASS source_not_null_dw_dim_product_product_key ........................ [PASS in 0.05s]
+2026-12-03 18:44:47,557 INFO [pipeline.dbt] dbt | 11:44:42  7 of 48 START test source_not_null_dw_dim_product_stock_code ................... [RUN]
+[2026-12-03T18:44:47.557+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42  7 of 48 START test source_not_null_dw_dim_product_stock_code ................... [RUN]
+2026-12-03 18:44:47,558 INFO [pipeline.dbt] dbt | 11:44:42  7 of 48 PASS source_not_null_dw_dim_product_stock_code ......................... [PASS in 0.04s]
+[2026-12-03T18:44:47.558+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42  7 of 48 PASS source_not_null_dw_dim_product_stock_code ......................... [PASS in 0.04s]
+2026-12-03 18:44:47,559 INFO [pipeline.dbt] dbt | 11:44:42  8 of 48 START test source_not_null_dw_fact_sales_amount_eur .................... [RUN]
+[2026-12-03T18:44:47.559+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42  8 of 48 START test source_not_null_dw_fact_sales_amount_eur .................... [RUN]
+2026-12-03 18:44:47,559 INFO [pipeline.dbt] dbt | 11:44:42  8 of 48 PASS source_not_null_dw_fact_sales_amount_eur .......................... [PASS in 0.04s]
+[2026-12-03T18:44:47.559+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42  8 of 48 PASS source_not_null_dw_fact_sales_amount_eur .......................... [PASS in 0.04s]
+2026-12-03 18:44:47,560 INFO [pipeline.dbt] dbt | 11:44:42  9 of 48 START test source_not_null_dw_fact_sales_amount_usd .................... [RUN]
+[2026-12-03T18:44:47.560+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42  9 of 48 START test source_not_null_dw_fact_sales_amount_usd .................... [RUN]
+2026-12-03 18:44:47,560 INFO [pipeline.dbt] dbt | 11:44:42  9 of 48 PASS source_not_null_dw_fact_sales_amount_usd .......................... [PASS in 0.03s]
+[2026-12-03T18:44:47.560+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42  9 of 48 PASS source_not_null_dw_fact_sales_amount_usd .......................... [PASS in 0.03s]
+2026-12-03 18:44:47,561 INFO [pipeline.dbt] dbt | 11:44:42  10 of 48 START test source_not_null_dw_fact_sales_country_key .................. [RUN]
+[2026-12-03T18:44:47.561+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42  10 of 48 START test source_not_null_dw_fact_sales_country_key .................. [RUN]
+2026-12-03 18:44:47,561 INFO [pipeline.dbt] dbt | 11:44:42  10 of 48 PASS source_not_null_dw_fact_sales_country_key ........................ [PASS in 0.05s]
+[2026-12-03T18:44:47.561+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42  10 of 48 PASS source_not_null_dw_fact_sales_country_key ........................ [PASS in 0.05s]
+2026-12-03 18:44:47,562 INFO [pipeline.dbt] dbt | 11:44:42  11 of 48 START test source_not_null_dw_fact_sales_customer_key ................. [RUN]
+[2026-12-03T18:44:47.562+0700] {dbt_runner.py:64} INFO - dbt | 11:44:42  11 of 48 START test source_not_null_dw_fact_sales_customer_key ................. [RUN]
+2026-12-03 18:44:47,562 INFO [pipeline.dbt] dbt | 11:44:43  11 of 48 PASS source_not_null_dw_fact_sales_customer_key ....................... [PASS in 0.05s]
+[2026-12-03T18:44:47.562+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  11 of 48 PASS source_not_null_dw_fact_sales_customer_key ....................... [PASS in 0.05s]
+2026-12-03 18:44:47,563 INFO [pipeline.dbt] dbt | 11:44:43  12 of 48 START test source_not_null_dw_fact_sales_date_key ..................... [RUN]
+[2026-12-03T18:44:47.563+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  12 of 48 START test source_not_null_dw_fact_sales_date_key ..................... [RUN]
+2026-12-03 18:44:47,564 INFO [pipeline.dbt] dbt | 11:44:43  12 of 48 PASS source_not_null_dw_fact_sales_date_key ........................... [PASS in 0.04s]
+[2026-12-03T18:44:47.564+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  12 of 48 PASS source_not_null_dw_fact_sales_date_key ........................... [PASS in 0.04s]
+2026-12-03 18:44:47,564 INFO [pipeline.dbt] dbt | 11:44:43  13 of 48 START test source_not_null_dw_fact_sales_product_key .................. [RUN]
+[2026-12-03T18:44:47.564+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  13 of 48 START test source_not_null_dw_fact_sales_product_key .................. [RUN]
+2026-12-03 18:44:47,565 INFO [pipeline.dbt] dbt | 11:44:43  13 of 48 PASS source_not_null_dw_fact_sales_product_key ........................ [PASS in 0.05s]
+[2026-12-03T18:44:47.565+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  13 of 48 PASS source_not_null_dw_fact_sales_product_key ........................ [PASS in 0.05s]
+2026-12-03 18:44:47,565 INFO [pipeline.dbt] dbt | 11:44:43  14 of 48 START test source_not_null_dw_fact_sales_sales_line_id ................ [RUN]
+[2026-12-03T18:44:47.565+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  14 of 48 START test source_not_null_dw_fact_sales_sales_line_id ................ [RUN]
+2026-12-03 18:44:47,566 INFO [pipeline.dbt] dbt | 11:44:43  14 of 48 PASS source_not_null_dw_fact_sales_sales_line_id ...................... [PASS in 0.04s]
+[2026-12-03T18:44:47.566+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  14 of 48 PASS source_not_null_dw_fact_sales_sales_line_id ...................... [PASS in 0.04s]
+2026-12-03 18:44:47,566 INFO [pipeline.dbt] dbt | 11:44:43  15 of 48 START test source_relationships_dw_fact_sales_country_key__country_key__source_dw_dim_country_  [RUN]
+[2026-12-03T18:44:47.566+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  15 of 48 START test source_relationships_dw_fact_sales_country_key__country_key__source_dw_dim_country_  [RUN]
+2026-12-03 18:44:47,567 INFO [pipeline.dbt] dbt | 11:44:43  15 of 48 PASS source_relationships_dw_fact_sales_country_key__country_key__source_dw_dim_country_  [PASS in 0.07s]
+[2026-12-03T18:44:47.567+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  15 of 48 PASS source_relationships_dw_fact_sales_country_key__country_key__source_dw_dim_country_  [PASS in 0.07s]
+2026-12-03 18:44:47,568 INFO [pipeline.dbt] dbt | 11:44:43  16 of 48 START test source_relationships_dw_fact_sales_customer_key__customer_key__source_dw_dim_customer_  [RUN]
+[2026-12-03T18:44:47.568+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  16 of 48 START test source_relationships_dw_fact_sales_customer_key__customer_key__source_dw_dim_customer_  [RUN]
+2026-12-03 18:44:47,568 INFO [pipeline.dbt] dbt | 11:44:43  16 of 48 PASS source_relationships_dw_fact_sales_customer_key__customer_key__source_dw_dim_customer_  [PASS in 0.07s]
+[2026-12-03T18:44:47.568+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  16 of 48 PASS source_relationships_dw_fact_sales_customer_key__customer_key__source_dw_dim_customer_  [PASS in 0.07s]
+2026-12-03 18:44:47,569 INFO [pipeline.dbt] dbt | 11:44:43  17 of 48 START test source_relationships_dw_fact_sales_date_key__date_key__source_dw_dim_date_  [RUN]
+[2026-12-03T18:44:47.569+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  17 of 48 START test source_relationships_dw_fact_sales_date_key__date_key__source_dw_dim_date_  [RUN]
+2026-12-03 18:44:47,569 INFO [pipeline.dbt] dbt | 11:44:43  17 of 48 PASS source_relationships_dw_fact_sales_date_key__date_key__source_dw_dim_date_  [PASS in 0.06s]
+[2026-12-03T18:44:47.569+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  17 of 48 PASS source_relationships_dw_fact_sales_date_key__date_key__source_dw_dim_date_  [PASS in 0.06s]
+2026-12-03 18:44:47,570 INFO [pipeline.dbt] dbt | 11:44:43  18 of 48 START test source_relationships_dw_fact_sales_product_key__product_key__source_dw_dim_product_  [RUN]
+[2026-12-03T18:44:47.570+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  18 of 48 START test source_relationships_dw_fact_sales_product_key__product_key__source_dw_dim_product_  [RUN]
+2026-12-03 18:44:47,570 INFO [pipeline.dbt] dbt | 11:44:43  18 of 48 PASS source_relationships_dw_fact_sales_product_key__product_key__source_dw_dim_product_  [PASS in 0.07s]
+[2026-12-03T18:44:47.570+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  18 of 48 PASS source_relationships_dw_fact_sales_product_key__product_key__source_dw_dim_product_  [PASS in 0.07s]
+2026-12-03 18:44:47,571 INFO [pipeline.dbt] dbt | 11:44:43  19 of 48 START test source_unique_dw_dim_country_country_key ................... [RUN]
+[2026-12-03T18:44:47.571+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  19 of 48 START test source_unique_dw_dim_country_country_key ................... [RUN]
+2026-12-03 18:44:47,571 INFO [pipeline.dbt] dbt | 11:44:43  19 of 48 PASS source_unique_dw_dim_country_country_key ......................... [PASS in 0.04s]
+[2026-12-03T18:44:47.571+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  19 of 48 PASS source_unique_dw_dim_country_country_key ......................... [PASS in 0.04s]
+2026-12-03 18:44:47,572 INFO [pipeline.dbt] dbt | 11:44:43  20 of 48 START test source_unique_dw_dim_country_country_name .................. [RUN]
+[2026-12-03T18:44:47.572+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  20 of 48 START test source_unique_dw_dim_country_country_name .................. [RUN]
+2026-12-03 18:44:47,573 INFO [pipeline.dbt] dbt | 11:44:43  20 of 48 PASS source_unique_dw_dim_country_country_name ........................ [PASS in 0.04s]
+[2026-12-03T18:44:47.573+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  20 of 48 PASS source_unique_dw_dim_country_country_name ........................ [PASS in 0.04s]
+2026-12-03 18:44:47,574 INFO [pipeline.dbt] dbt | 11:44:43  21 of 48 START test source_unique_dw_dim_customer_customer_id .................. [RUN]
+[2026-12-03T18:44:47.574+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  21 of 48 START test source_unique_dw_dim_customer_customer_id .................. [RUN]
+2026-12-03 18:44:47,575 INFO [pipeline.dbt] dbt | 11:44:43  21 of 48 PASS source_unique_dw_dim_customer_customer_id ........................ [PASS in 0.04s]
+[2026-12-03T18:44:47.575+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  21 of 48 PASS source_unique_dw_dim_customer_customer_id ........................ [PASS in 0.04s]
+2026-12-03 18:44:47,576 INFO [pipeline.dbt] dbt | 11:44:43  22 of 48 START test source_unique_dw_dim_customer_customer_key ................. [RUN]
+[2026-12-03T18:44:47.576+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  22 of 48 START test source_unique_dw_dim_customer_customer_key ................. [RUN]
+2026-12-03 18:44:47,577 INFO [pipeline.dbt] dbt | 11:44:43  22 of 48 PASS source_unique_dw_dim_customer_customer_key ....................... [PASS in 0.04s]
+[2026-12-03T18:44:47.577+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  22 of 48 PASS source_unique_dw_dim_customer_customer_key ....................... [PASS in 0.04s]
+2026-12-03 18:44:47,578 INFO [pipeline.dbt] dbt | 11:44:43  23 of 48 START test source_unique_dw_dim_date_date_key ......................... [RUN]
+[2026-12-03T18:44:47.578+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  23 of 48 START test source_unique_dw_dim_date_date_key ......................... [RUN]
+2026-12-03 18:44:47,578 INFO [pipeline.dbt] dbt | 11:44:43  23 of 48 PASS source_unique_dw_dim_date_date_key ............................... [PASS in 0.04s]
+[2026-12-03T18:44:47.578+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  23 of 48 PASS source_unique_dw_dim_date_date_key ............................... [PASS in 0.04s]
+2026-12-03 18:44:47,579 INFO [pipeline.dbt] dbt | 11:44:43  24 of 48 START test source_unique_dw_dim_product_product_key ................... [RUN]
+[2026-12-03T18:44:47.579+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  24 of 48 START test source_unique_dw_dim_product_product_key ................... [RUN]
+2026-12-03 18:44:47,580 INFO [pipeline.dbt] dbt | 11:44:43  24 of 48 PASS source_unique_dw_dim_product_product_key ......................... [PASS in 0.04s]
+[2026-12-03T18:44:47.580+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  24 of 48 PASS source_unique_dw_dim_product_product_key ......................... [PASS in 0.04s]
+2026-12-03 18:44:47,581 INFO [pipeline.dbt] dbt | 11:44:43  25 of 48 START test source_unique_dw_dim_product_stock_code .................... [RUN]
+[2026-12-03T18:44:47.581+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  25 of 48 START test source_unique_dw_dim_product_stock_code .................... [RUN]
+2026-12-03 18:44:47,581 INFO [pipeline.dbt] dbt | 11:44:43  25 of 48 PASS source_unique_dw_dim_product_stock_code .......................... [PASS in 0.05s]
+[2026-12-03T18:44:47.581+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  25 of 48 PASS source_unique_dw_dim_product_stock_code .......................... [PASS in 0.05s]
+2026-12-03 18:44:47,582 INFO [pipeline.dbt] dbt | 11:44:43  26 of 48 START test source_unique_dw_fact_sales_sales_line_id .................. [RUN]
+[2026-12-03T18:44:47.582+0700] {dbt_runner.py:64} INFO - dbt | 11:44:43  26 of 48 START test source_unique_dw_fact_sales_sales_line_id .................. [RUN]
+2026-12-03 18:44:47,583 INFO [pipeline.dbt] dbt | 11:44:44  26 of 48 PASS source_unique_dw_fact_sales_sales_line_id ........................ [PASS in 0.27s]
+[2026-12-03T18:44:47.583+0700] {dbt_runner.py:64} INFO - dbt | 11:44:44  26 of 48 PASS source_unique_dw_fact_sales_sales_line_id ........................ [PASS in 0.27s]
+2026-12-03 18:44:47,583 INFO [pipeline.dbt] dbt | 11:44:44  27 of 48 START sql view model dw.v_sales ....................................... [RUN]
+[2026-12-03T18:44:47.583+0700] {dbt_runner.py:64} INFO - dbt | 11:44:44  27 of 48 START sql view model dw.v_sales ....................................... [RUN]
+2026-12-03 18:44:47,584 INFO [pipeline.dbt] dbt | 11:44:44  27 of 48 OK created sql view model dw.v_sales .................................. [OK in 0.18s]
+[2026-12-03T18:44:47.584+0700] {dbt_runner.py:64} INFO - dbt | 11:44:44  27 of 48 OK created sql view model dw.v_sales .................................. [OK in 0.18s]
+2026-12-03 18:44:47,584 INFO [pipeline.dbt] dbt | 11:44:44  28 of 48 START test not_null_v_sales_sales_line_id ............................. [RUN]
+[2026-12-03T18:44:47.584+0700] {dbt_runner.py:64} INFO - dbt | 11:44:44  28 of 48 START test not_null_v_sales_sales_line_id ............................. [RUN]
+2026-12-03 18:44:47,585 INFO [pipeline.dbt] dbt | 11:44:44  28 of 48 PASS not_null_v_sales_sales_line_id ................................... [PASS in 0.04s]
+[2026-12-03T18:44:47.585+0700] {dbt_runner.py:64} INFO - dbt | 11:44:44  28 of 48 PASS not_null_v_sales_sales_line_id ................................... [PASS in 0.04s]
+2026-12-03 18:44:47,585 INFO [pipeline.dbt] dbt | 11:44:44  29 of 48 START test not_null_v_sales_year_month ................................ [RUN]
+[2026-12-03T18:44:47.585+0700] {dbt_runner.py:64} INFO - dbt | 11:44:44  29 of 48 START test not_null_v_sales_year_month ................................ [RUN]
+2026-12-03 18:44:47,586 INFO [pipeline.dbt] dbt | 11:44:44  29 of 48 PASS not_null_v_sales_year_month ...................................... [PASS in 0.04s]
+[2026-12-03T18:44:47.586+0700] {dbt_runner.py:64} INFO - dbt | 11:44:44  29 of 48 PASS not_null_v_sales_year_month ...................................... [PASS in 0.04s]
+2026-12-03 18:44:47,587 INFO [pipeline.dbt] dbt | 11:44:44  30 of 48 START test unique_v_sales_sales_line_id ............................... [RUN]
+[2026-12-03T18:44:47.587+0700] {dbt_runner.py:64} INFO - dbt | 11:44:44  30 of 48 START test unique_v_sales_sales_line_id ............................... [RUN]
+2026-12-03 18:44:47,587 INFO [pipeline.dbt] dbt | 11:44:44  30 of 48 PASS unique_v_sales_sales_line_id ..................................... [PASS in 0.23s]
+[2026-12-03T18:44:47.587+0700] {dbt_runner.py:64} INFO - dbt | 11:44:44  30 of 48 PASS unique_v_sales_sales_line_id ..................................... [PASS in 0.23s]
+2026-12-03 18:44:47,588 INFO [pipeline.dbt] dbt | 11:44:44  31 of 48 START sql table model mart.country_sales .............................. [RUN]
+[2026-12-03T18:44:47.588+0700] {dbt_runner.py:64} INFO - dbt | 11:44:44  31 of 48 START sql table model mart.country_sales .............................. [RUN]
+2026-12-03 18:44:47,588 INFO [pipeline.dbt] dbt | 11:44:45  31 of 48 OK created sql table model mart.country_sales ......................... [OK in 0.46s]
+[2026-12-03T18:44:47.588+0700] {dbt_runner.py:64} INFO - dbt | 11:44:45  31 of 48 OK created sql table model mart.country_sales ......................... [OK in 0.46s]
+2026-12-03 18:44:47,589 INFO [pipeline.dbt] dbt | 11:44:45  32 of 48 START sql table model mart.monthly_sales .............................. [RUN]
+[2026-12-03T18:44:47.589+0700] {dbt_runner.py:64} INFO - dbt | 11:44:45  32 of 48 START sql table model mart.monthly_sales .............................. [RUN]
+2026-12-03 18:44:47,589 INFO [pipeline.dbt] dbt | 11:44:45  32 of 48 OK created sql table model mart.monthly_sales ......................... [OK in 0.31s]
+[2026-12-03T18:44:47.589+0700] {dbt_runner.py:64} INFO - dbt | 11:44:45  32 of 48 OK created sql table model mart.monthly_sales ......................... [OK in 0.31s]
+2026-12-03 18:44:47,590 INFO [pipeline.dbt] dbt | 11:44:45  33 of 48 START sql table model mart.product_sales .............................. [RUN]
+[2026-12-03T18:44:47.590+0700] {dbt_runner.py:64} INFO - dbt | 11:44:45  33 of 48 START sql table model mart.product_sales .............................. [RUN]
+2026-12-03 18:44:47,590 INFO [pipeline.dbt] dbt | 11:44:45  33 of 48 OK created sql table model mart.product_sales ......................... [OK in 0.45s]
+[2026-12-03T18:44:47.590+0700] {dbt_runner.py:64} INFO - dbt | 11:44:45  33 of 48 OK created sql table model mart.product_sales ......................... [OK in 0.45s]
+2026-12-03 18:44:47,591 INFO [pipeline.dbt] dbt | 11:44:45  34 of 48 START test not_null_country_sales_country_name ........................ [RUN]
+[2026-12-03T18:44:47.591+0700] {dbt_runner.py:64} INFO - dbt | 11:44:45  34 of 48 START test not_null_country_sales_country_name ........................ [RUN]
+2026-12-03 18:44:47,591 INFO [pipeline.dbt] dbt | 11:44:45  34 of 48 PASS not_null_country_sales_country_name .............................. [PASS in 0.04s]
+[2026-12-03T18:44:47.591+0700] {dbt_runner.py:64} INFO - dbt | 11:44:45  34 of 48 PASS not_null_country_sales_country_name .............................. [PASS in 0.04s]
+2026-12-03 18:44:47,592 INFO [pipeline.dbt] dbt | 11:44:45  35 of 48 START test not_null_country_sales_region .............................. [RUN]
+[2026-12-03T18:44:47.592+0700] {dbt_runner.py:64} INFO - dbt | 11:44:45  35 of 48 START test not_null_country_sales_region .............................. [RUN]
+2026-12-03 18:44:47,592 INFO [pipeline.dbt] dbt | 11:44:45  35 of 48 PASS not_null_country_sales_region .................................... [PASS in 0.04s]
+[2026-12-03T18:44:47.592+0700] {dbt_runner.py:64} INFO - dbt | 11:44:45  35 of 48 PASS not_null_country_sales_region .................................... [PASS in 0.04s]
+2026-12-03 18:44:47,593 INFO [pipeline.dbt] dbt | 11:44:45  36 of 48 START test relationships_country_sales_country_name__country_name__source_dw_dim_country_  [RUN]
+[2026-12-03T18:44:47.593+0700] {dbt_runner.py:64} INFO - dbt | 11:44:45  36 of 48 START test relationships_country_sales_country_name__country_name__source_dw_dim_country_  [RUN]
+2026-12-03 18:44:47,594 INFO [pipeline.dbt] dbt | 11:44:45  36 of 48 PASS relationships_country_sales_country_name__country_name__source_dw_dim_country_  [PASS in 0.07s]
+[2026-12-03T18:44:47.594+0700] {dbt_runner.py:64} INFO - dbt | 11:44:45  36 of 48 PASS relationships_country_sales_country_name__country_name__source_dw_dim_country_  [PASS in 0.07s]
+2026-12-03 18:44:47,594 INFO [pipeline.dbt] dbt | 11:44:45  37 of 48 START test unique_country_sales_country_name .......................... [RUN]
+[2026-12-03T18:44:47.594+0700] {dbt_runner.py:64} INFO - dbt | 11:44:45  37 of 48 START test unique_country_sales_country_name .......................... [RUN]
+2026-12-03 18:44:47,595 INFO [pipeline.dbt] dbt | 11:44:46  37 of 48 PASS unique_country_sales_country_name ................................ [PASS in 0.05s]
+[2026-12-03T18:44:47.595+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  37 of 48 PASS unique_country_sales_country_name ................................ [PASS in 0.05s]
+2026-12-03 18:44:47,595 INFO [pipeline.dbt] dbt | 11:44:46  38 of 48 START test assert_monthly_sales_covers_every_month .................... [RUN]
+[2026-12-03T18:44:47.595+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  38 of 48 START test assert_monthly_sales_covers_every_month .................... [RUN]
+2026-12-03 18:44:47,596 INFO [pipeline.dbt] dbt | 11:44:46  38 of 48 PASS assert_monthly_sales_covers_every_month .......................... [PASS in 0.10s]
+[2026-12-03T18:44:47.596+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  38 of 48 PASS assert_monthly_sales_covers_every_month .......................... [PASS in 0.10s]
+2026-12-03 18:44:47,596 INFO [pipeline.dbt] dbt | 11:44:46  39 of 48 START test not_null_monthly_sales_orders .............................. [RUN]
+[2026-12-03T18:44:47.596+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  39 of 48 START test not_null_monthly_sales_orders .............................. [RUN]
+2026-12-03 18:44:47,597 INFO [pipeline.dbt] dbt | 11:44:46  39 of 48 PASS not_null_monthly_sales_orders .................................... [PASS in 0.04s]
+[2026-12-03T18:44:47.597+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  39 of 48 PASS not_null_monthly_sales_orders .................................... [PASS in 0.04s]
+2026-12-03 18:44:47,597 INFO [pipeline.dbt] dbt | 11:44:46  40 of 48 START test not_null_monthly_sales_year_month .......................... [RUN]
+[2026-12-03T18:44:47.597+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  40 of 48 START test not_null_monthly_sales_year_month .......................... [RUN]
+2026-12-03 18:44:47,598 INFO [pipeline.dbt] dbt | 11:44:46  40 of 48 PASS not_null_monthly_sales_year_month ................................ [PASS in 0.05s]
+[2026-12-03T18:44:47.598+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  40 of 48 PASS not_null_monthly_sales_year_month ................................ [PASS in 0.05s]
+2026-12-03 18:44:47,598 INFO [pipeline.dbt] dbt | 11:44:46  41 of 48 START test unique_monthly_sales_year_month ............................ [RUN]
+[2026-12-03T18:44:47.598+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  41 of 48 START test unique_monthly_sales_year_month ............................ [RUN]
+2026-12-03 18:44:47,599 INFO [pipeline.dbt] dbt | 11:44:46  41 of 48 PASS unique_monthly_sales_year_month .................................. [PASS in 0.05s]
+[2026-12-03T18:44:47.599+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  41 of 48 PASS unique_monthly_sales_year_month .................................. [PASS in 0.05s]
+2026-12-03 18:44:47,599 INFO [pipeline.dbt] dbt | 11:44:46  42 of 48 START test value_between_monthly_sales_cancellation_rate__1__0 ........ [RUN]
+[2026-12-03T18:44:47.599+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  42 of 48 START test value_between_monthly_sales_cancellation_rate__1__0 ........ [RUN]
+2026-12-03 18:44:47,600 INFO [pipeline.dbt] dbt | 11:44:46  42 of 48 PASS value_between_monthly_sales_cancellation_rate__1__0 .............. [PASS in 0.04s]
+[2026-12-03T18:44:47.600+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  42 of 48 PASS value_between_monthly_sales_cancellation_rate__1__0 .............. [PASS in 0.04s]
+2026-12-03 18:44:47,600 INFO [pipeline.dbt] dbt | 11:44:46  43 of 48 START test value_between_monthly_sales_gross_revenue_gbp__1_0e12__0 ... [RUN]
+[2026-12-03T18:44:47.600+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  43 of 48 START test value_between_monthly_sales_gross_revenue_gbp__1_0e12__0 ... [RUN]
+2026-12-03 18:44:47,601 INFO [pipeline.dbt] dbt | 11:44:46  43 of 48 PASS value_between_monthly_sales_gross_revenue_gbp__1_0e12__0 ......... [PASS in 0.05s]
+[2026-12-03T18:44:47.601+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  43 of 48 PASS value_between_monthly_sales_gross_revenue_gbp__1_0e12__0 ......... [PASS in 0.05s]
+2026-12-03 18:44:47,601 INFO [pipeline.dbt] dbt | 11:44:46  44 of 48 START test value_between_monthly_sales_orders__1000000__0 ............. [RUN]
+[2026-12-03T18:44:47.601+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  44 of 48 START test value_between_monthly_sales_orders__1000000__0 ............. [RUN]
+2026-12-03 18:44:47,602 INFO [pipeline.dbt] dbt | 11:44:46  44 of 48 PASS value_between_monthly_sales_orders__1000000__0 ................... [PASS in 0.04s]
+[2026-12-03T18:44:47.602+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  44 of 48 PASS value_between_monthly_sales_orders__1000000__0 ................... [PASS in 0.04s]
+2026-12-03 18:44:47,602 INFO [pipeline.dbt] dbt | 11:44:46  45 of 48 START test assert_marts_reconcile_with_fact ........................... [RUN]
+[2026-12-03T18:44:47.602+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  45 of 48 START test assert_marts_reconcile_with_fact ........................... [RUN]
+2026-12-03 18:44:47,603 INFO [pipeline.dbt] dbt | 11:44:46  45 of 48 PASS assert_marts_reconcile_with_fact ................................. [PASS in 0.08s]
+[2026-12-03T18:44:47.603+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  45 of 48 PASS assert_marts_reconcile_with_fact ................................. [PASS in 0.08s]
+2026-12-03 18:44:47,603 INFO [pipeline.dbt] dbt | 11:44:46  46 of 48 START test not_null_product_sales_stock_code .......................... [RUN]
+[2026-12-03T18:44:47.603+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  46 of 48 START test not_null_product_sales_stock_code .......................... [RUN]
+2026-12-03 18:44:47,604 INFO [pipeline.dbt] dbt | 11:44:46  46 of 48 PASS not_null_product_sales_stock_code ................................ [PASS in 0.04s]
+[2026-12-03T18:44:47.604+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  46 of 48 PASS not_null_product_sales_stock_code ................................ [PASS in 0.04s]
+2026-12-03 18:44:47,604 INFO [pipeline.dbt] dbt | 11:44:46  47 of 48 START test relationships_product_sales_stock_code__stock_code__source_dw_dim_product_  [RUN]
+[2026-12-03T18:44:47.604+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  47 of 48 START test relationships_product_sales_stock_code__stock_code__source_dw_dim_product_  [RUN]
+2026-12-03 18:44:47,605 INFO [pipeline.dbt] dbt | 11:44:46  47 of 48 PASS relationships_product_sales_stock_code__stock_code__source_dw_dim_product_  [PASS in 0.06s]
+[2026-12-03T18:44:47.605+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  47 of 48 PASS relationships_product_sales_stock_code__stock_code__source_dw_dim_product_  [PASS in 0.06s]
+2026-12-03 18:44:47,605 INFO [pipeline.dbt] dbt | 11:44:46  48 of 48 START test unique_product_sales_stock_code ............................ [RUN]
+[2026-12-03T18:44:47.605+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  48 of 48 START test unique_product_sales_stock_code ............................ [RUN]
+2026-12-03 18:44:47,606 INFO [pipeline.dbt] dbt | 11:44:46  48 of 48 PASS unique_product_sales_stock_code .................................. [PASS in 0.04s]
+[2026-12-03T18:44:47.606+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  48 of 48 PASS unique_product_sales_stock_code .................................. [PASS in 0.04s]
+2026-12-03 18:44:47,606 INFO [pipeline.dbt] dbt | 11:44:46
+[2026-12-03T18:44:47.606+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46
+2026-12-03 18:44:47,607 INFO [pipeline.dbt] dbt | 11:44:46  Finished running 3 table models, 44 data tests, 1 view model in 0 hours 0 minutes and 4.52 seconds (4.52s).
+[2026-12-03T18:44:47.607+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  Finished running 3 table models, 44 data tests, 1 view model in 0 hours 0 minutes and 4.52 seconds (4.52s).
+2026-12-03 18:44:47,607 INFO [pipeline.dbt] dbt | 11:44:46
+[2026-12-03T18:44:47.607+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46
+2026-12-03 18:44:47,608 INFO [pipeline.dbt] dbt | 11:44:46  Completed successfully
+[2026-12-03T18:44:47.608+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  Completed successfully
+2026-12-03 18:44:47,608 INFO [pipeline.dbt] dbt | 11:44:46
+[2026-12-03T18:44:47.608+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46
+2026-12-03 18:44:47,609 INFO [pipeline.dbt] dbt | 11:44:46  Done. PASS=48 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=48
+[2026-12-03T18:44:47.609+0700] {dbt_runner.py:64} INFO - dbt | 11:44:46  Done. PASS=48 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=48
+2026-12-03 18:44:47,848 INFO [pipeline.dbt] dbt build: 4 models, 44 tests, status {'pass': 44, 'success': 4}
+[2026-12-03T18:44:47.848+0700] {dbt_runner.py:98} INFO - dbt build: 4 models, 44 tests, status {'pass': 44, 'success': 4}
+2026-12-03 18:44:47,975 INFO [pipeline.audit] task=build_marts run_id=manual__2026-12-03T00_00_00_00_00 success in 13.0s metrics={"dbt_models": 4, "dbt_tests": 44, "dbt_status": {"pass": 44, "success": 4}, "monthly_sales": 25, "country_sales": 43, "product_sales": 4736}
+[2026-12-03T18:44:47.975+0700] {audit.py:77} INFO - task=build_marts run_id=manual__2026-12-03T00_00_00_00_00 success in 13.0s metrics={"dbt_models": 4, "dbt_tests": 44, "dbt_status": {"pass": 44, "success": 4}, "monthly_sales": 25, "country_sales": 43, "product_sales": 4736}
+[2026-12-03 18:44:47,976] {python.py:240} INFO - Done. Returned value was: {'dbt_models': 4, 'dbt_tests': 44, 'dbt_status': {'pass': 44, 'success': 4}, 'monthly_sales': 25, 'country_sales': 43, 'product_sales': 4736}
+[2026-12-03T18:44:47.976+0700] {python.py:240} INFO - Done. Returned value was: {'dbt_models': 4, 'dbt_tests': 44, 'dbt_status': {'pass': 44, 'success': 4}, 'monthly_sales': 25, 'country_sales': 43, 'product_sales': 4736}
+[2026-12-03T18:44:47.989+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-03T18:44:47.990+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=build_marts, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T114447
+[2026-12-03T18:44:47.999+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=build_marts map_index=-1
+[2026-12-03T18:44:48.022+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=segmentation map_index=-1
+[2026-12-03T18:44:48.022+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.segmentation manual__2026-12-03T00:00:00+00:00 [scheduled]>
+[2026-12-03 18:44:48,059] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='segmentation' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:44:48.059+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='segmentation' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:44:48.060+0700] {taskinstance.py:731} INFO - ::endgroup::
+2026-12-03 18:44:48,061 INFO [pipeline.audit] task=segmentation run_id=manual__2026-12-03T00_00_00_00_00 started
+[2026-12-03T18:44:48.061+0700] {audit.py:62} INFO - task=segmentation run_id=manual__2026-12-03T00_00_00_00_00 started
+2026-12-03 18:45:00,691 INFO [pipeline.analytics.segmentation] segmentation: k=4 silhouette=0.366 ARI=0.937
+[2026-12-03T18:45:00.691+0700] {segmentation.py:199} INFO - segmentation: k=4 silhouette=0.366 ARI=0.937
+2026-12-03 18:45:00,783 INFO [pipeline.audit] task=segmentation run_id=manual__2026-12-03T00_00_00_00_00 success in 12.7s metrics={"customers_scored": 5832, "k": 4, "silhouette": 0.3664, "davies_bouldin": 0.9298, "bootstrap_ari": 0.9367}
+[2026-12-03T18:45:00.783+0700] {audit.py:77} INFO - task=segmentation run_id=manual__2026-12-03T00_00_00_00_00 success in 12.7s metrics={"customers_scored": 5832, "k": 4, "silhouette": 0.3664, "davies_bouldin": 0.9298, "bootstrap_ari": 0.9367}
+[2026-12-03 18:45:00,784] {python.py:240} INFO - Done. Returned value was: {'customers_scored': 5832, 'k': 4, 'silhouette': 0.3664, 'davies_bouldin': 0.9298, 'bootstrap_ari': 0.9367}
+[2026-12-03T18:45:00.784+0700] {python.py:240} INFO - Done. Returned value was: {'customers_scored': 5832, 'k': 4, 'silhouette': 0.3664, 'davies_bouldin': 0.9298, 'bootstrap_ari': 0.9367}
+[2026-12-03T18:45:00.803+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-03T18:45:00.804+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=segmentation, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T114500
+[2026-12-03T18:45:00.814+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=segmentation map_index=-1
+[2026-12-03T18:45:00.837+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=eda_report map_index=-1
+[2026-12-03T18:45:00.837+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.eda_report manual__2026-12-03T00:00:00+00:00 [scheduled]>
+[2026-12-03 18:45:00,873] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='eda_report' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:45:00.873+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='eda_report' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:45:00.875+0700] {taskinstance.py:731} INFO - ::endgroup::
+2026-12-03 18:45:00,876 INFO [pipeline.audit] task=eda_report run_id=manual__2026-12-03T00_00_00_00_00 started
+[2026-12-03T18:45:00.876+0700] {audit.py:62} INFO - task=eda_report run_id=manual__2026-12-03T00_00_00_00_00 started
+2026-12-03 18:45:04,142 INFO [pipeline.analytics.eda] EDA written: 25 months, total net revenue £18881092
+[2026-12-03T18:45:04.142+0700] {eda.py:195} INFO - EDA written: 25 months, total net revenue £18881092
+2026-12-03 18:45:04,236 INFO [pipeline.audit] task=eda_report run_id=manual__2026-12-03T00_00_00_00_00 success in 3.4s metrics={"months": 25, "net_revenue_gbp_total": 18881092.1, "orders_total": 39511, "peak_month": "2011-11"}
+[2026-12-03T18:45:04.236+0700] {audit.py:77} INFO - task=eda_report run_id=manual__2026-12-03T00_00_00_00_00 success in 3.4s metrics={"months": 25, "net_revenue_gbp_total": 18881092.1, "orders_total": 39511, "peak_month": "2011-11"}
+[2026-12-03 18:45:04,237] {python.py:240} INFO - Done. Returned value was: {'months': 25, 'net_revenue_gbp_total': 18881092.1, 'orders_total': 39511, 'peak_month': '2011-11'}
+[2026-12-03T18:45:04.237+0700] {python.py:240} INFO - Done. Returned value was: {'months': 25, 'net_revenue_gbp_total': 18881092.1, 'orders_total': 39511, 'peak_month': '2011-11'}
+[2026-12-03T18:45:04.251+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-03T18:45:04.252+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=eda_report, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T114504
+[2026-12-03T18:45:04.263+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=eda_report map_index=-1
+[2026-12-03T18:45:04.286+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=health_report map_index=-1
+[2026-12-03T18:45:04.286+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.health_report manual__2026-12-03T00:00:00+00:00 [scheduled]>
+[2026-12-03 18:45:04,323] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='health_report' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:45:04.323+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='health_report' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:45:04.324+0700] {taskinstance.py:731} INFO - ::endgroup::
+2026-12-03 18:45:04,325 INFO [pipeline.audit] task=health_report run_id=manual__2026-12-03T00_00_00_00_00 started
+[2026-12-03T18:45:04.325+0700] {audit.py:62} INFO - task=health_report run_id=manual__2026-12-03T00_00_00_00_00 started
+2026-12-03 18:45:04,464 INFO [pipeline.monitoring] health: healthy []
+[2026-12-03T18:45:04.464+0700] {health.py:131} INFO - health: healthy []
+2026-12-03 18:45:04,554 INFO [pipeline.audit] task=health_report run_id=manual__2026-12-03T00_00_00_00_00 success in 0.2s metrics={"status": "healthy", "issues": [], "fact_rows": 1027015}
+[2026-12-03T18:45:04.554+0700] {audit.py:77} INFO - task=health_report run_id=manual__2026-12-03T00_00_00_00_00 success in 0.2s metrics={"status": "healthy", "issues": [], "fact_rows": 1027015}
+[2026-12-03 18:45:04,555] {python.py:240} INFO - Done. Returned value was: {'status': 'healthy', 'issues': [], 'fact_rows': 1027015}
+[2026-12-03T18:45:04.555+0700] {python.py:240} INFO - Done. Returned value was: {'status': 'healthy', 'issues': [], 'fact_rows': 1027015}
+[2026-12-03T18:45:04.569+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-03T18:45:04.570+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=health_report, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T114504
+[2026-12-03T18:45:04.580+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=health_report map_index=-1
+[2026-12-03T18:45:04.600+0700] {dag.py:4396} INFO - [DAG TEST] starting task_id=end map_index=-1
+[2026-12-03T18:45:04.601+0700] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: online_retail_pipeline.end manual__2026-12-03T00:00:00+00:00 [scheduled]>
+[2026-12-03 18:45:04,637] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='end' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:45:04.637+0700] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='online_retail_pipeline' AIRFLOW_CTX_TASK_ID='end' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-03T00:00:00+00:00'
+[2026-12-03T18:45:04.638+0700] {taskinstance.py:731} INFO - ::endgroup::
+[2026-12-03T18:45:04.643+0700] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-03T18:45:04.644+0700] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=end, run_id=manual__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=, end_date=20261203T114504
+[2026-12-03T18:45:04.655+0700] {dag.py:4410} INFO - [DAG TEST] end task task_id=end map_index=-1
+[2026-12-03T18:45:04.663+0700] {dagrun.py:854} INFO - Marking run <DagRun online_retail_pipeline @ 2026-12-03 00:00:00+00:00: manual__2026-12-03T00:00:00+00:00, state:running, queued_at: None. externally triggered: False> successful
+[2026-12-03T18:45:04.664+0700] {dagrun.py:905} INFO - DagRun Finished: dag_id=online_retail_pipeline, execution_date=2026-12-03 00:00:00+00:00, run_id=manual__2026-12-03T00:00:00+00:00, run_start_date=2026-12-03 00:00:00+00:00, run_end_date=2026-12-03 11:45:04.664062+00:00, run_duration=42304.664062, state=success, external_trigger=False, run_type=manual, data_interval_start=2026-12-01 02:00:00+00:00, data_interval_end=2026-12-02 02:00:00+00:00, dag_hash=None

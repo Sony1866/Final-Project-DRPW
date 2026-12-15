@@ -110,3 +110,16 @@ def test_dq_results_recorded_for_every_month(con):
 def test_all_tasks_succeeded(con):
     assert scalar(con, "SELECT count(*) FROM audit.task_runs WHERE status <> 'success'") == 0
     assert scalar(con, "SELECT count(DISTINCT task) FROM audit.task_runs") == 10
+
+
+def test_dbt_build_ran_and_all_tests_passed(con):
+    rows = con.execute("SELECT rule, failed FROM audit.dq_results WHERE layer = 'dbt'").fetchall()
+    assert len(rows) >= 40  # source, model and singular dbt tests are recorded per run
+    assert [r for r in rows if r[1]] == []
+    assert {"assert_marts_reconcile_with_fact", "unique_monthly_sales_year_month"} <= {r[0] for r in rows}
+
+
+def test_dbt_marts_exist_and_are_not_empty(con):
+    for t in ("monthly_sales", "country_sales", "product_sales"):
+        assert scalar(con, f"SELECT count(*) FROM mart.{t}") > 0
+    assert scalar(con, "SELECT count(*) FROM dw.v_sales") == scalar(con, "SELECT count(*) FROM dw.fact_sales")

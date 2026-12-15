@@ -10,7 +10,16 @@ STEP 1  inject schema drift: drop column 'Price' from raw partition 2011-11
 ==========================================================================================
 STEP 2  run the pipeline -> must fail in 'validate'
 ==========================================================================================
-2026-12-03 16:22:30,149 ERROR [pipeline.alerting] ALERT ERROR: Pipeline task 'validate' failed {"run_id": "demo_failure_run", "error": "SchemaContractError: missing columns ['Price']; got ['Invoice', 'StockCode', 'Description', 'Quantity', 'InvoiceDate', 'Customer ID', 'Country', '_source_row', '_batch_id', '_source_file', '_source_sha256', '_ingested_at']", "trace": "Traceback (most recent call last):\n  File \"/home/sony/Downloads/Final Project DPW/src/common/audit.py\", line 64, in wrapper\n    metrics = fn(run_id, *args, **kwargs) or {}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  Fi
+2026-12-03 18:43:07,395 INFO [pipeline.pipeline] pipeline run demo_failure_run started
+2026-12-03 18:43:07,396 INFO [pipeline.audit] task=ingest_retail run_id=demo_failure_run started
+2026-12-03 18:43:07,398 INFO [pipeline.ingestion.retail] landing file present (sha256=32569a66f384...), download skipped
+2026-12-03 18:43:20,344 INFO [pipeline.ingestion.retail] raw partitions written: none (up to date) (rows=0)
+2026-12-03 18:43:20,485 INFO [pipeline.audit] task=ingest_retail run_id=demo_failure_run success in 13.1s metrics={"source": "kaggle", "source_sha256": "32569a66f3842a82", "months_written": [], "rows_written": 0, "raw_partitions_total": 25, "ingested_until": "2011-12"}
+2026-12-03 18:43:20,485 INFO [pipeline.audit] task=ingest_fx run_id=demo_failure_run started
+2026-12-03 18:43:20,493 INFO [pipeline.ingestion.fx] fx rates up to date (watermark 2011-12-31)
+2026-12-03 18:43:20,614 INFO [pipeline.audit] task=ingest_fx run_id=demo_failure_run success in 0.1s metrics={"pages": 0, "rows_new": 0, "rows_total": 1118, "last_date": "2011-12-31"}
+2026-12-03 18:43:20,614 INFO [pipeline.audit] task=validate run_id=demo_failure_run started
+2026-12-03 18:43:20,837 ERROR [pipeline.alerting] ALERT ERROR: Pipeline task 'validate' failed {"run_id": "demo_failure_run", "error": "SchemaContractError: missing columns ['Price']; got ['Invoice', 'StockCode', 'Description', 'Quantity', 'InvoiceDate', 'Customer ID', 'Country', '_source_row', '_batch_id', '_source_file', '_source_sha256', '_ingested_at']", "trace": "Traceback (most recent call last):\n  File \"/home/sony/Downloads/Final Project DPW/src/common/audit.py\", line 64, in wrapper\n    metrics = fn(run_id, *args, **kwargs) or {}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  Fi
 pipeline failed as expected: SchemaContractError: missing columns ['Price']; got ['Invoice', 'StockCode', 'Description', 'Quantity', 'InvoiceDate', 'Customer ID', 'Country', '_source_row', '_batch_id', '_source_file', '_source_sha256', '_ingested_at']
 
 ==========================================================================================
@@ -25,7 +34,150 @@ fact rows after failed run: 1,027,015 (unchanged: True); loaded_until=2011-10
 ==========================================================================================
 STEP 4  recovery: re-ingest months >= 2011-11 from landing and re-run
 ==========================================================================================
-2026-12-03 16:22:30,192 WARNING [pipeline.pipeline] watermarks rewound to 2011-10: months >= 2011-11 will be re-ingested and reloaded
+2026-12-03 18:43:20,927 WARNING [pipeline.pipeline] watermarks rewound to 2011-10: months >= 2011-11 will be re-ingested and reloaded
+2026-12-03 18:43:20,927 INFO [pipeline.pipeline] pipeline run demo_recovery_run started
+2026-12-03 18:43:20,928 INFO [pipeline.audit] task=ingest_retail run_id=demo_recovery_run started
+2026-12-03 18:43:20,930 INFO [pipeline.ingestion.retail] landing file present (sha256=32569a66f384...), download skipped
+2026-12-03 18:43:33,758 INFO [pipeline.ingestion.retail] raw partitions written: ['2011-11', '2011-12'] (rows=110237)
+2026-12-03 18:43:33,946 INFO [pipeline.audit] task=ingest_retail run_id=demo_recovery_run success in 13.0s metrics={"source": "kaggle", "source_sha256": "32569a66f3842a82", "months_written": ["2011-11", "2011-12"], "rows_written": 110237, "raw_partitions_total": 25, "ingested_until": "2011-12"}
+2026-12-03 18:43:33,946 INFO [pipeline.audit] task=ingest_fx run_id=demo_recovery_run started
+2026-12-03 18:43:33,953 INFO [pipeline.ingestion.fx] fx rates up to date (watermark 2011-12-31)
+2026-12-03 18:43:34,116 INFO [pipeline.audit] task=ingest_fx run_id=demo_recovery_run success in 0.2s metrics={"pages": 0, "rows_new": 0, "rows_total": 1118, "last_date": "2011-12-31"}
+2026-12-03 18:43:34,117 INFO [pipeline.audit] task=validate run_id=demo_recovery_run started
+2026-12-03 18:43:35,542 INFO [pipeline.validation] validated 2011-11: 84445 valid / 266 quarantined (0.31%)
+2026-12-03 18:43:36,634 INFO [pipeline.validation] validated 2011-12: 25472 valid / 54 quarantined (0.21%)
+2026-12-03 18:43:36,763 INFO [pipeline.audit] task=validate run_id=demo_recovery_run success in 2.6s metrics={"months": ["2011-11", "2011-12"], "rows_in": 110237, "rows_valid": 109917, "rows_quarantined": 320, "reject_reasons": {"price_positive": 320, "negative_qty_is_cancellation": 167}}
+2026-12-03 18:43:36,763 INFO [pipeline.audit] task=transform run_id=demo_recovery_run started
+2026-12-03 18:43:38,524 INFO [pipeline.transformation] transformed 2011-11: 83077 rows, {'duplicates_removed': 1368, 'cancellations': 1073, 'non_product_lines': 337, 'outliers': 2, 'missing_customer': 18859}
+2026-12-03 18:43:39,277 INFO [pipeline.transformation] transformed 2011-12: 25193 rows, {'duplicates_removed': 279, 'cancellations': 359, 'non_product_lines': 93, 'outliers': 4, 'missing_customer': 7810}
+2026-12-03 18:43:39,395 INFO [pipeline.audit] task=transform run_id=demo_recovery_run success in 2.6s metrics={"months": ["2011-11", "2011-12"], "rows_out": 108270, "duplicates_removed": 1647, "cancellations": 1432, "non_product_lines": 430, "outliers": 6, "missing_customer": 26669}
+2026-12-03 18:43:39,396 INFO [pipeline.audit] task=load_warehouse run_id=demo_recovery_run started
+2026-12-03 18:43:45,042 INFO [pipeline.warehouse] warehouse load: staged=108270 fact=108270 dims={'dim_date': 761, 'dim_country': 43, 'dim_product': 4759, 'dim_customer': 5940}
+2026-12-03 18:43:45,166 INFO [pipeline.audit] task=load_warehouse run_id=demo_recovery_run success in 5.8s metrics={"months": ["2011-11", "2011-12"], "staged_rows": 108270, "fact_rows_loaded": 108270, "dim_date": 761, "dim_country": 43, "dim_product": 4759, "dim_customer": 5940}
+2026-12-03 18:43:45,166 INFO [pipeline.audit] task=warehouse_checks run_id=demo_recovery_run started
+2026-12-03 18:43:45,909 INFO [pipeline.audit] task=warehouse_checks run_id=demo_recovery_run success in 0.7s metrics={"checks": 12, "failed": 0, "fact_rows": 1027015}
+2026-12-03 18:43:45,909 INFO [pipeline.audit] task=build_marts run_id=demo_recovery_run started
+2026-12-03 18:43:45,912 INFO [pipeline.dbt] running: /home/sony/.local/bin/dbt build --project-dir /home/sony/Downloads/Final Project DPW/dbt --profiles-dir /home/sony/Downloads/Final Project DPW/dbt --target-path /home/sony/Downloads/Final Project DPW/data/dbt/target --log-path /home/sony/Downloads/Final Project DPW/data/dbt/logs --no-use-colors
+2026-12-03 18:43:57,201 INFO [pipeline.dbt] dbt | 11:43:49  Running with dbt=1.12.6
+2026-12-03 18:43:57,201 INFO [pipeline.dbt] dbt | 11:43:50  Registered adapter: duckdb=1.11.0
+2026-12-03 18:43:57,202 INFO [pipeline.dbt] dbt | 11:43:51  Found 4 models, 44 data tests, 5 sources, 503 macros
+2026-12-03 18:43:57,202 INFO [pipeline.dbt] dbt | 11:43:51
+2026-12-03 18:43:57,202 INFO [pipeline.dbt] dbt | 11:43:51  Concurrency: 1 threads (target='prod')
+2026-12-03 18:43:57,202 INFO [pipeline.dbt] dbt | 11:43:51
+2026-12-03 18:43:57,202 INFO [pipeline.dbt] dbt | 11:43:52  1 of 48 START test source_accepted_values_dw_dim_product_product_type__merchandise__service  [RUN]
+2026-12-03 18:43:57,202 INFO [pipeline.dbt] dbt | 11:43:52  1 of 48 PASS source_accepted_values_dw_dim_product_product_type__merchandise__service  [PASS in 0.13s]
+2026-12-03 18:43:57,203 INFO [pipeline.dbt] dbt | 11:43:52  2 of 48 START test source_not_null_dw_dim_country_country_key .................. [RUN]
+2026-12-03 18:43:57,203 INFO [pipeline.dbt] dbt | 11:43:52  2 of 48 PASS source_not_null_dw_dim_country_country_key ........................ [PASS in 0.05s]
+2026-12-03 18:43:57,203 INFO [pipeline.dbt] dbt | 11:43:52  3 of 48 START test source_not_null_dw_dim_country_country_name ................. [RUN]
+2026-12-03 18:43:57,203 INFO [pipeline.dbt] dbt | 11:43:52  3 of 48 PASS source_not_null_dw_dim_country_country_name ....................... [PASS in 0.05s]
+2026-12-03 18:43:57,203 INFO [pipeline.dbt] dbt | 11:43:52  4 of 48 START test source_not_null_dw_dim_customer_customer_key ................ [RUN]
+2026-12-03 18:43:57,203 INFO [pipeline.dbt] dbt | 11:43:52  4 of 48 PASS source_not_null_dw_dim_customer_customer_key ...................... [PASS in 0.04s]
+2026-12-03 18:43:57,203 INFO [pipeline.dbt] dbt | 11:43:52  5 of 48 START test source_not_null_dw_dim_date_date_key ........................ [RUN]
+2026-12-03 18:43:57,203 INFO [pipeline.dbt] dbt | 11:43:52  5 of 48 PASS source_not_null_dw_dim_date_date_key .............................. [PASS in 0.04s]
+2026-12-03 18:43:57,204 INFO [pipeline.dbt] dbt | 11:43:52  6 of 48 START test source_not_null_dw_dim_product_product_key .................. [RUN]
+2026-12-03 18:43:57,204 INFO [pipeline.dbt] dbt | 11:43:52  6 of 48 PASS source_not_null_dw_dim_product_product_key ........................ [PASS in 0.05s]
+2026-12-03 18:43:57,204 INFO [pipeline.dbt] dbt | 11:43:52  7 of 48 START test source_not_null_dw_dim_product_stock_code ................... [RUN]
+2026-12-03 18:43:57,204 INFO [pipeline.dbt] dbt | 11:43:52  7 of 48 PASS source_not_null_dw_dim_product_stock_code ......................... [PASS in 0.04s]
+2026-12-03 18:43:57,204 INFO [pipeline.dbt] dbt | 11:43:52  8 of 48 START test source_not_null_dw_fact_sales_amount_eur .................... [RUN]
+2026-12-03 18:43:57,204 INFO [pipeline.dbt] dbt | 11:43:52  8 of 48 PASS source_not_null_dw_fact_sales_amount_eur .......................... [PASS in 0.05s]
+2026-12-03 18:43:57,205 INFO [pipeline.dbt] dbt | 11:43:52  9 of 48 START test source_not_null_dw_fact_sales_amount_usd .................... [RUN]
+2026-12-03 18:43:57,205 INFO [pipeline.dbt] dbt | 11:43:52  9 of 48 PASS source_not_null_dw_fact_sales_amount_usd .......................... [PASS in 0.04s]
+2026-12-03 18:43:57,205 INFO [pipeline.dbt] dbt | 11:43:52  10 of 48 START test source_not_null_dw_fact_sales_country_key .................. [RUN]
+2026-12-03 18:43:57,205 INFO [pipeline.dbt] dbt | 11:43:52  10 of 48 PASS source_not_null_dw_fact_sales_country_key ........................ [PASS in 0.04s]
+2026-12-03 18:43:57,205 INFO [pipeline.dbt] dbt | 11:43:52  11 of 48 START test source_not_null_dw_fact_sales_customer_key ................. [RUN]
+2026-12-03 18:43:57,205 INFO [pipeline.dbt] dbt | 11:43:52  11 of 48 PASS source_not_null_dw_fact_sales_customer_key ....................... [PASS in 0.06s]
+2026-12-03 18:43:57,205 INFO [pipeline.dbt] dbt | 11:43:52  12 of 48 START test source_not_null_dw_fact_sales_date_key ..................... [RUN]
+2026-12-03 18:43:57,205 INFO [pipeline.dbt] dbt | 11:43:52  12 of 48 PASS source_not_null_dw_fact_sales_date_key ........................... [PASS in 0.05s]
+2026-12-03 18:43:57,206 INFO [pipeline.dbt] dbt | 11:43:52  13 of 48 START test source_not_null_dw_fact_sales_product_key .................. [RUN]
+2026-12-03 18:43:57,206 INFO [pipeline.dbt] dbt | 11:43:52  13 of 48 PASS source_not_null_dw_fact_sales_product_key ........................ [PASS in 0.04s]
+2026-12-03 18:43:57,206 INFO [pipeline.dbt] dbt | 11:43:52  14 of 48 START test source_not_null_dw_fact_sales_sales_line_id ................ [RUN]
+2026-12-03 18:43:57,206 INFO [pipeline.dbt] dbt | 11:43:53  14 of 48 PASS source_not_null_dw_fact_sales_sales_line_id ...................... [PASS in 0.04s]
+2026-12-03 18:43:57,206 INFO [pipeline.dbt] dbt | 11:43:53  15 of 48 START test source_relationships_dw_fact_sales_country_key__country_key__source_dw_dim_country_  [RUN]
+2026-12-03 18:43:57,206 INFO [pipeline.dbt] dbt | 11:43:53  15 of 48 PASS source_relationships_dw_fact_sales_country_key__country_key__source_dw_dim_country_  [PASS in 0.07s]
+2026-12-03 18:43:57,206 INFO [pipeline.dbt] dbt | 11:43:53  16 of 48 START test source_relationships_dw_fact_sales_customer_key__customer_key__source_dw_dim_customer_  [RUN]
+2026-12-03 18:43:57,206 INFO [pipeline.dbt] dbt | 11:43:53  16 of 48 PASS source_relationships_dw_fact_sales_customer_key__customer_key__source_dw_dim_customer_  [PASS in 0.07s]
+2026-12-03 18:43:57,207 INFO [pipeline.dbt] dbt | 11:43:53  17 of 48 START test source_relationships_dw_fact_sales_date_key__date_key__source_dw_dim_date_  [RUN]
+2026-12-03 18:43:57,207 INFO [pipeline.dbt] dbt | 11:43:53  17 of 48 PASS source_relationships_dw_fact_sales_date_key__date_key__source_dw_dim_date_  [PASS in 0.06s]
+2026-12-03 18:43:57,207 INFO [pipeline.dbt] dbt | 11:43:53  18 of 48 START test source_relationships_dw_fact_sales_product_key__product_key__source_dw_dim_product_  [RUN]
+2026-12-03 18:43:57,207 INFO [pipeline.dbt] dbt | 11:43:53  18 of 48 PASS source_relationships_dw_fact_sales_product_key__product_key__source_dw_dim_product_  [PASS in 0.06s]
+2026-12-03 18:43:57,207 INFO [pipeline.dbt] dbt | 11:43:53  19 of 48 START test source_unique_dw_dim_country_country_key ................... [RUN]
+2026-12-03 18:43:57,207 INFO [pipeline.dbt] dbt | 11:43:53  19 of 48 PASS source_unique_dw_dim_country_country_key ......................... [PASS in 0.04s]
+2026-12-03 18:43:57,207 INFO [pipeline.dbt] dbt | 11:43:53  20 of 48 START test source_unique_dw_dim_country_country_name .................. [RUN]
+2026-12-03 18:43:57,207 INFO [pipeline.dbt] dbt | 11:43:53  20 of 48 PASS source_unique_dw_dim_country_country_name ........................ [PASS in 0.04s]
+2026-12-03 18:43:57,208 INFO [pipeline.dbt] dbt | 11:43:53  21 of 48 START test source_unique_dw_dim_customer_customer_id .................. [RUN]
+2026-12-03 18:43:57,208 INFO [pipeline.dbt] dbt | 11:43:53  21 of 48 PASS source_unique_dw_dim_customer_customer_id ........................ [PASS in 0.04s]
+2026-12-03 18:43:57,208 INFO [pipeline.dbt] dbt | 11:43:53  22 of 48 START test source_unique_dw_dim_customer_customer_key ................. [RUN]
+2026-12-03 18:43:57,208 INFO [pipeline.dbt] dbt | 11:43:53  22 of 48 PASS source_unique_dw_dim_customer_customer_key ....................... [PASS in 0.04s]
+2026-12-03 18:43:57,208 INFO [pipeline.dbt] dbt | 11:43:53  23 of 48 START test source_unique_dw_dim_date_date_key ......................... [RUN]
+2026-12-03 18:43:57,208 INFO [pipeline.dbt] dbt | 11:43:53  23 of 48 PASS source_unique_dw_dim_date_date_key ............................... [PASS in 0.04s]
+2026-12-03 18:43:57,208 INFO [pipeline.dbt] dbt | 11:43:53  24 of 48 START test source_unique_dw_dim_product_product_key ................... [RUN]
+2026-12-03 18:43:57,208 INFO [pipeline.dbt] dbt | 11:43:53  24 of 48 PASS source_unique_dw_dim_product_product_key ......................... [PASS in 0.04s]
+2026-12-03 18:43:57,208 INFO [pipeline.dbt] dbt | 11:43:53  25 of 48 START test source_unique_dw_dim_product_stock_code .................... [RUN]
+2026-12-03 18:43:57,209 INFO [pipeline.dbt] dbt | 11:43:53  25 of 48 PASS source_unique_dw_dim_product_stock_code .......................... [PASS in 0.04s]
+2026-12-03 18:43:57,209 INFO [pipeline.dbt] dbt | 11:43:53  26 of 48 START test source_unique_dw_fact_sales_sales_line_id .................. [RUN]
+2026-12-03 18:43:57,209 INFO [pipeline.dbt] dbt | 11:43:53  26 of 48 PASS source_unique_dw_fact_sales_sales_line_id ........................ [PASS in 0.19s]
+2026-12-03 18:43:57,209 INFO [pipeline.dbt] dbt | 11:43:53  27 of 48 START sql view model dw.v_sales ....................................... [RUN]
+2026-12-03 18:43:57,209 INFO [pipeline.dbt] dbt | 11:43:53  27 of 48 OK created sql view model dw.v_sales .................................. [OK in 0.17s]
+2026-12-03 18:43:57,209 INFO [pipeline.dbt] dbt | 11:43:53  28 of 48 START test not_null_v_sales_sales_line_id ............................. [RUN]
+2026-12-03 18:43:57,209 INFO [pipeline.dbt] dbt | 11:43:54  28 of 48 PASS not_null_v_sales_sales_line_id ................................... [PASS in 0.05s]
+2026-12-03 18:43:57,210 INFO [pipeline.dbt] dbt | 11:43:54  29 of 48 START test not_null_v_sales_year_month ................................ [RUN]
+2026-12-03 18:43:57,210 INFO [pipeline.dbt] dbt | 11:43:54  29 of 48 PASS not_null_v_sales_year_month ...................................... [PASS in 0.04s]
+2026-12-03 18:43:57,210 INFO [pipeline.dbt] dbt | 11:43:54  30 of 48 START test unique_v_sales_sales_line_id ............................... [RUN]
+2026-12-03 18:43:57,210 INFO [pipeline.dbt] dbt | 11:43:54  30 of 48 PASS unique_v_sales_sales_line_id ..................................... [PASS in 0.20s]
+2026-12-03 18:43:57,210 INFO [pipeline.dbt] dbt | 11:43:54  31 of 48 START sql table model mart.country_sales .............................. [RUN]
+2026-12-03 18:43:57,210 INFO [pipeline.dbt] dbt | 11:43:54  31 of 48 OK created sql table model mart.country_sales ......................... [OK in 0.42s]
+2026-12-03 18:43:57,210 INFO [pipeline.dbt] dbt | 11:43:54  32 of 48 START sql table model mart.monthly_sales .............................. [RUN]
+2026-12-03 18:43:57,211 INFO [pipeline.dbt] dbt | 11:43:55  32 of 48 OK created sql table model mart.monthly_sales ......................... [OK in 0.29s]
+2026-12-03 18:43:57,211 INFO [pipeline.dbt] dbt | 11:43:55  33 of 48 START sql table model mart.product_sales .............................. [RUN]
+2026-12-03 18:43:57,211 INFO [pipeline.dbt] dbt | 11:43:55  33 of 48 OK created sql table model mart.product_sales ......................... [OK in 0.44s]
+2026-12-03 18:43:57,211 INFO [pipeline.dbt] dbt | 11:43:55  34 of 48 START test not_null_country_sales_country_name ........................ [RUN]
+2026-12-03 18:43:57,211 INFO [pipeline.dbt] dbt | 11:43:55  34 of 48 PASS not_null_country_sales_country_name .............................. [PASS in 0.04s]
+2026-12-03 18:43:57,211 INFO [pipeline.dbt] dbt | 11:43:55  35 of 48 START test not_null_country_sales_region .............................. [RUN]
+2026-12-03 18:43:57,211 INFO [pipeline.dbt] dbt | 11:43:55  35 of 48 PASS not_null_country_sales_region .................................... [PASS in 0.04s]
+2026-12-03 18:43:57,212 INFO [pipeline.dbt] dbt | 11:43:55  36 of 48 START test relationships_country_sales_country_name__country_name__source_dw_dim_country_  [RUN]
+2026-12-03 18:43:57,212 INFO [pipeline.dbt] dbt | 11:43:55  36 of 48 PASS relationships_country_sales_country_name__country_name__source_dw_dim_country_  [PASS in 0.06s]
+2026-12-03 18:43:57,212 INFO [pipeline.dbt] dbt | 11:43:55  37 of 48 START test unique_country_sales_country_name .......................... [RUN]
+2026-12-03 18:43:57,212 INFO [pipeline.dbt] dbt | 11:43:55  37 of 48 PASS unique_country_sales_country_name ................................ [PASS in 0.04s]
+2026-12-03 18:43:57,212 INFO [pipeline.dbt] dbt | 11:43:55  38 of 48 START test assert_monthly_sales_covers_every_month .................... [RUN]
+2026-12-03 18:43:57,212 INFO [pipeline.dbt] dbt | 11:43:55  38 of 48 PASS assert_monthly_sales_covers_every_month .......................... [PASS in 0.08s]
+2026-12-03 18:43:57,212 INFO [pipeline.dbt] dbt | 11:43:55  39 of 48 START test not_null_monthly_sales_orders .............................. [RUN]
+2026-12-03 18:43:57,212 INFO [pipeline.dbt] dbt | 11:43:55  39 of 48 PASS not_null_monthly_sales_orders .................................... [PASS in 0.04s]
+2026-12-03 18:43:57,213 INFO [pipeline.dbt] dbt | 11:43:55  40 of 48 START test not_null_monthly_sales_year_month .......................... [RUN]
+2026-12-03 18:43:57,213 INFO [pipeline.dbt] dbt | 11:43:55  40 of 48 PASS not_null_monthly_sales_year_month ................................ [PASS in 0.04s]
+2026-12-03 18:43:57,213 INFO [pipeline.dbt] dbt | 11:43:55  41 of 48 START test unique_monthly_sales_year_month ............................ [RUN]
+2026-12-03 18:43:57,213 INFO [pipeline.dbt] dbt | 11:43:55  41 of 48 PASS unique_monthly_sales_year_month .................................. [PASS in 0.04s]
+2026-12-03 18:43:57,213 INFO [pipeline.dbt] dbt | 11:43:55  42 of 48 START test value_between_monthly_sales_cancellation_rate__1__0 ........ [RUN]
+2026-12-03 18:43:57,213 INFO [pipeline.dbt] dbt | 11:43:55  42 of 48 PASS value_between_monthly_sales_cancellation_rate__1__0 .............. [PASS in 0.06s]
+2026-12-03 18:43:57,213 INFO [pipeline.dbt] dbt | 11:43:55  43 of 48 START test value_between_monthly_sales_gross_revenue_gbp__1_0e12__0 ... [RUN]
+2026-12-03 18:43:57,213 INFO [pipeline.dbt] dbt | 11:43:55  43 of 48 PASS value_between_monthly_sales_gross_revenue_gbp__1_0e12__0 ......... [PASS in 0.06s]
+2026-12-03 18:43:57,214 INFO [pipeline.dbt] dbt | 11:43:55  44 of 48 START test value_between_monthly_sales_orders__1000000__0 ............. [RUN]
+2026-12-03 18:43:57,214 INFO [pipeline.dbt] dbt | 11:43:56  44 of 48 PASS value_between_monthly_sales_orders__1000000__0 ................... [PASS in 0.04s]
+2026-12-03 18:43:57,214 INFO [pipeline.dbt] dbt | 11:43:56  45 of 48 START test assert_marts_reconcile_with_fact ........................... [RUN]
+2026-12-03 18:43:57,214 INFO [pipeline.dbt] dbt | 11:43:56  45 of 48 PASS assert_marts_reconcile_with_fact ................................. [PASS in 0.09s]
+2026-12-03 18:43:57,214 INFO [pipeline.dbt] dbt | 11:43:56  46 of 48 START test not_null_product_sales_stock_code .......................... [RUN]
+2026-12-03 18:43:57,214 INFO [pipeline.dbt] dbt | 11:43:56  46 of 48 PASS not_null_product_sales_stock_code ................................ [PASS in 0.04s]
+2026-12-03 18:43:57,214 INFO [pipeline.dbt] dbt | 11:43:56  47 of 48 START test relationships_product_sales_stock_code__stock_code__source_dw_dim_product_  [RUN]
+2026-12-03 18:43:57,215 INFO [pipeline.dbt] dbt | 11:43:56  47 of 48 PASS relationships_product_sales_stock_code__stock_code__source_dw_dim_product_  [PASS in 0.06s]
+2026-12-03 18:43:57,215 INFO [pipeline.dbt] dbt | 11:43:56  48 of 48 START test unique_product_sales_stock_code ............................ [RUN]
+2026-12-03 18:43:57,215 INFO [pipeline.dbt] dbt | 11:43:56  48 of 48 PASS unique_product_sales_stock_code .................................. [PASS in 0.04s]
+2026-12-03 18:43:57,215 INFO [pipeline.dbt] dbt | 11:43:56
+2026-12-03 18:43:57,215 INFO [pipeline.dbt] dbt | 11:43:56  Finished running 3 table models, 44 data tests, 1 view model in 0 hours 0 minutes and 4.44 seconds (4.44s).
+2026-12-03 18:43:57,215 INFO [pipeline.dbt] dbt | 11:43:56
+2026-12-03 18:43:57,215 INFO [pipeline.dbt] dbt | 11:43:56  Completed successfully
+2026-12-03 18:43:57,216 INFO [pipeline.dbt] dbt | 11:43:56
+2026-12-03 18:43:57,216 INFO [pipeline.dbt] dbt | 11:43:56  Done. PASS=48 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=48
+2026-12-03 18:43:57,767 INFO [pipeline.dbt] dbt build: 4 models, 44 tests, status {'pass': 44, 'success': 4}
+2026-12-03 18:43:57,935 INFO [pipeline.audit] task=build_marts run_id=demo_recovery_run success in 12.0s metrics={"dbt_models": 4, "dbt_tests": 44, "dbt_status": {"pass": 44, "success": 4}, "monthly_sales": 25, "country_sales": 43, "product_sales": 4736}
+2026-12-03 18:43:57,935 INFO [pipeline.audit] task=segmentation run_id=demo_recovery_run started
+2026-12-03 18:44:10,786 INFO [pipeline.analytics.segmentation] segmentation: k=4 silhouette=0.368 ARI=0.951
+2026-12-03 18:44:10,922 INFO [pipeline.audit] task=segmentation run_id=demo_recovery_run success in 13.0s metrics={"customers_scored": 5832, "k": 4, "silhouette": 0.3682, "davies_bouldin": 0.93, "bootstrap_ari": 0.9513}
+2026-12-03 18:44:10,923 INFO [pipeline.audit] task=eda_report run_id=demo_recovery_run started
+2026-12-03 18:44:14,071 INFO [pipeline.analytics.eda] EDA written: 25 months, total net revenue £18881092
+2026-12-03 18:44:14,231 INFO [pipeline.audit] task=eda_report run_id=demo_recovery_run success in 3.3s metrics={"months": 25, "net_revenue_gbp_total": 18881092.1, "orders_total": 39511, "peak_month": "2011-11"}
+2026-12-03 18:44:14,232 INFO [pipeline.audit] task=health_report run_id=demo_recovery_run started
+2026-12-03 18:44:14,398 INFO [pipeline.monitoring] health: healthy []
+2026-12-03 18:44:14,524 INFO [pipeline.audit] task=health_report run_id=demo_recovery_run success in 0.3s metrics={"status": "healthy", "issues": [], "fact_rows": 1027015}
+2026-12-03 18:44:14,524 INFO [pipeline.pipeline] pipeline run demo_recovery_run finished successfully
 fact rows after recovery: 1,027,015 (identical to before: True)
 watermarks: {'ingested_until': '2011-12', 'loaded_until': '2011-12', 'source_sha256': '32569a66f3842a82b0d8c4d63b263c5d98a76bde5d1f65c6c01bf457e541d3a9'}
 

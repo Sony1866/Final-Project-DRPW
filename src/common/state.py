@@ -10,9 +10,11 @@ run is recovered simply by re-running the pipeline.
 
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import tempfile
+from contextlib import contextmanager
 from typing import Any
 
 from src.common.config import get_settings
@@ -20,6 +22,19 @@ from src.common.config import get_settings
 
 def _path():
     return get_settings().state_dir / "watermarks.json"
+
+
+@contextmanager
+def _state_lock():
+    """Serialize read-modify-write updates across parallel Airflow processes."""
+    lock_path = _path().with_suffix(".lock")
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(lock_path, "a+", encoding="utf-8") as fh:
+        fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
 
 
 def load_state() -> dict[str, Any]:
@@ -43,12 +58,14 @@ def get_watermark(source: str, key: str, default: Any = None) -> Any:
 
 
 def set_watermark(source: str, key: str, value: Any) -> None:
-    state = load_state()
-    state.setdefault(source, {})[key] = value
-    save_state(state)
+    with _state_lock():
+        state = load_state()
+        state.setdefault(source, {})[key] = value
+        save_state(state)
 
 
 def reset_source(source: str) -> None:
-    state = load_state()
-    state.pop(source, None)
-    save_state(state)
+    with _state_lock():
+        state = load_state()
+        state.pop(source, None)
+        save_state(state)

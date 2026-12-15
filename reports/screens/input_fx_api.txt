@@ -1,0 +1,25 @@
+$ curl -s "https://api.frankfurter.dev/v1/2011-11-01..2011-11-04?base=GBP&symbols=USD,EUR" | python -m json.tool
+{
+    "amount": 1.0,
+    "base": "GBP",
+    "start_date": "2011-11-01",
+    "end_date": "2011-11-04",
+    "rates": {
+        "2011-11-01": {
+            "EUR": 1.1694,
+            "USD": 1.5935
+        },
+        "2011-11-02": {
+            "EUR": 1.1602,
+            "USD": 1.6022
+        },
+        "2011-11-03": {
+            "EUR": 1.1637,
+            "USD": 1.6028
+        },
+        "2011-11-04": {
+            "EUR": 1.1611,
+            "USD": 1.5992
+        }
+    }
+}

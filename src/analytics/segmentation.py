@@ -211,12 +211,12 @@ def _plots(rfm: pd.DataFrame, scores: pd.DataFrame, summary: pd.DataFrame, best_
     apply_style()
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9, 3.2))
     ax1.plot(scores["k"], scores["inertia"], marker="o", ms=5, color=PALETTE[0])
-    ax1.set_title("Elbow: inertia")
+    ax1.set_ylabel("Inertia")
     ax2.plot(scores["k"], scores["silhouette"], marker="o", ms=5, color=PALETTE[0])
-    ax2.set_title(f"Silhouette (selected k = {best_k})")
+    ax2.set_ylabel("Silhouette score")
     for ax in (ax1, ax2):
         ax.axvline(best_k, color="#888", ls="--", lw=1)
-        ax.set_xlabel("Number of clusters k")
+        ax.set_xlabel("Jumlah cluster (k)")
     savefig(fig, "seg_k_selection.png")
 
     segs = summary.index.tolist()
@@ -226,22 +226,20 @@ def _plots(rfm: pd.DataFrame, scores: pd.DataFrame, summary: pd.DataFrame, best_
         d = rfm[rfm["segment"] == sname]
         axes[0].scatter(d["recency_days"], d["monetary_gbp"], s=6, alpha=0.5, color=colors[sname], label=sname)
         axes[1].scatter(d["frequency"], d["monetary_gbp"], s=6, alpha=0.5, color=colors[sname])
-    for ax, xl in zip(axes, ["Recency (days since last purchase)", "Frequency (orders)"], strict=False):
+    for ax, xl in zip(axes, ["Recency (hari sejak pembelian terakhir)", "Frequency (jumlah order)"], strict=False):
         ax.set_yscale("log")
         ax.set_xlabel(xl)
-        ax.set_ylabel("Monetary (GBP, log scale)")
+        ax.set_ylabel("Monetary (GBP, skala log)")
     axes[1].set_xscale("log")
     axes[0].legend(markerscale=3, fontsize=8, frameon=False)
-    fig.suptitle("Customer segments in RFM space")
     savefig(fig, "seg_scatter.png")
 
     fig, ax = plt.subplots(figsize=(8, 3.6))
     x = np.arange(len(segs))
-    ax.bar(x - 0.2, summary["customer_share"] * 100, width=0.4, color=PALETTE[0], label="% of customers")
-    ax.bar(x + 0.2, summary["revenue_share"] * 100, width=0.4, color=PALETTE[1], label="% of net revenue")
+    ax.bar(x - 0.2, summary["customer_share"] * 100, width=0.4, color=PALETTE[0], label="% pelanggan")
+    ax.bar(x + 0.2, summary["revenue_share"] * 100, width=0.4, color=PALETTE[1], label="% pendapatan bersih")
     ax.set_xticks(x)
     ax.set_xticklabels(segs, rotation=15, ha="right")
     ax.set_ylabel("%")
-    ax.set_title("Segment size vs. revenue contribution")
     ax.legend(frameon=False)
     savefig(fig, "seg_share.png")

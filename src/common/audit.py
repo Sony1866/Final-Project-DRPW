@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import functools
 import json
+import os
 import time
 import traceback
 from collections.abc import Callable
@@ -66,11 +67,14 @@ def tracked(task_name: str) -> Callable:
                 ended = datetime.now(timezone.utc).replace(tzinfo=None)
                 err = f"{type(exc).__name__}: {exc}"
                 _record(run_id, task_name, "failed", started, ended, None, err)
-                send_alert(
-                    "ERROR",
-                    f"Pipeline task '{task_name}' failed",
-                    {"run_id": run_id, "error": err, "trace": traceback.format_exc()[-1500:]},
-                )
+                # Inside Airflow, on_retry_callback / on_failure_callback owns alerting so
+                # transient retries don't spam ERROR alerts and final failures aren't doubled.
+                if not os.getenv("AIRFLOW_CTX_TASK_ID"):
+                    send_alert(
+                        "ERROR",
+                        f"Pipeline task '{task_name}' failed",
+                        {"run_id": run_id, "error": err, "trace": traceback.format_exc()[-1500:]},
+                    )
                 raise
             ended = datetime.now(timezone.utc).replace(tzinfo=None)
             _record(run_id, task_name, "success", started, ended, metrics, None)

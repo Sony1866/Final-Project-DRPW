@@ -1,88 +1,432 @@
 {
-  "generated_at": "2026-12-03T09:40:39",
-  "run_id": "manual__20261203T094038_5a7f42",
+  "generated_at": "2026-12-03T11:45:04",
+  "run_id": "manual__2026-12-03T00_00_00_00_00",
   "status": "healthy",
   "issues": [],
-  "freshness_hours": 0.29,
+  "freshness_hours": 0.01,
   "runs": [
     {
       "run_id": "manual__2026-12-03T00_00_00_00_00",
-      "started": "2026-12-03T09:23:13.004",
-      "ended": "2026-12-03T09:23:32.371",
-      "tasks": 10,
+      "started": "2026-12-03T11:44:19.530",
+      "ended": "2026-12-03T11:45:04.143",
+      "tasks": 9,
       "failed": 0,
       "status": "success"
     },
     {
       "run_id": "demo_recovery_run",
-      "started": "2026-12-03T09:22:30.192",
-      "ended": "2026-12-03T09:22:57.014",
+      "started": "2026-12-03T11:43:20.928",
+      "ended": "2026-12-03T11:44:14.399",
       "tasks": 10,
       "failed": 0,
       "status": "success"
     },
     {
       "run_id": "demo_failure_run",
-      "started": "2026-12-03T09:22:22.509",
-      "ended": "2026-12-03T09:22:30.078",
+      "started": "2026-12-03T11:43:07.396",
+      "ended": "2026-12-03T11:43:20.697",
       "tasks": 3,
       "failed": 1,
       "status": "failed"
     },
     {
-      "run_id": "manual__20261203T091707_62fe16",
-      "started": "2026-12-03T09:17:07.546",
-      "ended": "2026-12-03T09:17:15.194",
-      "tasks": 1,
-      "failed": 0,
-      "status": "success"
-    },
-    {
-      "run_id": "manual__20261203T091627_8050d1",
-      "started": "2026-12-03T09:16:27.801",
-      "ended": "2026-12-03T09:16:48.653",
+      "run_id": "manual__20261203T114221_70750a",
+      "started": "2026-12-03T11:42:21.875",
+      "ended": "2026-12-03T11:43:05.340",
       "tasks": 10,
       "failed": 0,
       "status": "success"
     },
     {
-      "run_id": "manual__20261203T091543_a74425",
-      "started": "2026-12-03T09:15:43.051",
-      "ended": "2026-12-03T09:16:22.474",
+      "run_id": "manual__20261203T114057_67e31e",
+      "started": "2026-12-03T11:40:57.683",
+      "ended": "2026-12-03T11:42:20.756",
       "tasks": 10,
       "failed": 0,
       "status": "success"
     },
     {
-      "run_id": "manual__20261203T091449_5a4060",
-      "started": "2026-12-03T09:14:49.122",
-      "ended": "2026-12-03T09:15:28.981",
+      "run_id": "manual__20261203T113935_7131dd",
+      "started": "2026-12-03T11:39:35.587",
+      "ended": "2026-12-03T11:40:56.564",
       "tasks": 10,
       "failed": 0,
       "status": "success"
     }
   ],
   "task_durations_last_success": {
-    "build_marts": 0.53,
-    "eda_report": 1.95,
-    "health_report": 0.09,
-    "ingest_fx": 0.02,
-    "ingest_retail": 7.08,
-    "load_warehouse": 0.27,
-    "segmentation": 7.71,
-    "transform": 0.02,
-    "validate": 0.01,
-    "warehouse_checks": 0.36
+    "build_marts": 12.94,
+    "eda_report": 3.27,
+    "health_report": 0.17,
+    "ingest_fx": 0.7,
+    "ingest_retail": 12.51,
+    "load_warehouse": 0.4,
+    "segmentation": 12.63,
+    "transform": 0.03,
+    "validate": 0.02,
+    "warehouse_checks": 0.49
   },
   "failures": [
     {
       "run_id": "demo_failure_run",
       "task": "validate",
-      "started_at": "2026-12-03T09:22:30.014",
+      "started_at": "2026-12-03T11:43:20.614",
       "error": "SchemaContractError: missing columns ['Price']; got ['Invoice', 'StockCode', 'Description', 'Quantity', 'InvoiceDate', 'Customer ID', 'Country', '_source_row', '_batch_id', '_source_file', '_source_sha256', '_ingested_at']"
     }
   ],
   "dq": [
+    {
+      "layer": "dbt",
+      "rule": "assert_marts_reconcile_with_fact",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "assert_monthly_sales_covers_every_month",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "not_null_country_sales_country_name",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "not_null_country_sales_region",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "not_null_monthly_sales_orders",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "not_null_monthly_sales_year_month",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "not_null_product_sales_stock_code",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "not_null_v_sales_sales_line_id",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "not_null_v_sales_year_month",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "relationships_country_sales_country_name__country_name__source_dw_dim_country_",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "relationships_product_sales_stock_code__stock_code__source_dw_dim_product_",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_accepted_values_dw_dim_product_product_type__merchandise__service",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_not_null_dw_dim_country_country_key",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_not_null_dw_dim_country_country_name",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_not_null_dw_dim_customer_customer_key",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_not_null_dw_dim_date_date_key",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_not_null_dw_dim_product_product_key",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_not_null_dw_dim_product_stock_code",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_not_null_dw_fact_sales_amount_eur",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_not_null_dw_fact_sales_amount_usd",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_not_null_dw_fact_sales_country_key",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_not_null_dw_fact_sales_customer_key",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_not_null_dw_fact_sales_date_key",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_not_null_dw_fact_sales_product_key",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_not_null_dw_fact_sales_sales_line_id",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_relationships_dw_fact_sales_country_key__country_key__source_dw_dim_country_",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_relationships_dw_fact_sales_customer_key__customer_key__source_dw_dim_customer_",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_relationships_dw_fact_sales_date_key__date_key__source_dw_dim_date_",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_relationships_dw_fact_sales_product_key__product_key__source_dw_dim_product_",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_unique_dw_dim_country_country_key",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_unique_dw_dim_country_country_name",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_unique_dw_dim_customer_customer_id",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_unique_dw_dim_customer_customer_key",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_unique_dw_dim_date_date_key",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_unique_dw_dim_product_product_key",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_unique_dw_dim_product_stock_code",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "source_unique_dw_fact_sales_sales_line_id",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "unique_country_sales_country_name",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "unique_monthly_sales_year_month",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "unique_product_sales_stock_code",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "unique_v_sales_sales_line_id",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "value_between_monthly_sales_cancellation_rate__1__0",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "value_between_monthly_sales_gross_revenue_gbp__1_0e12__0",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "layer": "dbt",
+      "rule": "value_between_monthly_sales_orders__1000000__0",
+      "severity": "error",
+      "failed": 0.0,
+      "total": 1.0,
+      "pass_rate": 1.0
+    },
     {
       "layer": "validated",
       "rule": "cancellation_has_negative_qty",

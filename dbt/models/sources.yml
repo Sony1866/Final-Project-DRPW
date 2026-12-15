@@ -1,0 +1,58 @@
+version: 2
+
+sources:
+  - name: dw
+    description: Star schema loaded incrementally by the Python pipeline (src/modeling/warehouse.py).
+    schema: dw
+    tables:
+      - name: fact_sales
+        description: One row per validated invoice line (grain = sales_line_id).
+        columns:
+          - name: sales_line_id
+            tests: [unique, not_null]
+          - name: date_key
+            tests:
+              - not_null
+              - relationships: {arguments: {to: "source('dw', 'dim_date')", field: date_key}}
+          - name: customer_key
+            tests:
+              - not_null
+              - relationships: {arguments: {to: "source('dw', 'dim_customer')", field: customer_key}}
+          - name: product_key
+            tests:
+              - not_null
+              - relationships: {arguments: {to: "source('dw', 'dim_product')", field: product_key}}
+          - name: country_key
+            tests:
+              - not_null
+              - relationships: {arguments: {to: "source('dw', 'dim_country')", field: country_key}}
+          - name: amount_usd
+            tests: [not_null]
+          - name: amount_eur
+            tests: [not_null]
+      - name: dim_date
+        columns:
+          - name: date_key
+            tests: [unique, not_null]
+      - name: dim_customer
+        columns:
+          - name: customer_key
+            tests: [unique, not_null]
+          - name: customer_id
+            tests: [unique]
+      - name: dim_product
+        columns:
+          - name: product_key
+            tests: [unique, not_null]
+          - name: stock_code
+            tests: [unique, not_null]
+          - name: product_type
+            tests:
+              - accepted_values:
+                  arguments: {values: ['merchandise', 'service']}
+      - name: dim_country
+        columns:
+          - name: country_key
+            tests: [unique, not_null]
+          - name: country_name
+            tests: [unique, not_null]

@@ -1,36 +1,35 @@
 # Pipeline Health Report
 
-- Generated: 2026-12-03T09:40:39 UTC (run `manual__20261203T094038_5a7f42`)
+- Generated: 2026-12-03T11:45:04 UTC (run `manual__2026-12-03T00_00_00_00_00`)
 - Status: **HEALTHY**
-- Freshness: 0.29 h since last successful load (SLA 26 h)
+- Freshness: 0.01 h since last successful load (SLA 26 h)
 - Warehouse: 1,027,015 fact rows in 25 monthly partitions; layer reconciliation OK
 
 ## Recent runs
 
 | run_id | started | tasks | failed | status |
 |---|---|---|---|---|
-| manual__2026-12-03T00_00_00_00_00 | 2026-12-03T09:23:13 | 10 | 0 | success |
-| demo_recovery_run | 2026-12-03T09:22:30 | 10 | 0 | success |
-| demo_failure_run | 2026-12-03T09:22:22 | 3 | 1 | failed |
-| manual__20261203T091707_62fe16 | 2026-12-03T09:17:07 | 1 | 0 | success |
-| manual__20261203T091627_8050d1 | 2026-12-03T09:16:27 | 10 | 0 | success |
-| manual__20261203T091543_a74425 | 2026-12-03T09:15:43 | 10 | 0 | success |
-| manual__20261203T091449_5a4060 | 2026-12-03T09:14:49 | 10 | 0 | success |
+| manual__2026-12-03T00_00_00_00_00 | 2026-12-03T11:44:19 | 9 | 0 | success |
+| demo_recovery_run | 2026-12-03T11:43:20 | 10 | 0 | success |
+| demo_failure_run | 2026-12-03T11:43:07 | 3 | 1 | failed |
+| manual__20261203T114221_70750a | 2026-12-03T11:42:21 | 10 | 0 | success |
+| manual__20261203T114057_67e31e | 2026-12-03T11:40:57 | 10 | 0 | success |
+| manual__20261203T113935_7131dd | 2026-12-03T11:39:35 | 10 | 0 | success |
 
 ## Task duration (last success, seconds)
 
 | task | seconds |
 |---|---|
-| build_marts | 0.53 |
-| eda_report | 1.95 |
-| health_report | 0.09 |
-| ingest_fx | 0.02 |
-| ingest_retail | 7.08 |
-| load_warehouse | 0.27 |
-| segmentation | 7.71 |
-| transform | 0.02 |
-| validate | 0.01 |
-| warehouse_checks | 0.36 |
+| build_marts | 12.94 |
+| eda_report | 3.27 |
+| health_report | 0.17 |
+| ingest_fx | 0.7 |
+| ingest_retail | 12.51 |
+| load_warehouse | 0.4 |
+| segmentation | 12.63 |
+| transform | 0.03 |
+| validate | 0.02 |
+| warehouse_checks | 0.49 |
 
 ## Failures (most recent first)
 
@@ -40,6 +39,50 @@
 
 | layer | rule | severity | failed | pass rate |
 |---|---|---|---|---|
+| dbt | assert_marts_reconcile_with_fact | error | 0 | 100.0000% |
+| dbt | assert_monthly_sales_covers_every_month | error | 0 | 100.0000% |
+| dbt | not_null_country_sales_country_name | error | 0 | 100.0000% |
+| dbt | not_null_country_sales_region | error | 0 | 100.0000% |
+| dbt | not_null_monthly_sales_orders | error | 0 | 100.0000% |
+| dbt | not_null_monthly_sales_year_month | error | 0 | 100.0000% |
+| dbt | not_null_product_sales_stock_code | error | 0 | 100.0000% |
+| dbt | not_null_v_sales_sales_line_id | error | 0 | 100.0000% |
+| dbt | not_null_v_sales_year_month | error | 0 | 100.0000% |
+| dbt | relationships_country_sales_country_name__country_name__source_dw_dim_country_ | error | 0 | 100.0000% |
+| dbt | relationships_product_sales_stock_code__stock_code__source_dw_dim_product_ | error | 0 | 100.0000% |
+| dbt | source_accepted_values_dw_dim_product_product_type__merchandise__service | error | 0 | 100.0000% |
+| dbt | source_not_null_dw_dim_country_country_key | error | 0 | 100.0000% |
+| dbt | source_not_null_dw_dim_country_country_name | error | 0 | 100.0000% |
+| dbt | source_not_null_dw_dim_customer_customer_key | error | 0 | 100.0000% |
+| dbt | source_not_null_dw_dim_date_date_key | error | 0 | 100.0000% |
+| dbt | source_not_null_dw_dim_product_product_key | error | 0 | 100.0000% |
+| dbt | source_not_null_dw_dim_product_stock_code | error | 0 | 100.0000% |
+| dbt | source_not_null_dw_fact_sales_amount_eur | error | 0 | 100.0000% |
+| dbt | source_not_null_dw_fact_sales_amount_usd | error | 0 | 100.0000% |
+| dbt | source_not_null_dw_fact_sales_country_key | error | 0 | 100.0000% |
+| dbt | source_not_null_dw_fact_sales_customer_key | error | 0 | 100.0000% |
+| dbt | source_not_null_dw_fact_sales_date_key | error | 0 | 100.0000% |
+| dbt | source_not_null_dw_fact_sales_product_key | error | 0 | 100.0000% |
+| dbt | source_not_null_dw_fact_sales_sales_line_id | error | 0 | 100.0000% |
+| dbt | source_relationships_dw_fact_sales_country_key__country_key__source_dw_dim_country_ | error | 0 | 100.0000% |
+| dbt | source_relationships_dw_fact_sales_customer_key__customer_key__source_dw_dim_customer_ | error | 0 | 100.0000% |
+| dbt | source_relationships_dw_fact_sales_date_key__date_key__source_dw_dim_date_ | error | 0 | 100.0000% |
+| dbt | source_relationships_dw_fact_sales_product_key__product_key__source_dw_dim_product_ | error | 0 | 100.0000% |
+| dbt | source_unique_dw_dim_country_country_key | error | 0 | 100.0000% |
+| dbt | source_unique_dw_dim_country_country_name | error | 0 | 100.0000% |
+| dbt | source_unique_dw_dim_customer_customer_id | error | 0 | 100.0000% |
+| dbt | source_unique_dw_dim_customer_customer_key | error | 0 | 100.0000% |
+| dbt | source_unique_dw_dim_date_date_key | error | 0 | 100.0000% |
+| dbt | source_unique_dw_dim_product_product_key | error | 0 | 100.0000% |
+| dbt | source_unique_dw_dim_product_stock_code | error | 0 | 100.0000% |
+| dbt | source_unique_dw_fact_sales_sales_line_id | error | 0 | 100.0000% |
+| dbt | unique_country_sales_country_name | error | 0 | 100.0000% |
+| dbt | unique_monthly_sales_year_month | error | 0 | 100.0000% |
+| dbt | unique_product_sales_stock_code | error | 0 | 100.0000% |
+| dbt | unique_v_sales_sales_line_id | error | 0 | 100.0000% |
+| dbt | value_between_monthly_sales_cancellation_rate__1__0 | error | 0 | 100.0000% |
+| dbt | value_between_monthly_sales_gross_revenue_gbp__1_0e12__0 | error | 0 | 100.0000% |
+| dbt | value_between_monthly_sales_orders__1000000__0 | error | 0 | 100.0000% |
 | validated | cancellation_has_negative_qty | reject | 1 | 99.9999% |
 | validated | customer_id_present | warn | 243,007 | 77.2331% |
 | validated | customer_id_range | warn | 0 | 100.0000% |

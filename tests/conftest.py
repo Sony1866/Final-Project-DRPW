@@ -23,6 +23,8 @@ def _point_env_to(monkeypatch, base: Path) -> None:
     monkeypatch.setenv("RETAIL_LOCAL_FILE", str(ROOT / "data/sample/online_retail_sample.csv"))
     monkeypatch.setenv("FX_LOCAL_FILE", str(ROOT / "data/sample/fx_rates_gbp.csv"))
     monkeypatch.delenv("ALERT_WEBHOOK_URL", raising=False)
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+    monkeypatch.delenv("TELEGRAM_CHAT_ID", raising=False)
 
 
 @pytest.fixture

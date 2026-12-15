@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT))
 from reportlab.lib import colors  # noqa: E402
 from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY  # noqa: E402
 from reportlab.lib.pagesizes import A4  # noqa: E402
-from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet  # noqa: E402
+from reportlab.lib.styles import ParagraphStyle  # noqa: E402
 from reportlab.lib.units import cm  # noqa: E402
 from reportlab.pdfbase import pdfmetrics  # noqa: E402
 from reportlab.pdfbase.ttfonts import TTFont  # noqa: E402
@@ -64,6 +64,15 @@ def md_table(header: list[str], rows: list[list]) -> str:
     out = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
     out += ["| " + " | ".join(str(c) for c in r) + " |" for r in rows]
     return "\n".join(out)
+
+
+STEP_ID = {
+    "Raw (as downloaded)": "Data mentah (hasil unduhan)",
+    "After validation + de-duplication": "Setelah validasi dan penghapusan duplikat",
+    "Excluding service lines (postage, fees)": "Tanpa baris jasa (ongkos kirim, biaya)",
+    "Excluding extreme outliers": "Tanpa outlier ekstrem",
+    "Identified customers only (segmentation input)": "Hanya pelanggan ber-ID (input segmentasi)",
+}
 
 
 def collect() -> dict[str, str]:
@@ -109,9 +118,9 @@ def collect() -> dict[str, str]:
         ).fetchall()
         named = [r for r in dq if not r[0].startswith(("type_", "required_"))]
         implicit_fail = sum(r[2] for r in dq if r[0].startswith(("type_", "required_")))
-        rows = [[f"`{r}`", s, fmt_int(n), pct(n / layers["raw"], 3)] for r, s, n in named]
-        rows.append(["`type_*`, `required_*` (dari skema)", "reject", fmt_int(implicit_fail), pct(0, 3)])
-        v["table:dq_rules"] = md_table(["Aturan", "Severity", "Baris gagal", "% dari raw"], rows)
+        rows = [[r, s, fmt_int(n), pct(n / layers["raw"], 3)] for r, s, n in named]
+        rows.append(["type_* dan required_* (dari skema)", "reject", fmt_int(implicit_fail), pct(0, 3)])
+        v["table:dq_rules"] = md_table(["Aturan", "Tingkat", "Baris gagal", "Persentase"], rows)
 
         wh = con.execute(
             """SELECT rule, failed FROM audit.dq_results WHERE layer='warehouse'
@@ -120,7 +129,20 @@ def collect() -> dict[str, str]:
         v["warehouse_checks_n"] = str(len(wh))
         v["warehouse_checks_failed"] = str(sum(1 for _, f in wh if f))
         v["table:warehouse_checks"] = md_table(
-            ["Pengecekan pasca-load", "Pelanggaran"], [[f"`{r}`", fmt_int(f)] for r, f in wh]
+            ["Pengecekan", "Jumlah pelanggaran"], [[r, fmt_int(f)] for r, f in wh]
+        )
+
+        # dbt build (analytics layer): models built and tests of the latest build_marts run
+        dbt = con.execute(
+            """SELECT count(*), count(*) FILTER (WHERE failed > 0) FROM audit.dq_results WHERE layer='dbt'
+               AND checked_at = (SELECT max(checked_at) FROM audit.dq_results WHERE layer='dbt')"""
+        ).fetchone()
+        v["dbt_tests"], v["dbt_tests_failed"] = str(dbt[0]), str(dbt[1])
+        v["dbt_models"] = str(
+            q(
+                """SELECT (metrics->>'dbt_models')::INT FROM audit.task_runs
+                   WHERE task='build_marts' AND status='success' ORDER BY started_at DESC LIMIT 1"""
+            )
         )
 
         # runtime of the two incremental full-processing runs
@@ -153,7 +175,7 @@ def collect() -> dict[str, str]:
             for rid, _ in runs
         ]
         trows = [[t] + [fmt_num(dur[rid].get(t, 0), 1) for rid, _ in runs] for t in tasks]
-        trows.append(["**Total**"] + [f"**{fmt_num(sum(dur[rid].values()), 1)}**" for rid, _ in runs])
+        trows.append(["Total"] + [fmt_num(sum(dur[rid].values()), 1) for rid, _ in runs])
         v["table:durations"] = md_table(
             [
                 "Task",
@@ -218,10 +240,10 @@ def collect() -> dict[str, str]:
     imp = eda["cleaning_impact"]
     base = imp[0]
     v["table:cleaning_impact"] = md_table(
-        ["Tahap", "Baris", "Pendapatan bersih (£)", "Δ pendapatan vs raw", "Pelanggan"],
+        ["Tahap", "Jumlah baris", "Pendapatan bersih (£)", "Perubahan terhadap data mentah", "Pelanggan"],
         [
             [
-                i["step"],
+                STEP_ID.get(i["step"], i["step"]),
                 fmt_int(i["lines"]),
                 fmt_num(i["net_revenue_gbp"], 0),
                 pct(i["net_revenue_gbp"] / base["net_revenue_gbp"] - 1, 1),
@@ -302,63 +324,44 @@ def render_markdown() -> str:
 
 
 # ----------------------------------------------------------------------------- PDF
-def register_fonts() -> tuple[str, str, str]:
-    d = Path("/usr/share/fonts/truetype/dejavu")
+FONT_DIR = Path("/usr/share/fonts/truetype/msttcorefonts")
+
+
+def register_fonts() -> tuple[str, str, str, str, str]:
+    """Times New Roman for text, Courier New for code (fallback: Liberation/DejaVu)."""
     try:
-        pdfmetrics.registerFont(TTFont("DV", str(d / "DejaVuSans.ttf")))
-        pdfmetrics.registerFont(TTFont("DV-B", str(d / "DejaVuSans-Bold.ttf")))
-        pdfmetrics.registerFont(TTFont("DV-I", str(d / "DejaVuSans-Oblique.ttf")))
-        pdfmetrics.registerFont(TTFont("DV-BI", str(d / "DejaVuSans-BoldOblique.ttf")))
-        pdfmetrics.registerFont(TTFont("DVM", str(d / "DejaVuSansMono.ttf")))
-        pdfmetrics.registerFontFamily("DV", normal="DV", bold="DV-B", italic="DV-I", boldItalic="DV-BI")
-        return "DV", "DV-B", "DVM"
-    except Exception:  # pragma: no cover - fallback when DejaVu is not installed
-        return "Helvetica", "Helvetica-Bold", "Courier"
+        pdfmetrics.registerFont(TTFont("TNR", str(FONT_DIR / "Times_New_Roman.ttf")))
+        pdfmetrics.registerFont(TTFont("TNR-B", str(FONT_DIR / "Times_New_Roman_Bold.ttf")))
+        pdfmetrics.registerFont(TTFont("TNR-I", str(FONT_DIR / "Times_New_Roman_Italic.ttf")))
+        pdfmetrics.registerFont(TTFont("TNR-BI", str(FONT_DIR / "Times_New_Roman_Bold_Italic.ttf")))
+        pdfmetrics.registerFont(TTFont("CN", str(FONT_DIR / "Courier_New.ttf")))
+        pdfmetrics.registerFontFamily("TNR", normal="TNR", bold="TNR-B", italic="TNR-I", boldItalic="TNR-BI")
+        return "TNR", "TNR-B", "TNR-I", "TNR-BI", "CN"
+    except Exception:  # pragma: no cover
+        return "Times-Roman", "Times-Bold", "Times-Italic", "Times-BoldItalic", "Courier"
 
 
-BODY, BOLD, MONO = register_fonts()
-ACCENT = colors.HexColor("#1757ac")
-ss = getSampleStyleSheet()
+BODY, BOLD, ITALIC, BOLDITALIC, MONO = register_fonts()
+BLACK = colors.black
 S = {
-    "body": ParagraphStyle(
-        "body", parent=ss["BodyText"], fontName=BODY, fontSize=9.6, leading=13.6, alignment=TA_JUSTIFY, spaceAfter=5
-    ),
-    "h1": ParagraphStyle("h1", fontName=BOLD, fontSize=15, leading=19, textColor=ACCENT, spaceBefore=4, spaceAfter=8),
-    "h2": ParagraphStyle(
-        "h2",
-        fontName=BOLD,
-        fontSize=11.5,
-        leading=15,
-        textColor=colors.HexColor("#191919"),
-        spaceBefore=9,
-        spaceAfter=4,
-    ),
-    "h3": ParagraphStyle(
-        "h3", fontName=BOLD, fontSize=10, leading=13, textColor=colors.HexColor("#333333"), spaceBefore=6, spaceAfter=3
-    ),
-    "cell": ParagraphStyle("cell", fontName=BODY, fontSize=7.8, leading=9.8),
-    "cellh": ParagraphStyle("cellh", fontName=BOLD, fontSize=7.8, leading=9.8, textColor=colors.white),
-    "caption": ParagraphStyle(
-        "caption",
-        fontName=BODY,
-        fontSize=8,
-        leading=10,
-        textColor=colors.HexColor("#555555"),
-        alignment=TA_CENTER,
-        spaceAfter=8,
-    ),
-    "code": ParagraphStyle(
-        "code",
-        fontName=MONO,
-        fontSize=7.2,
-        leading=9,
-        backColor=colors.HexColor("#f4f4f4"),
-        borderPadding=5,
-        spaceBefore=3,
-        spaceAfter=8,
-    ),
-    "toc1": ParagraphStyle("toc1", fontName=BOLD, fontSize=10, leading=15, leftIndent=0),
-    "toc2": ParagraphStyle("toc2", fontName=BODY, fontSize=9, leading=12.5, leftIndent=16),
+    "body": ParagraphStyle("body", fontName=BODY, fontSize=12, leading=18, alignment=TA_JUSTIFY,
+                           firstLineIndent=1.0 * cm, spaceAfter=6),
+    "bodyni": ParagraphStyle("bodyni", fontName=BODY, fontSize=12, leading=18, alignment=TA_JUSTIFY,
+                             spaceAfter=4),
+    "h1": ParagraphStyle("h1", fontName=BOLD, fontSize=14, leading=20, alignment=TA_CENTER, spaceAfter=18),
+    "h2": ParagraphStyle("h2", fontName=BOLD, fontSize=12, leading=18, spaceBefore=10, spaceAfter=4, keepWithNext=True),
+    "h3": ParagraphStyle("h3", fontName=BOLD, fontSize=12, leading=18, spaceBefore=6, spaceAfter=2, keepWithNext=True),
+    "cell": ParagraphStyle("cell", fontName=BODY, fontSize=10, leading=12.5),
+    "cellh": ParagraphStyle("cellh", fontName=BOLD, fontSize=10, leading=12.5, alignment=TA_CENTER),
+    "caption": ParagraphStyle("caption", fontName=BODY, fontSize=11, leading=14, alignment=TA_CENTER,
+                              spaceBefore=4, spaceAfter=10),
+    "tcaption": ParagraphStyle("tcaption", fontName=BODY, fontSize=11, leading=14, alignment=TA_CENTER,
+                               spaceBefore=8, spaceAfter=4, keepWithNext=True),
+    "code": ParagraphStyle("code", fontName=MONO, fontSize=8.5, leading=11, leftIndent=0.3 * cm,
+                           spaceBefore=4, spaceAfter=10),
+    "toc0": ParagraphStyle("toc0", fontName=BOLD, fontSize=12, leading=20),
+    "toc1": ParagraphStyle("toc1", fontName=BODY, fontSize=12, leading=18, leftIndent=0.9 * cm),
+    "toc2": ParagraphStyle("toc2", fontName=BODY, fontSize=12, leading=18, leftIndent=0.9 * cm),
 }
 
 
@@ -370,136 +373,209 @@ def inline(text: str) -> str:
         codes.append(m.group(1))
         return f"\x00{len(codes) - 1}\x00"
 
-    text = re.sub(r"`([^`]+)`", stash, text)  # code spans are protected from bold/italic parsing
+    text = re.sub(r"`([^`]+)`", stash, text)
     text = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", text)
     text = re.sub(r"(?<![*\w])\*([^*]+)\*(?!\w)", r"<i>\1</i>", text)
-    text = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<link href="\2" color="#1757ac">\1</link>', text)
-    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1 (<i>\2</i>)", text)
+    text = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<link href="\2">\1</link>', text)
     return re.sub(
         r"\x00(\d+)\x00",
-        lambda m: f'<font face="{MONO}" size="8.3" color="#7a2e0e">{codes[int(m.group(1))]}</font>',
+        lambda m: f'<font face="{MONO}" size="10.5">{codes[int(m.group(1))]}</font>',
         text,
     )
 
 
+def toc_label(page: int) -> str:
+    # daftar isi digambar sebelum BAB I pada pass yang sama, jadi pakai posisi BAB I dari pass sebelumnya
+    return page_label(page, prev=True)
+
+
+class ListOf(TableOfContents):
+    """Daftar Tabel / Daftar Gambar: a TOC that listens to its own notification kind."""
+
+    def __init__(self, kind: str):
+        super().__init__()
+        self.kind = kind
+        self.formatter = toc_label
+        self.levelStyles = [S["toc2"]]
+        self.dotsMinLevel = 0
+
+    def notify(self, kind, stuff):
+        if kind == self.kind:
+            self.addEntry(*stuff)
+
+
+BODY_START = {"page": None, "prev": None}
+
+
+def roman(n: int) -> str:
+    out = ""
+    for v, r in [(10, "x"), (9, "ix"), (5, "v"), (4, "iv"), (1, "i")]:
+        while n >= v:
+            out += r
+            n -= v
+    return out
+
+
+def page_label(page: int, prev: bool = False) -> str:
+    start = BODY_START["prev" if prev else "page"]
+    return str(page - start + 1) if start and page >= start else roman(page)
+
+
 class Doc(SimpleDocTemplate):
+    def handle_documentBegin(self):
+        BODY_START["prev"], BODY_START["page"] = BODY_START["page"], None
+        super().handle_documentBegin()
+
+    def handle_pageEnd(self):
+        if self.page > 1:  # sampul tanpa nomor
+            self.canv.saveState()
+            self.canv.setFont(BODY, 11)
+            self.canv.drawCentredString(self.leftMargin + self.width / 2, 1.8 * cm, page_label(self.page))
+            self.canv.restoreState()
+        super().handle_pageEnd()
+
     def afterFlowable(self, flowable):
-        if isinstance(flowable, Paragraph) and flowable.style.name in ("h1", "h2"):
-            level = 0 if flowable.style.name == "h1" else 1
-            text = flowable.getPlainText()
-            key = f"h{id(flowable)}"
+        if not isinstance(flowable, Paragraph):
+            return
+        name = flowable.style.name
+        if name not in ("h1", "h2", "caption", "tcaption"):
+            return
+        raw = getattr(flowable, "text", None) or flowable.getPlainText()
+        text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw)).strip()
+        text = text.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
+        key = f"k{id(flowable)}"
+        if name in ("h1", "h2"):
+            level = 0 if name == "h1" else 1
+            if name == "h1" and text.startswith("BAB I ") and BODY_START["page"] is None:
+                BODY_START["page"] = self.page
             self.canv.bookmarkPage(key)
             self.canv.addOutlineEntry(text, key, level=level, closed=level > 0)
-            self.notify("TOCEntry", (level, text, self.page, key))
+            if not flowable.__dict__.get("_no_toc"):
+                self.notify("TOCEntry", (level, text, self.page, key))
+        elif name in ("caption", "tcaption") and re.match(r"^(Gambar|Tabel) \d", text):
+            self.canv.bookmarkPage(key)
+            self.notify("FIG" if text.startswith("Gambar") else "TAB", (0, text, self.page, key))
 
 
 def table_flowable(lines: list[str], width: float) -> Table:
+    from reportlab.pdfbase.pdfmetrics import stringWidth
+
     rows = [[c.strip() for c in ln.strip().strip("|").split("|")] for ln in lines]
     rows = [r for r in rows if not all(re.fullmatch(r":?-+:?", c) for c in r)]
     ncol = len(rows[0])
     data = [[Paragraph(inline(c), S["cellh"] if i == 0 else S["cell"]) for c in r] for i, r in enumerate(rows)]
-    from reportlab.pdfbase.pdfmetrics import stringWidth
 
     def plain(c: str) -> str:
+        c = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", c)
         return re.sub(r"[`*]", "", c).replace("\\|", "|")
 
     def w(txt: str, header: bool) -> float:
-        return stringWidth(txt, BOLD if header else BODY, 7.8) + 9
+        return stringWidth(txt, BOLD if header else BODY, 10) + 10
 
     nat = [max(w(plain(r[j]), i == 0) for i, r in enumerate(rows) if j < len(r)) for j in range(ncol)]
-    minw = [
-        max(max((w(t, i == 0) for t in plain(r[j]).split()), default=10) for i, r in enumerate(rows) if j < len(r))
-        for j in range(ncol)
-    ]
+    minw = [max(max((w(t, i == 0) for t in plain(r[j]).split()), default=10) for i, r in enumerate(rows)
+                if j < len(r)) for j in range(ncol)]
     if sum(nat) <= width:
-        widths = [n * width / sum(nat) for n in nat]
-    else:  # every column gets its longest word; the rest is shared by the columns that need wrapping
+        widths = nat
+    else:
+        cap = width * 0.52
+        minw = [min(m, cap) for m in minw]
+        if sum(minw) > width:  # kata/URL panjang: perkecil proporsional, Paragraph memecah kata
+            minw = [m * width / sum(minw) for m in minw]
         spare = max(width - sum(minw), 0)
-        extra = [n - m for n, m in zip(nat, minw, strict=True)]
+        extra = [max(n - m, 0) for n, m in zip(nat, minw, strict=True)]
         widths = [m + spare * e / (sum(extra) or 1) for m, e in zip(minw, extra, strict=True)]
-    t = Table(data, colWidths=widths, repeatRows=1, hAlign="LEFT")
-    t.setStyle(
-        TableStyle(
-            [
-                ("BACKGROUND", (0, 0), (-1, 0), ACCENT),
-                ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f3f7fc")]),
-                ("LINEBELOW", (0, 0), (-1, -1), 0.3, colors.HexColor("#d5d5d5")),
-                ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("TOPPADDING", (0, 0), (-1, -1), 2.5),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
-                ("LEFTPADDING", (0, 0), (-1, -1), 4),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 4),
-            ]
-        )
-    )
+    t = Table(data, colWidths=widths, repeatRows=1, hAlign="CENTER")
+    t.setStyle(TableStyle([
+        ("GRID", (0, 0), (-1, -1), 0.6, BLACK),
+        ("BACKGROUND", (0, 0), (-1, -1), colors.white),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("TOPPADDING", (0, 0), (-1, -1), 3),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+        ("LEFTPADDING", (0, 0), (-1, -1), 4),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+    ]))
     return t
+
+
+def code_flowable(block: list[str], width: float):
+    """Render a fenced code block so long lines never overflow the right margin."""
+    from reportlab.pdfbase.pdfmetrics import stringWidth
+
+    avail = width - S["code"].leftIndent - 2
+    longest = max((ln for ln in block), key=len, default="")
+    font_size = S["code"].fontSize
+    if longest:
+        while font_size > 7.0 and stringWidth(longest, MONO, font_size) > avail:
+            font_size = round(font_size - 0.5, 1)
+    char_w = stringWidth("M", MONO, font_size) or (font_size * 0.6)
+    max_chars = max(int(avail // char_w), 40)
+    style = ParagraphStyle(
+        f"code_{font_size}",
+        parent=S["code"],
+        fontSize=font_size,
+        leading=round(font_size * 1.3, 1),
+    )
+    flow = Preformatted("\n".join(block), style, maxLineLength=max_chars)
+    return KeepTogether([flow]) if len(block) <= 20 else flow
 
 
 def image_flowable(path: Path, caption: str, width: float) -> KeepTogether:
     from reportlab.lib.utils import ImageReader
 
     iw, ih = ImageReader(str(path)).getSize()
-    w = min(width, iw * 0.6)
+    w = width
     h = w * ih / iw
-    max_h = 11.5 * cm
+    max_h = 10.5 * cm
     if h > max_h:
         h, w = max_h, max_h * iw / ih
-    return KeepTogether([Spacer(1, 3), Image(str(path), width=w, height=h), Paragraph(inline(caption), S["caption"])])
+    return KeepTogether([Spacer(1, 4), Image(str(path), width=w, height=h), Paragraph(inline(caption), S["caption"])])
 
 
 def cover(meta: dict[str, str]) -> list:
-    title = ParagraphStyle("t", fontName=BOLD, fontSize=21, leading=27, alignment=TA_CENTER, textColor=ACCENT)
-    sub = ParagraphStyle("s", fontName=BODY, fontSize=12, leading=17, alignment=TA_CENTER)
-    small = ParagraphStyle(
-        "sm", fontName=BODY, fontSize=10, leading=15, alignment=TA_CENTER, textColor=colors.HexColor("#444444")
-    )
+    c = lambda name, font, size, lead=17: ParagraphStyle(name, fontName=font, fontSize=size,  # noqa: E731
+                                                        leading=lead, alignment=TA_CENTER)
     out = [
-        Spacer(1, 3.2 * cm),
-        Paragraph("LAPORAN AKHIR", sub),
-        Spacer(1, 0.4 * cm),
-        Paragraph(inline(meta["title"]), title),
         Spacer(1, 0.6 * cm),
-        Paragraph(inline(meta["subtitle"]), sub),
-        Spacer(1, 1.2 * cm),
+        Paragraph("LAPORAN AKHIR PRAKTIKUM", c("c1", BOLDITALIC, 14, 20)),
+        Paragraph(inline(meta["title"]), c("c2", BOLD, 14, 20)),
+        Spacer(1, 0.15 * cm),
+        Paragraph(f"Dosen Pengampu : {meta['dosen']}", c("c3", BODY, 12)),
+        Spacer(1, 2.0 * cm),
     ]
-    img = ROOT / "docs/architecture.png"
-    if img.exists():
-        out.append(image_flowable(img, "", 15.5 * cm))
-    out += [Spacer(1, 0.8 * cm)] + [Paragraph(inline(x), small) for x in meta["lines"]]
-    out.append(PageBreak())
+    logo = ROOT / "docs/pens_logo.png"
+    if logo.exists():
+        out.append(Image(str(logo), width=5.2 * cm, height=5.2 * cm * 158 / 167))
+    out += [
+        Spacer(1, 2.2 * cm),
+        Paragraph("Disusun untuk Memenuhi Tugas", c("c4", BOLD, 12)),
+        Paragraph("Mata Kuliah:", c("c5", BOLD, 12)),
+        Paragraph(meta["matkul"], c("c6", BODY, 12)),
+        Spacer(1, 1.2 * cm),
+        Paragraph("Oleh:", c("c7", BOLD, 12)),
+        Paragraph(meta["nama"], c("c8", BODY, 12)),
+        Paragraph(f"NRP. {meta['nrp']}", c("c9", BODY, 12)),
+        Spacer(1, 2.0 * cm),
+        Paragraph(meta["prodi"], c("c10", BOLD, 12, 17)),
+        PageBreak(),
+    ]
     return out
 
 
 def build_pdf(md: str, out: Path) -> None:
-    doc = Doc(
-        str(out),
-        pagesize=A4,
-        leftMargin=2.1 * cm,
-        rightMargin=2.1 * cm,
-        topMargin=1.9 * cm,
-        bottomMargin=1.9 * cm,
-        title="Laporan Akhir – Online Retail II Data Pipeline",
-        author="Kelompok Final Project DPW",
-        subject="Data Processing Workflow",
-    )
+    doc = Doc(str(out), pagesize=A4, leftMargin=4 * cm, rightMargin=3 * cm, topMargin=3 * cm,
+              bottomMargin=3 * cm, title="Laporan Akhir Praktikum Data Processing Workflow",
+              subject="Praktikum Data Processing Workflow")
     width = A4[0] - doc.leftMargin - doc.rightMargin
 
     meta_match = re.search(r"<!--cover\n(.*?)\n-->", md, re.S)
-    meta = {"title": "", "subtitle": "", "lines": []}
-    if meta_match:
-        for ln in meta_match.group(1).splitlines():
-            k, _, val = ln.partition(":")
-            if k.strip() in ("title", "subtitle"):
-                meta[k.strip()] = val.strip()
-            elif k.strip() == "line":
-                meta["lines"].append(val.strip())
-        md = md.replace(meta_match.group(0), "")
+    meta: dict[str, str] = {}
+    for ln in meta_match.group(1).splitlines():
+        k, _, val = ln.partition(":")
+        meta[k.strip()] = val.strip()
+    md = md.replace(meta_match.group(0), "")
 
     story = cover(meta)
-    toc = TableOfContents()
-    toc.levelStyles = [S["toc1"], S["toc2"]]
-    story += [Paragraph("Daftar Isi", S["h1"].clone("tochead")), toc, PageBreak()]
-
     lines = md.splitlines()
     i, para = 0, []
 
@@ -508,9 +584,14 @@ def build_pdf(md: str, out: Path) -> None:
             story.append(Paragraph(inline(" ".join(para)), S["body"]))
             para.clear()
 
+    def heading(text: str, style: str, toc: bool = True):
+        p = Paragraph(inline(text), S[style])
+        if not toc:
+            p._no_toc = True
+        story.append(p)
+
     while i < len(lines):
-        ln = lines[i]
-        s = ln.strip()
+        s = lines[i].strip()
         if s.startswith("```"):
             flush()
             j = i + 1
@@ -518,32 +599,49 @@ def build_pdf(md: str, out: Path) -> None:
             while j < len(lines) and not lines[j].strip().startswith("```"):
                 block.append(lines[j])
                 j += 1
-            story.append(Preformatted("\n".join(block), S["code"]))
+            story.append(code_flowable(block, width))
             i = j + 1
             continue
-        if s == "\\pagebreak":
+        if s in ("[[DAFTAR_ISI]]", "[[DAFTAR_TABEL]]", "[[DAFTAR_GAMBAR]]"):
             flush()
-            story.append(PageBreak())
+            if s == "[[DAFTAR_ISI]]":
+                toc = TableOfContents()
+                toc.levelStyles = [S["toc0"], S["toc1"]]
+                toc.formatter = toc_label
+                story.append(toc)
+            else:
+                story.append(ListOf("TAB" if s == "[[DAFTAR_TABEL]]" else "FIG"))
         elif s.startswith("# "):
             flush()
-            story.append(Paragraph(inline(s[2:]), S["h1"]))
+            if len(story) and not isinstance(story[-1], PageBreak):
+                story.append(PageBreak())
+            title = s[2:]
+            m = re.match(r"^(BAB [IVX]+) (.*)$", title)
+            if m:  # "BAB I" and the chapter title on two centred lines
+                p = Paragraph(f"{m.group(1)}<br/>{inline(m.group(2))}", S["h1"])
+                story.append(p)
+            else:
+                heading(title, "h1", toc=title not in ("DAFTAR ISI",))
         elif s.startswith("## "):
             flush()
-            story.append(Paragraph(inline(s[3:]), S["h2"]))
+            heading(s[3:], "h2")
         elif s.startswith("### "):
             flush()
-            story.append(Paragraph(inline(s[4:]), S["h3"]))
+            heading(s[4:], "h3")
         elif s.startswith("!["):
             flush()
             m = re.match(r"!\[(.*?)\]\((.*?)\)", s)
             story.append(image_flowable((REPORTS / m.group(2)).resolve(), m.group(1), width))
+        elif re.match(r"^Tabel \d+\.\d+ ", s):
+            flush()
+            story.append(Paragraph(inline(s), S["tcaption"]))
         elif s.startswith("|"):
             flush()
             block = []
             while i < len(lines) and lines[i].strip().startswith("|"):
                 block.append(lines[i])
                 i += 1
-            story += [table_flowable(block, width), Spacer(1, 7)]
+            story += [table_flowable(block, width), Spacer(1, 10)]
             continue
         elif re.match(r"^(- |\d+\. )", s):
             flush()
@@ -552,26 +650,18 @@ def build_pdf(md: str, out: Path) -> None:
             while i < len(lines) and re.match(r"^\s*(- |\d+\. )", lines[i]):
                 txt = re.sub(r"^\s*(- |\d+\. )", "", lines[i])
                 i += 1
-                while (
-                    i < len(lines)
-                    and lines[i].startswith("  ")
-                    and lines[i].strip()
-                    and not re.match(r"^\s*(- |\d+\. )", lines[i])
-                ):
+                while (i < len(lines) and lines[i].startswith("  ") and lines[i].strip()
+                       and not re.match(r"^\s*(- |\d+\. )", lines[i])):
                     txt += " " + lines[i].strip()
                     i += 1
-                items.append(ListItem(Paragraph(inline(txt), S["body"]), leftIndent=14))
-            story.append(
-                ListFlowable(
-                    items,
-                    bulletType="1" if ordered else "bullet",
-                    start=1 if ordered else None,
-                    bulletFontName=BODY,
-                    bulletFontSize=8.5,
-                    leftIndent=14,
-                )
-            )
+                items.append(ListItem(Paragraph(inline(txt), S["bodyni"]), leftIndent=18))
+            story.append(ListFlowable(items, bulletType="1" if ordered else "bullet",
+                                      start=1 if ordered else None, bulletFontName=BODY, bulletFontSize=12,
+                                      leftIndent=18, bulletFormat="%s." if ordered else None))
             continue
+        elif s.startswith("> "):  # right-aligned closing lines (kata pengantar)
+            flush()
+            story.append(Paragraph(inline(s[2:]), ParagraphStyle("r", parent=S["bodyni"], alignment=2)))
         elif not s:
             flush()
         else:
@@ -579,22 +669,18 @@ def build_pdf(md: str, out: Path) -> None:
         i += 1
     flush()
 
-    def on_page(canvas, d):
-        if d.page == 1:
-            return
-        canvas.saveState()
-        canvas.setFont(BODY, 7.5)
-        canvas.setFillColor(colors.HexColor("#777777"))
-        canvas.drawString(d.leftMargin, 1.1 * cm, "Final Project DPW – Online Retail II End-to-End Data Pipeline")
-        canvas.drawRightString(A4[0] - d.rightMargin, 1.1 * cm, f"Halaman {d.page}")
-        canvas.restoreState()
-
-    doc.multiBuild(story, onFirstPage=on_page, onLaterPages=on_page)
+    doc.multiBuild(story)
 
 
 def main() -> None:
     md = render_markdown()
-    (REPORTS / "final_report.md").write_text(re.sub(r"<!--cover\n.*?\n-->\n?", "", md, flags=re.S))
+    md_clean = re.sub(r"<!--cover\n.*?\n-->\n?", "", md, flags=re.S)
+    md_clean = re.sub(
+        r"# DAFTAR (?:ISI|TABEL|GAMBAR)\n+\[\[DAFTAR_(?:ISI|TABEL|GAMBAR)\]\]\n+",
+        "",
+        md_clean,
+    )
+    (REPORTS / "final_report.md").write_text(md_clean)
     build_pdf(md, REPORTS / "Laporan_Akhir.pdf")
     print("written reports/final_report.md and reports/Laporan_Akhir.pdf")
 

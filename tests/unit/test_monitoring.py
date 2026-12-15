@@ -45,5 +45,39 @@ def test_alert_written_and_webhook_called(isolated_env, monkeypatch):
     alert = send_alert("ERROR", "task failed", {"run_id": "r1"})
     assert alert["delivered_webhook"] is True
     assert "task failed" in sent["body"]["text"]
+    assert len(sent["body"]["content"]) <= 1950
     line = (isolated_env / "logs" / "alerts.jsonl").read_text().strip().splitlines()[-1]
     assert json.loads(line)["title"] == "task failed"
+
+
+def test_alert_sends_telegram_and_redacts_token_on_error(isolated_env, monkeypatch):
+    import requests
+
+    calls = []
+
+    class Resp:
+        ok = True
+        status_code = 200
+        text = '{"ok":true}'
+
+    def fake_post(url, json=None, timeout=None):
+        calls.append((url, json))
+        return Resp()
+
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "123456:FAKE_SECRET_TOKEN")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "987654321")
+    monkeypatch.setattr("src.common.alerting.requests.post", fake_post)
+    alert = send_alert("ERROR", "validate failed", {"run_id": "r2"})
+    assert alert["delivered_telegram"] is True
+    assert calls[0][0] == "https://api.telegram.org/bot123456:FAKE_SECRET_TOKEN/sendMessage"
+    assert calls[0][1]["chat_id"] == "987654321"
+    assert "validate failed" in calls[0][1]["text"]
+
+    def failing_post(url, json=None, timeout=None):
+        raise requests.ConnectionError(f"failed connecting to {url}")
+
+    monkeypatch.setattr("src.common.alerting.requests.post", failing_post)
+    err_alert = send_alert("ERROR", "validate failed", {"run_id": "r3"})
+    assert err_alert["delivered_telegram"] is False
+    assert "FAKE_SECRET_TOKEN" not in err_alert["telegram_error"]
+    assert "<redacted>" in err_alert["telegram_error"]

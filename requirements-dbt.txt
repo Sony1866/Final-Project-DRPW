@@ -1,0 +1,4 @@
+# dbt (analytics engineering layer, see dbt/). Kept in its own file because the Docker
+# image installs it into a separate virtualenv so it never conflicts with Airflow's pins.
+dbt-core>=1.10,<2
+dbt-duckdb>=1.10,<2

@@ -1,215 +1,382 @@
 <!--cover
-title: Pipeline Data End-to-End untuk Segmentasi Pelanggan E-Commerce
-subtitle: Studi Kasus Dataset Online Retail II (Kaggle / UCI) dengan Apache Airflow, DuckDB, dan K-Means
-line: Final Project Praktikum Data Processing Workflow
-line: Disusun oleh: [Nama Kelompok – Nama & NIM Anggota]
-line: Tanggal: {{today}}
+title: PIPELINE DATA END-TO-END UNTUK SEGMENTASI PELANGGAN E-COMMERCE
+dosen: Isbat Uzzin Nadhori, S.Kom., M.T.
+matkul: PRAKTIKUM DATA PROCESSING WORKFLOW
+nama: Egyanta Bareka Sebayang
+nrp: 3324600032
+prodi: PROGRAM STUDI D4 SAINS DATA TERAPAN<br/>DEPARTEMEN TEKNIK INFORMATIKA DAN KOMPUTER<br/>POLITEKNIK ELEKTRONIKA NEGERI SURABAYA
 -->
-# 1. Pendahuluan
+# KATA PENGANTAR
+
+Puji syukur penulis panjatkan kepada Tuhan Yang Maha Esa karena atas rahmat-Nya laporan akhir Praktikum Data Processing Workflow yang berjudul "Pipeline Data End-to-End untuk Segmentasi Pelanggan E-Commerce" ini dapat diselesaikan.
+
+Laporan ini disusun untuk memenuhi tugas akhir mata kuliah Praktikum Data Processing Workflow. Di dalamnya dijelaskan proses pembangunan pipeline data mulai dari pengambilan data mentah, validasi, pembersihan, transformasi, penyimpanan ke data warehouse, orkestrasi menggunakan Apache Airflow, pengujian, pemantauan, hingga analisis segmentasi pelanggan dari data hasil pipeline tersebut.
+
+Penulis mengucapkan terima kasih kepada dosen pengampu mata kuliah Praktikum Data Processing Workflow atas bimbingan dan materi yang diberikan selama perkuliahan. Penulis menyadari bahwa laporan ini masih memiliki kekurangan, sehingga kritik dan saran yang membangun sangat diharapkan.
+
+> Surabaya, 3 Desember 2026
+
+> Penulis
+
+# DAFTAR ISI
+
+[[DAFTAR_ISI]]
+
+# DAFTAR TABEL
+
+[[DAFTAR_TABEL]]
+
+# DAFTAR GAMBAR
+
+[[DAFTAR_GAMBAR]]
+
+# BAB I PENDAHULUAN
 
 ## 1.1 Latar Belakang
 
-Data transaksi e-commerce datang dalam volume besar dan sering kotor: ada transaksi yang dibatalkan, pelanggan tanpa identitas, baris yang terduplikasi, biaya non-produk yang bercampur dengan penjualan, dan nilai ekstrem. Insight yang diambil langsung dari data mentah seperti ini mudah menyesatkan. Karena itu proyek ini membangun **Data Processing Workflow end-to-end**: data diambil dari sumber publik, divalidasi terhadap kontrak data, dibersihkan dan ditransformasikan, disimpan dalam model dimensional, diorkestrasi secara terjadwal, diuji, dan dipantau. Hasilnya adalah dataset analitik yang dapat dipertanggungjawabkan untuk segmentasi pelanggan.
+Perusahaan saat ini menghasilkan data dari berbagai sumber dengan format dan kecepatan yang berbeda. Sebelum dapat dipakai untuk analisis, data tersebut harus dikumpulkan, diperiksa kualitasnya, dibersihkan, ditransformasikan, dan disimpan dalam bentuk yang mudah dianalisis. Proses ini juga perlu berjalan secara terjadwal dan tetap dapat dipercaya ketika terjadi kegagalan.
 
-Kelompok berperan sebagai *Data Engineer* sekaligus *Data Scientist*. Penilaian tidak hanya ditujukan pada model, tetapi juga pada keandalan, kualitas, dan keterlacakan workflow yang menghasilkannya.
+Data transaksi penjualan online merupakan contoh data yang membutuhkan proses tersebut. Pada data mentah biasanya terdapat transaksi yang dibatalkan, pelanggan tanpa identitas, baris yang tercatat dua kali, biaya ongkos kirim yang bercampur dengan penjualan barang, serta nilai yang sangat ekstrem. Apabila data seperti ini langsung dianalisis, hasilnya dapat menyesatkan.
 
-## 1.2 Rumusan Masalah dan Pertanyaan Analitik
+Pada praktikum ini penulis berperan sebagai data engineer sekaligus data scientist. Penulis membangun pipeline data dari hulu ke hilir menggunakan dataset publik Online Retail II yang tersedia di Kaggle dan UCI Machine Learning Repository. Data hasil pipeline kemudian digunakan untuk melakukan segmentasi pelanggan dengan metode RFM (Recency, Frequency, Monetary) dan algoritma K-Means.
 
-Perusahaan yang diteliti adalah wholesaler online barang hadiah (*gift-ware*) di Inggris dengan sekitar 5.900 pelanggan terdaftar. Tanpa segmentasi, perusahaan memperlakukan semua pelanggan sama. Akibatnya anggaran pemasaran tidak efisien dan pelanggan bernilai tinggi yang mulai pasif tidak terdeteksi. Pertanyaan analitik yang dijawab:
+## 1.2 Rumusan Masalah
 
-1. **Q1 – Tren:** bagaimana pendapatan bersih bulanan berkembang, seberapa kuat pola musimannya, dan berapa tingkat pembatalan?
-2. **Q2 – Penggerak pendapatan:** negara dan produk apa yang paling berkontribusi?
-3. **Q3 – Pola waktu:** kapan (hari dan jam) pendapatan terjadi?
-4. **Q4 – Segmentasi (keluaran analitik utama):** kelompok pelanggan apa yang terbentuk berdasarkan *Recency, Frequency, Monetary* (RFM), seberapa besar kontribusi tiap kelompok, dan tindakan apa yang direkomendasikan?
+Berdasarkan latar belakang tersebut, rumusan masalah dalam praktikum ini adalah sebagai berikut.
+
+1. Bagaimana merancang dan membangun pipeline data yang dapat dijalankan ulang tanpa menghasilkan duplikasi, menolak data yang tidak valid, dan dapat diorkestrasi secara terjadwal?
+2. Bagaimana tren pendapatan bulanan, pola musiman, dan tingkat pembatalan transaksi pada dataset Online Retail II?
+3. Negara dan produk apa yang paling berkontribusi terhadap pendapatan, serta kapan transaksi paling banyak terjadi?
+4. Kelompok pelanggan apa saja yang terbentuk berdasarkan nilai RFM, berapa kontribusi pendapatan masing-masing kelompok, dan tindakan apa yang sesuai untuk setiap kelompok?
 
 ## 1.3 Tujuan
 
-Tujuan teknisnya adalah membangun pipeline yang (a) modular dan dapat dijalankan ulang tanpa duplikasi, (b) menolak atau mengarantina data tidak valid dengan alasan yang tercatat, (c) diorkestrasi dengan DAG Airflow, (d) teruji otomatis dan dipantau, serta (e) dapat di-deploy ulang dengan Docker Compose dan CI/CD. Tujuan analitiknya adalah menjawab Q1–Q4 dengan hasil yang dapat ditelusuri ke run pipeline tertentu.
+Tujuan dari praktikum ini adalah:
 
-# 2. Dataset
+1. Membangun pipeline data end-to-end yang meliputi ingestion, validasi, transformasi, penyimpanan analitik, dan orkestrasi.
+2. Menerapkan kontrak data dan pengujian otomatis untuk menjaga kualitas data.
+3. Menerapkan pemantauan, notifikasi kegagalan, serta CI/CD dan deployment yang dapat direproduksi.
+4. Menghasilkan analisis eksploratif dan segmentasi pelanggan yang dapat ditelusuri kembali ke data hasil pipeline.
 
-## 2.1 Sumber Data
+## 1.4 Batasan Masalah
 
-| Atribut | Dataset utama | Data pengayaan |
+Batasan masalah dalam praktikum ini adalah:
+
+1. Dataset utama yang digunakan adalah Online Retail II periode 1 Desember 2009 sampai 9 Desember 2011.
+2. Data pendukung berupa kurs harian GBP terhadap USD dan EUR yang diambil dari Frankfurter API.
+3. Pipeline dijalankan dalam mode batch, tidak menggunakan streaming.
+4. Penyimpanan analitik menggunakan DuckDB, dan orkestrasi menggunakan Apache Airflow 2.10.
+5. Segmentasi hanya dilakukan untuk pelanggan yang memiliki Customer ID.
+
+## 1.5 Manfaat
+
+Hasil praktikum ini diharapkan dapat memberikan gambaran penerapan alur kerja pemrosesan data yang lengkap, mulai dari data mentah sampai menjadi informasi yang dapat digunakan untuk pengambilan keputusan. Bagi pihak bisnis, hasil segmentasi dapat dijadikan dasar dalam menentukan strategi pemasaran yang berbeda untuk setiap kelompok pelanggan.
+
+# BAB II DASAR TEORI
+
+## 2.1 Data Processing Workflow dan ETL
+
+Data processing workflow adalah rangkaian tahapan yang mengubah data mentah menjadi data yang siap dianalisis. Salah satu pola yang umum digunakan adalah ETL (Extract, Transform, Load), yaitu mengambil data dari sumber, mengubahnya sesuai kebutuhan, lalu memuatnya ke penyimpanan tujuan. Pada praktiknya data sering disimpan secara bertingkat, misalnya lapisan data mentah (raw), lapisan data yang sudah divalidasi, dan lapisan data siap analisis. Dengan cara ini setiap tahap dapat diperiksa dan diulang apabila terjadi kesalahan.
+
+Dua sifat penting yang harus dimiliki pipeline adalah idempotent dan incremental. Idempotent berarti pipeline yang dijalankan berulang kali dengan input yang sama akan memberikan hasil yang sama tanpa duplikasi. Incremental berarti pipeline hanya memproses data baru, biasanya dengan bantuan penanda posisi terakhir yang disebut watermark.
+
+## 2.2 Kualitas Data dan Kontrak Data
+
+Kualitas data menggambarkan sejauh mana data sesuai dengan kebutuhan penggunaannya, misalnya dari sisi kelengkapan, kebenaran tipe, konsistensi, dan keunikan. Kontrak data (data contract) adalah kesepakatan tertulis tentang struktur dan aturan data, seperti nama kolom, tipe data, kolom wajib, rentang nilai, dan aturan bisnis. Data yang tidak memenuhi kontrak dapat ditolak atau dipindahkan ke area karantina (quarantine) beserta alasan penolakannya, sehingga tidak masuk ke penyimpanan analitik.
+
+## 2.3 Data Warehouse dan Star Schema
+
+Data warehouse adalah penyimpanan data yang dirancang untuk keperluan analisis. Menurut Kimball dan Ross (2013), model dimensional memisahkan data menjadi tabel fakta yang berisi ukuran atau angka transaksi, dan tabel dimensi yang berisi konteks seperti waktu, pelanggan, dan produk. Star schema adalah bentuk model dimensional dengan satu tabel fakta di tengah yang terhubung langsung ke beberapa tabel dimensi. Pada praktikum ini digunakan DuckDB, yaitu basis data analitik berorientasi kolom yang berjalan secara embedded (Raasveldt dan Mühleisen, 2019).
+
+## 2.4 Apache Airflow
+
+Apache Airflow adalah platform untuk menyusun, menjadwalkan, dan memantau alur kerja. Alur kerja ditulis dalam bentuk DAG (Directed Acyclic Graph), yaitu kumpulan task yang memiliki urutan ketergantungan dan tidak membentuk siklus. Airflow menyediakan fitur penjadwalan, eksekusi manual, pengulangan otomatis (retry), dan callback ketika task gagal.
+
+## 2.5 CI/CD dan Docker
+
+Continuous Integration (CI) adalah praktik menjalankan pemeriksaan kode secara otomatis, seperti linting dan pengujian, setiap kali ada perubahan kode. Continuous Delivery/Deployment (CD) melanjutkan proses tersebut sampai aplikasi siap atau langsung dipasang di lingkungan tujuan. Docker digunakan untuk membungkus aplikasi beserta seluruh dependensinya ke dalam image, sedangkan Docker Compose digunakan untuk menjalankan beberapa layanan sekaligus dengan konfigurasi yang sama di setiap komputer.
+
+## 2.6 Analisis RFM
+
+RFM adalah metode untuk menilai pelanggan berdasarkan perilaku transaksinya (Hughes, 1994). Recency menyatakan berapa lama sejak pelanggan terakhir berbelanja, Frequency menyatakan berapa kali pelanggan berbelanja, dan Monetary menyatakan total nilai belanja pelanggan. Chen dkk. (2012) menggunakan RFM yang dikombinasikan dengan K-Means untuk melakukan segmentasi pelanggan pada data toko online yang sama dengan dataset praktikum ini.
+
+## 2.7 Algoritma K-Means dan Evaluasinya
+
+K-Means adalah algoritma pengelompokan yang membagi data ke dalam k cluster dengan cara meminimalkan jumlah kuadrat jarak setiap data ke pusat cluster-nya (MacQueen, 1967). Jumlah cluster ditentukan sebelum proses dimulai, sehingga diperlukan ukuran evaluasi untuk memilih nilai k. Ukuran yang digunakan pada praktikum ini adalah:
+
+1. Inertia, yaitu jumlah kuadrat jarak data ke pusat cluster. Nilai ini dipakai pada metode elbow.
+2. Silhouette coefficient, dengan rentang -1 sampai 1. Semakin besar nilainya, semakin baik pemisahan antar-cluster (Rousseeuw, 1987).
+3. Davies-Bouldin Index, yaitu perbandingan antara sebaran di dalam cluster dan jarak antar-cluster. Semakin kecil nilainya, semakin baik (Davies dan Bouldin, 1979).
+4. Adjusted Rand Index (ARI), digunakan untuk mengukur kemiripan dua hasil pengelompokan (Hubert dan Arabie, 1985). Pada praktikum ini ARI dipakai untuk menguji kestabilan cluster terhadap sampel bootstrap.
+
+## 2.8 Analytics Engineering dan dbt
+
+Analytics engineering adalah praktik mengelola transformasi data analitik dengan cara kerja rekayasa perangkat lunak, yaitu kode yang tersimpan di repository, modular, teruji, dan terdokumentasi. Salah satu alat yang banyak digunakan adalah dbt (data build tool). Dengan dbt, setiap tabel atau view analitik ditulis sebagai sebuah model berupa query SELECT. Model dapat merujuk model lain dengan fungsi ref() dan merujuk tabel di luar dbt dengan fungsi source(), sehingga dbt dapat menyusun urutan eksekusi secara otomatis dalam bentuk DAG. dbt juga menyediakan pengujian data, yaitu generic test seperti unique, not_null, relationships, dan accepted_values yang ditulis di file YAML, serta singular test berupa query yang dianggap gagal jika mengembalikan baris (dbt Labs, 2025). Perintah dbt build menjalankan model dan pengujian sesuai urutan ketergantungan, dan model yang bergantung pada pengujian yang gagal tidak akan dibangun.
+
+# BAB III METODOLOGI DAN PERANCANGAN
+
+## 3.1 Dataset
+
+Dataset utama yang digunakan adalah Online Retail II. Dataset ini berisi transaksi sebuah perusahaan grosir online di Inggris yang menjual barang hadiah dan dekorasi. Sebagian besar pelanggannya adalah pedagang grosir. Data diunduh dari Kaggle dan merupakan salinan dari UCI Machine Learning Repository. Sebagai data pendukung digunakan kurs harian dari Frankfurter API yang bersumber dari European Central Bank. Rincian kedua sumber data ditunjukkan pada Tabel 3.1.
+
+Tabel 3.1 Sumber data yang digunakan
+
+| Atribut | Dataset utama | Data pendukung |
 |---|---|---|
-| Nama | Online Retail II | Kurs referensi harian GBP→USD dan GBP→EUR |
-| Tautan | [kaggle.com/datasets/mashlyn/online-retail-ii-uci](https://www.kaggle.com/datasets/mashlyn/online-retail-ii-uci) (mirror dari [UCI ML Repository #502](https://archive.ics.uci.edu/dataset/502/online+retail+ii)) | [api.frankfurter.dev/v1](https://api.frankfurter.dev/v1) |
-| Pemilik / penerbit | Daqing Chen, London South Bank University; dipublikasikan UCI Machine Learning Repository | European Central Bank (data kurs); Frankfurter (API open-source) |
-| Lisensi | CC BY 4.0 (boleh dibagikan dengan atribusi) | Data referensi ECB bebas digunakan dengan atribusi; API gratis tanpa kunci |
-| Tanggal akses | {{downloaded_at}} (SHA-256 `{{sha}}…`) | {{downloaded_at}} |
-| Versi / periode | `online_retail_II.csv` ({{source_bytes}} MB); invoice 01-12-2009 s.d. 09-12-2011 | Hari kerja 30-10-2009 s.d. 30-12-2011 |
-| Unit observasi | Satu baris invoice (produk × invoice) | Satu kurs per hari kerja per mata uang |
-| Ukuran | {{raw_rows}} baris × 8 kolom | 1.118 baris |
+| Nama | Online Retail II | Kurs harian GBP ke USD dan EUR |
+| Tautan | [kaggle.com/datasets/mashlyn/online-retail-ii-uci](https://www.kaggle.com/datasets/mashlyn/online-retail-ii-uci), salinan dari [archive.ics.uci.edu/dataset/502](https://archive.ics.uci.edu/dataset/502/online+retail+ii) | [api.frankfurter.dev](https://api.frankfurter.dev) |
+| Pemilik / penerbit | Daqing Chen, London South Bank University, dipublikasikan oleh UCI Machine Learning Repository | European Central Bank (data kurs), Frankfurter (API) |
+| Lisensi | CC BY 4.0 | Bebas digunakan dengan mencantumkan sumber |
+| Tanggal akses | {{downloaded_at}} | {{downloaded_at}} |
+| Periode data | 1 Desember 2009 sampai 9 Desember 2011 | 30 Oktober 2009 sampai 30 Desember 2011 |
+| Unit observasi | Satu baris barang dalam satu invoice | Satu kurs per hari kerja per mata uang |
+| Ukuran | {{raw_rows}} baris, 8 kolom, {{source_bytes}} MB | 1.118 baris |
 
-Kolom sumber: `Invoice` (6 digit; awalan `C` = pembatalan, `A` = penyesuaian piutang), `StockCode`, `Description`, `Quantity`, `InvoiceDate`, `Price` (GBP), `Customer ID`, `Country`. Dataset utama sepenuhnya berasal dari sumber publik. Data buatan sendiri hanya dipakai sebagai *fixture* kecil di unit test, tidak pernah sebagai dataset proyek.
+Kolom pada dataset utama terdiri dari Invoice, StockCode, Description, Quantity, InvoiceDate, Price, Customer ID, dan Country. Nomor invoice yang diawali huruf C menandakan pembatalan, sedangkan awalan A menandakan penyesuaian piutang. Untuk memastikan file yang diproses tidak berubah, pipeline mencatat nilai hash SHA-256 file, yaitu {{sha}}.
 
-## 2.2 Profil Kualitas Data Awal
+Gambar 3.1 menunjukkan sepuluh baris pertama file mentah yang menjadi input pipeline. Dari potongan ini sudah terlihat beberapa hal yang perlu ditangani pada tahap transformasi. Customer ID tersimpan sebagai bilangan desimal (13085.0), beberapa deskripsi memiliki spasi di awal atau akhir teks (" WHITE CHERRY LIGHTS", "CAT BOWL "), dan sebagian deskripsi mengandung tanda kutip atau koma sehingga diapit tanda kutip ganda. Setiap baris mewakili satu barang dalam satu invoice, sehingga satu invoice dapat terdiri dari banyak baris.
 
-Profiling pada data mentah menemukan: 243.007 baris (22,8%) tanpa `Customer ID`, 4.382 baris tanpa deskripsi, sekitar 34 ribu baris duplikat persis (dua sheet UCI tumpang tindih pada Desember 2010 dan sebagian baris terekam ganda), 6.207 baris berharga 0, 5 baris berharga negatif, 6 invoice berawalan `A`, 3.457 baris kuantitas negatif tanpa invoice pembatalan (penyesuaian stok), lebih dari 60 kode non-produk (`POST`, `DOT`, `M`, `BANK CHARGES`, `AMAZONFEE`, …), nama negara tidak baku (`EIRE`, `RSA`, `USA`, `Unspecified`), dan nilai ekstrem (kuantitas 80.995 yang langsung dibatalkan, harga manual £38.970).
+![Gambar 3.1 Sepuluh baris pertama file mentah (input)](figures/screen_input_raw_csv.png)
 
-## 2.3 Keterbatasan Dataset
+Input kedua adalah respons JSON dari Frankfurter API. Gambar 3.2 menunjukkan contoh permintaan untuk tanggal 1 sampai 4 November 2011 dengan mata uang dasar GBP. Setiap tanggal berisi kurs 1 GBP terhadap USD dan EUR. Kurs hanya tersedia pada hari kerja, sehingga transaksi pada akhir pekan menggunakan kurs hari kerja terakhir sebelumnya.
 
-- Pelanggan didominasi pembeli grosir (*wholesaler*), sehingga hasil tidak mewakili konsumen ritel.
-- Sekitar {{guest_share}} pendapatan berasal dari transaksi tanpa ID pelanggan. Transaksi ini tidak bisa disegmentasi.
-- {{uk_share}} pendapatan berasal dari Inggris, sehingga analisis per negara bertumpu pada sedikit pelanggan (contoh: Irlandia hanya {{ireland_customers}} pelanggan).
-- Desember 2011 hanya berisi data sampai tanggal 9 (bulan parsial).
-- Tidak ada data biaya/margin, demografi, atau kampanye pemasaran, sehingga "nilai" pelanggan diukur dengan pendapatan, bukan laba.
-- Konversi mata uang memakai kurs referensi ECB, bukan kurs yang benar-benar dikenakan ke pelanggan.
+![Gambar 3.2 Respons Frankfurter API untuk kurs GBP ke USD dan EUR (input)](figures/screen_input_fx_api.png)
 
-\pagebreak
+## 3.2 Profil Awal dan Keterbatasan Data
 
-# 3. Arsitektur dan Desain Sistem
+Sebelum pipeline dibangun, penulis melakukan profiling terhadap data mentah. Hasilnya menunjukkan beberapa masalah kualitas data sebagai berikut.
 
-## 3.1 Diagram Arsitektur dan Aliran Data
+1. Sebanyak 243.007 baris (22,8%) tidak memiliki Customer ID dan 4.382 baris tidak memiliki deskripsi produk.
+2. Terdapat sekitar 34 ribu baris duplikat. Sebagian besar berasal dari dua sheet pada file asli UCI yang periodenya tumpang tindih pada Desember 2010.
+3. Terdapat 6.207 baris dengan harga 0, 5 baris dengan harga negatif, dan 6 invoice berawalan A.
+4. Terdapat 3.457 baris dengan jumlah barang negatif yang bukan invoice pembatalan. Baris ini merupakan penyesuaian stok.
+5. Terdapat lebih dari 60 kode yang bukan produk, misalnya POST (ongkos kirim), DOT, M (manual), dan BANK CHARGES.
+6. Penulisan nama negara belum seragam, misalnya EIRE, RSA, USA, dan Unspecified.
+7. Terdapat nilai ekstrem, misalnya pembelian 80.995 unit yang langsung dibatalkan.
 
-![Gambar 1. Arsitektur dan aliran data pipeline](../docs/architecture.png)
+Selain masalah tersebut, dataset ini memiliki beberapa keterbatasan. Sebagian besar pelanggan adalah pedagang grosir, sehingga hasil analisis tidak menggambarkan konsumen ritel. Sebanyak {{uk_share}} pendapatan berasal dari Inggris, dan beberapa negara hanya diwakili oleh sedikit pelanggan. Data bulan Desember 2011 hanya sampai tanggal 9. Dataset juga tidak memiliki data biaya, margin, maupun demografi pelanggan, sehingga nilai pelanggan diukur dari pendapatan, bukan dari keuntungan.
 
-Pipeline menerapkan pola berlapis (*medallion*): **landing** (file asli + manifest) → **raw** (Parquet, dipartisi per `invoice_month`, nilai sumber apa adanya + kolom lineage) → **validated** / **quarantine** → **staging** (bersih, diperkaya kurs) → **DuckDB** (skema `staging`, `dw` star schema, `mart`, `audit`). Di atas warehouse berjalan modul analitik (EDA dan segmentasi) serta monitoring.
+## 3.3 Arsitektur Sistem
 
-## 3.2 Evaluasi Pilihan Arsitektur
+Arsitektur sistem yang dibangun ditunjukkan pada Gambar 3.3. Data dari Kaggle dan Frankfurter API diambil oleh modul ingestion, lalu disimpan secara bertingkat. Lapisan landing berisi file asli. Lapisan raw berisi data dalam format Parquet yang dipartisi per bulan invoice. Data kemudian divalidasi; data yang valid masuk ke lapisan validated, sedangkan data yang tidak valid masuk ke lapisan quarantine. Setelah melalui transformasi, data disimpan di lapisan staging lalu dimuat ke DuckDB. Di atas DuckDB dijalankan modul analitik dan monitoring. Seluruh proses diatur oleh Apache Airflow, sedangkan GitHub Actions dan Docker Compose digunakan untuk CI/CD dan deployment.
+
+![Gambar 3.3 Arsitektur dan aliran data pipeline](../docs/architecture.png)
+
+## 3.4 Pertimbangan Pemilihan Arsitektur
+
+Pemilihan arsitektur didasarkan pada karakteristik data dan kebutuhan analisis. Perbandingan dengan alternatif yang dipertimbangkan dapat dilihat pada Tabel 3.2.
+
+Tabel 3.2 Pertimbangan pemilihan arsitektur
 
 | Keputusan | Alternatif | Alasan |
 |---|---|---|
-| Batch inkremental per bulan invoice | Streaming (Kafka / Spark Streaming) | Sumber berupa file yang dipublikasikan berkala, dan keputusan segmentasi cukup diperbarui harian. Streaming menambah kompleksitas tanpa nilai bisnis. |
-| Lapisan Parquet | Memuat CSV langsung ke database | Setiap lapisan dapat diperiksa dan diputar ulang. Raw menyimpan nilai asli untuk audit, quarantine menyimpan baris yang ditolak beserta alasannya. Parquet kolumnar dan terkompresi (CSV 95 MB menjadi sekitar 15 MB di layer raw). |
-| DuckDB | PostgreSQL, data warehouse cloud | Satu juta baris mudah ditangani engine kolumnar *embedded*, tanpa server yang harus dioperasikan. DuckDB membaca Parquet secara native dan SQL-nya setara DWH server. |
-| Apache Airflow | cron, Prefect, Dagster | Standar industri; menyediakan retry/backoff, callback kegagalan, UI, jadwal, dan trigger manual dengan parameter. |
-| Kontrak data YAML + validator sendiri | Great Expectations | Mudah dibaca, diversikan di Git, ringan, dan aturannya diuji dengan unit test. |
-| Pengayaan kurs via API publik | Kurs statis | Memenuhi kebutuhan ingestion API (paging, rate limit, retry) dan memberi nilai analitik (pendapatan dalam USD/EUR). |
+| Batch per bulan | Streaming | Sumber data berupa file yang diperbarui berkala dan analisis segmentasi cukup diperbarui harian, sehingga streaming tidak diperlukan. |
+| Penyimpanan bertingkat dalam Parquet | Langsung memuat CSV ke database | Setiap lapisan dapat diperiksa dan diulang. Parquet juga lebih kecil; file CSV 95 MB menjadi sekitar 15 MB. |
+| DuckDB | PostgreSQL | Ukuran data sekitar satu juta baris cukup ditangani DuckDB tanpa perlu menjalankan server database terpisah. |
+| Apache Airflow | Cron | Airflow menyediakan retry, callback, antarmuka web, serta eksekusi manual dengan parameter. |
+| Kontrak data dalam YAML | Great Expectations | Lebih ringan, mudah dibaca, dan aturannya dapat diuji dengan unit test. |
 
-## 3.3 Teknologi
+## 3.5 Perangkat yang Digunakan
 
-Python 3.12, pandas, PyArrow/Parquet, DuckDB, scikit-learn, matplotlib, Apache Airflow 2.10 (LocalExecutor, metadata PostgreSQL 16), Docker Compose, GitHub Actions, pytest, ruff, Kaggle API, dan Frankfurter REST API.
+Perangkat lunak dan pustaka yang digunakan dalam praktikum ini ditunjukkan pada Tabel 3.3.
 
-# 4. Implementasi Pipeline
+Tabel 3.3 Perangkat lunak yang digunakan
+
+| Perangkat | Versi | Kegunaan |
+|---|---|---|
+| Python | 3.12 | Bahasa pemrograman utama |
+| pandas, PyArrow | 3.0 / 23.0 | Pengolahan data dan format Parquet |
+| DuckDB | 2.0 | Penyimpanan analitik (data warehouse) |
+| scikit-learn | 1.6 | Algoritma K-Means dan evaluasi cluster |
+| matplotlib | 3.11 | Visualisasi data |
+| dbt-core, dbt-duckdb | 1.12 / 1.11 | Transformasi SQL dan pengujian lapisan mart (analytics engineering) |
+| Apache Airflow | 2.10.2 | Orkestrasi pipeline |
+| PostgreSQL | 16 | Basis data metadata Airflow (Docker) |
+| Docker, Docker Compose | 29.8 / 2.40 | Deployment |
+| GitHub Actions | - | Continuous Integration |
+| pytest, ruff | 9.0 / 0.17 | Pengujian dan linting |
+
+## 3.6 Tahapan Pengerjaan
+
+Tahapan pengerjaan praktikum adalah sebagai berikut.
+
+1. Memilih dataset dan merumuskan pertanyaan analitik.
+2. Melakukan profiling data mentah untuk mengetahui masalah kualitas data.
+3. Merancang arsitektur, kontrak data, dan star schema.
+4. Mengimplementasikan modul ingestion, validasi, transformasi, pemuatan ke warehouse, dan model dbt untuk lapisan mart.
+5. Menyusun DAG Airflow, pengujian otomatis, monitoring, dan alerting.
+6. Menyiapkan CI/CD dan Docker Compose.
+7. Melakukan analisis eksploratif dan segmentasi pelanggan.
+8. Mengevaluasi hasil dan menyusun laporan.
+
+# BAB IV IMPLEMENTASI DAN PEMBAHASAN
 
 ## 4.1 Data Ingestion
 
-**Dataset utama (Kaggle).** Modul `src/ingestion/retail_source.py` mengunduh file melalui Kaggle API. Jika kredensial tidak tersedia, modul otomatis beralih ke arsip resmi UCI (fallback). Untuk setiap unduhan ditulis manifest berisi URL, penerbit, lisensi, ukuran, SHA-256, dan waktu unduh. Jika file dan manifest sudah ada, unduhan dilewati (idempoten). Jika SHA-256 berubah, artinya sumber diperbarui, dan pipeline melakukan *full re-ingestion*. File dipecah per bulan invoice dan ditulis sebagai partisi Parquet `raw/online_retail/invoice_month=YYYY-MM/` dengan kolom lineage `_batch_id`, `_source_file`, `_source_sha256`, `_ingested_at`, dan `_source_row`.
+Modul ingestion untuk dataset utama terdapat pada file src/ingestion/retail_source.py. Modul ini mengunduh dataset menggunakan Kaggle API. Apabila kredensial Kaggle tidak tersedia, modul akan mengunduh dari arsip resmi UCI sebagai cadangan. Setiap file yang diunduh dicatat dalam sebuah manifest yang berisi URL sumber, penerbit, lisensi, ukuran file, nilai SHA-256, dan waktu unduh. Jika file dan manifest sudah ada, proses unduh dilewati. Jika nilai SHA-256 berubah, berarti sumber data diperbarui, dan pipeline akan memproses ulang seluruh data.
 
-**Incremental loading dengan watermark.** Disimpan dua watermark: `ingested_until` (bulan terakhir di layer raw) dan `loaded_until` (bulan terakhir yang berhasil dimuat ke warehouse). Ingestion hanya menulis bulan setelah `ingested_until`, sedangkan tahap hilir hanya memproses bulan *pending* (setelah `loaded_until`). Demonstrasi: run pertama `--until 2010-12` memuat 13 bulan, run kedua hanya memuat 12 bulan tahun 2011, dan run ketiga tidak memuat apa pun ({{rerun_noop_s}} detik).
+File CSV kemudian dipecah berdasarkan bulan invoice dan disimpan dalam format Parquet di folder raw/online_retail/invoice_month=YYYY-MM. Pada lapisan ini nilai data disimpan apa adanya sebagai teks, ditambah kolom keterlacakan (lineage) berupa ID run, nama file sumber, nilai hash, waktu ingestion, dan nomor baris pada file sumber.
 
-**API kurs (Frankfurter).** Modul `src/ingestion/fx_api.py` memenuhi seluruh persyaratan ingestion API:
+Untuk incremental loading, pipeline menyimpan dua watermark. Watermark ingested_until menyimpan bulan terakhir yang sudah masuk ke lapisan raw, sedangkan loaded_until menyimpan bulan terakhir yang sudah berhasil dimuat ke warehouse. Tahap setelah ingestion hanya memproses bulan yang berada di antara kedua watermark tersebut. Pada pengujian, run pertama dibatasi sampai Desember 2010 sehingga memuat 13 bulan. Run kedua hanya memuat 12 bulan pada tahun 2011. Run ketiga tidak memuat data baru dan selesai dalam {{rerun_noop_s}} detik.
 
-- *Pagination*: rentang tanggal dipecah per tahun kalender (3 halaman).
-- *Rate limit*: jeda minimum antar-request di sisi klien, dan header `Retry-After` dihormati pada HTTP 429.
-- *Timeout* pada setiap request (default 20 detik).
-- *Retry dengan exponential backoff + jitter* pada error jaringan, 429, dan 5xx (maksimal 5 percobaan). Error 4xx lain tidak di-retry.
-- *Incremental*: watermark `last_date`. Upsert pada kunci alami (tanggal, mata uang) membuat tumpang tindih antar-halaman tidak menghasilkan duplikasi.
-- *Kegagalan jaringan*: jika API mati tetapi cache tersedia, pipeline tetap berjalan dengan kurs tersimpan dan mengirim alert WARNING. Jika cache tidak ada, task gagal dan alert ERROR dikirim.
+Modul ingestion untuk data kurs terdapat pada file src/ingestion/fx_api.py. Modul ini memenuhi kebutuhan pengambilan data dari API sebagai berikut.
+
+1. Pagination: rentang tanggal dibagi per tahun, sehingga terdapat tiga kali permintaan.
+2. Rate limit: terdapat jeda minimum antar-permintaan, dan header Retry-After diikuti apabila server mengembalikan status 429.
+3. Timeout: setiap permintaan memiliki batas waktu 20 detik.
+4. Retry dan backoff: permintaan yang gagal karena gangguan jaringan, status 429, atau status 5xx diulang maksimal lima kali dengan jeda yang semakin lama (exponential backoff).
+5. Incremental loading: tanggal terakhir yang sudah diambil disimpan sebagai watermark. Data baru digabung berdasarkan tanggal dan mata uang sehingga tidak terjadi duplikasi.
+6. Kegagalan jaringan: jika API tidak dapat diakses tetapi data kurs sebelumnya tersedia, pipeline tetap berjalan menggunakan data tersebut dan mengirim peringatan. Jika data sebelumnya tidak tersedia, task dinyatakan gagal.
 
 ## 4.2 Kontrak Data dan Validasi
 
-Kontrak di `config/data_contract.yml` mendefinisikan skema (nama kolom sumber dan target, tipe, kolom wajib), aturan nilai (regex, rentang, *not null*, ekspresi lintas kolom), severity (`reject` atau `warn`), dan *quality gate* per batch (reject rate ≤ 5% dan minimal 100 baris). Validator (`src/validation/contract.py`) bekerja dalam lima langkah:
+Kontrak data disimpan pada file config/data_contract.yml. Kontrak ini mendefinisikan nama kolom, tipe data, kolom wajib, aturan nilai, tingkat aturan, dan batas kualitas per batch. Aturan bertingkat reject menyebabkan baris dipindahkan ke quarantine. Aturan bertingkat warn hanya dicatat, sedangkan barisnya tetap diproses. Satu batch bulanan dinyatakan gagal apabila lebih dari 5% barisnya ditolak atau jumlah barisnya kurang dari 100.
 
-1. Memeriksa skema. Kolom yang hilang (*schema drift*) menghasilkan `SchemaContractError` dan batch dihentikan.
-2. Mengonversi tipe. Nilai yang tidak dapat di-parse menghasilkan aturan otomatis `type_<kolom>`.
-3. Menerapkan aturan `required_<kolom>` dan aturan bisnis.
-4. Memindahkan baris yang melanggar aturan `reject` ke **quarantine** beserta kolom `_reject_reasons` (semua aturan yang dilanggar) dan `_run_id`. Pelanggaran aturan `warn` dicatat di `_dq_warnings`, dan barisnya tetap dipertahankan.
-5. Mencatat hasil per aturan per bulan ke `audit.dq_results`. Hasil ini disimpan sebelum gate dievaluasi, sehingga batch yang gagal tetap bisa diperiksa.
+Proses validasi dilakukan dalam beberapa langkah. Pertama, pipeline memeriksa apakah semua kolom yang disepakati tersedia. Jika ada kolom yang hilang, batch langsung dihentikan karena terjadi perubahan skema (schema drift). Kedua, setiap kolom dikonversi ke tipe data yang sesuai. Nilai yang tidak dapat dikonversi dianggap melanggar aturan tipe. Ketiga, aturan kolom wajib dan aturan bisnis diterapkan. Baris yang melanggar disimpan di folder quarantine bersama daftar aturan yang dilanggar. Terakhir, hasil setiap aturan dicatat di tabel audit.dq_results. Hasil pemeriksaan tiap aturan pada seluruh data ditunjukkan pada Tabel 4.1.
+
+Tabel 4.1 Hasil pemeriksaan aturan kontrak data
 
 {{table:dq_rules}}
 
-Total **{{quarantine_rows}} baris ({{quarantine_pct}}) dikarantina**. Reject rate bulanan tertinggi adalah {{max_month_reject}}, jauh di bawah ambang gate 5%.
+Secara keseluruhan terdapat {{quarantine_rows}} baris ({{quarantine_pct}}) yang dikarantina. Persentase penolakan bulanan tertinggi adalah {{max_month_reject}}, masih jauh di bawah batas 5%. Penyebab terbanyak adalah harga bernilai 0, yang umumnya merupakan penyesuaian stok atau barang rusak, sebagaimana terlihat pada Gambar 4.1.
 
-![Gambar 2. Alasan karantina (satu baris dapat melanggar beberapa aturan)](figures/dq_quarantine_reasons.png)
+![Gambar 4.1 Jumlah baris yang dikarantina per aturan](figures/dq_quarantine_reasons.png)
 
-## 4.3 Cleaning dan Transformasi
+## 4.3 Pembersihan dan Transformasi Data
 
-Modul `src/transformation/clean.py` mengubah data *validated* menjadi *staging*:
+Proses pembersihan dan transformasi terdapat pada file src/transformation/clean.py. Langkah-langkah yang dilakukan adalah sebagai berikut.
 
-1. **Duplikasi**: baris yang identik pada 8 kolom bisnis dihapus. Sebanyak {{dups_removed}} baris dibuang.
-2. **Standardisasi**: spasi dirapikan, kode produk dan deskripsi dijadikan huruf besar, dan nama negara diseragamkan (`EIRE`→Ireland, `RSA`→South Africa, `USA`→United States, `Korea`→South Korea, `Unspecified`→Unknown).
-3. **Tipe data**: tipe ditetapkan oleh kontrak. `Customer ID` "13085.0" menjadi integer 13085.
-4. **Flag, bukan penghapusan**: `is_cancellation` ({{cancel_rows}} baris retur), `is_non_product` ({{service_rows}} baris ongkos kirim, biaya, voucher, dan penyesuaian manual), `is_outlier` ({{outlier_rows}} baris dengan \|kuantitas\| > 5.000 atau harga > £5.000), dan `has_customer`.
-5. **Missing value**: pelanggan tanpa ID dipetakan ke pelanggan "guest" (`customer_key = 0`, {{guest_rows}} baris). Deskripsi yang kosong diganti dengan deskripsi paling sering untuk stock code tersebut di dimensi produk.
-6. **Join dan agregasi**: dilakukan *as-of join* dengan kurs ECB pada tanggal invoice (akhir pekan dan hari libur memakai kurs hari kerja terakhir) untuk menghasilkan `amount_usd` dan `amount_eur`. Cakupan kurs 100% dan diverifikasi oleh pengecekan `fx_coverage`. Agregasi bulanan, per negara, dan per produk dilakukan di layer mart.
+1. Menghapus baris yang identik pada delapan kolom data. Sebanyak {{dups_removed}} baris duplikat dihapus.
+2. Menyeragamkan teks, yaitu menghapus spasi berlebih, mengubah kode produk dan deskripsi menjadi huruf kapital, serta menyeragamkan nama negara. Contohnya EIRE menjadi Ireland, RSA menjadi South Africa, dan USA menjadi United States.
+3. Menetapkan tipe data sesuai kontrak. Misalnya Customer ID "13085.0" diubah menjadi bilangan bulat 13085.
+4. Menambahkan penanda (flag) sebagai pengganti penghapusan data. Penanda tersebut adalah is_cancellation untuk {{cancel_rows}} baris pembatalan, is_non_product untuk {{service_rows}} baris jasa seperti ongkos kirim dan biaya bank, serta is_outlier untuk {{outlier_rows}} baris dengan jumlah barang lebih dari 5.000 atau harga lebih dari £5.000.
+5. Menangani nilai kosong. Transaksi tanpa Customer ID dihubungkan ke pelanggan "guest" dengan customer_key 0, yaitu sebanyak {{guest_rows}} baris. Deskripsi yang kosong diisi dengan deskripsi yang paling sering muncul untuk kode produk yang sama.
+6. Menggabungkan data transaksi dengan kurs berdasarkan tanggal invoice. Untuk hari libur dan akhir pekan digunakan kurs hari kerja terakhir. Hasilnya adalah nilai penjualan dalam USD dan EUR.
 
-### Dampak Keputusan Cleaning terhadap Analisis
+Setiap keputusan pembersihan memengaruhi hasil analisis. Pengaruh tersebut diukur dengan membandingkan jumlah baris, pendapatan bersih, dan jumlah pelanggan pada setiap tahap, seperti terlihat pada Tabel 4.2.
+
+Tabel 4.2 Pengaruh tahapan pembersihan terhadap data
 
 {{table:cleaning_impact}}
 
-Interpretasi:
+Validasi dan penghapusan duplikat menurunkan pendapatan sekitar 1,5% dari £{{raw_rev}} juta. Tanpa langkah ini, pendapatan dan frekuensi belanja pelanggan akan terhitung lebih besar, terutama pada Desember 2010. Transaksi pembatalan tidak dihapus, melainkan dikurangkan dari nilai belanja pelanggan. Jika pembatalan dihapus, pelanggan yang sering mengembalikan barang akan terlihat lebih bernilai daripada yang sebenarnya.
 
-- Menghapus duplikasi dan baris tidak valid menurunkan pendapatan sekitar 1,5% (dari £{{raw_rev}} juta). Tanpa langkah ini, pendapatan dan frekuensi pembelian pelanggan, khususnya pada Desember 2010, akan dilebih-lebihkan.
-- Retur **tidak dibuang** tetapi di-*netting* ke nilai monetary. Jika retur dibuang, pelanggan yang banyak mengembalikan barang akan terlihat lebih bernilai daripada kenyataannya.
-- Baris jasa (`POST`, `M`, `BANK CHARGES`, …) dikeluarkan dari analisis produk dan pelanggan karena bukan penjualan barang. Ongkos kirim, misalnya, akan mendistorsi "produk terlaris".
-- Outlier ekstrem hanya 96 baris, tetapi bernilai sekitar £46 ribu dan sebagian besar berpasangan dengan pembatalannya (misalnya 80.995 unit yang langsung dibatalkan). Membuangnya bersama pasangannya menjaga net revenue tetap konsisten dan mencegah satu transaksi salah input mendominasi pusat cluster.
-- Segmentasi hanya dapat memakai pelanggan ber-ID: {{seg_input_rev}} juta GBP dari {{net_rev}} juta GBP pendapatan bersih. Pendapatan guest ({{guest_share}}) tetap dihitung dalam analisis tren (Q1–Q3).
+Baris jasa dikeluarkan dari analisis produk dan pelanggan karena bukan penjualan barang. Outlier ekstrem hanya berjumlah 96 baris, tetapi nilainya sekitar £46 ribu dan sebagian besar berpasangan dengan transaksi pembatalannya. Dengan mengeluarkan outlier, satu transaksi yang salah input tidak akan menggeser pusat cluster. Untuk segmentasi hanya digunakan pelanggan yang memiliki ID, dengan total pendapatan £{{seg_input_rev}} juta dari £{{net_rev}} juta. Pendapatan pelanggan guest tetap digunakan pada analisis tren.
 
-## 4.4 Penyimpanan dan Pemodelan Data
+## 4.4 Pemodelan Data
 
-Analytical storage menggunakan DuckDB (`data/warehouse/retail.duckdb`) dengan **star schema** dengan grain satu baris invoice:
+Data hasil transformasi disimpan di DuckDB dengan model star schema. Grain atau tingkat detail tabel fakta adalah satu baris barang dalam satu invoice. Struktur star schema ditunjukkan pada Gambar 4.2, sedangkan jumlah baris setiap tabel ditunjukkan pada Tabel 4.3.
 
-![Gambar 3. Star schema](../docs/star_schema.png)
+![Gambar 4.2 Star schema data warehouse](../docs/star_schema.png)
 
-| Tabel | Baris | Keterangan |
+Tabel 4.3 Tabel pada data warehouse
+
+| Tabel | Jumlah baris | Keterangan |
 |---|---|---|
-| `dw.fact_sales` | {{fact_rows}} | ukuran: quantity, unit price, amount GBP/USD/EUR, kurs; flag; lineage (`sales_line_id` = file:baris sumber, `_batch_id`) |
-| `dw.dim_date` | {{dim_date}} | kalender 2009-12-01 s.d. 2011-12-31 (tahun, kuartal, bulan, hari, minggu, akhir pekan) |
-| `dw.dim_customer` | {{dim_customer}} | termasuk baris guest (key 0); negara asal, pembelian pertama/terakhir |
-| `dw.dim_product` | {{dim_product}} | stock code, deskripsi paling sering, tipe (merchandise/service) |
-| `dw.dim_country` | {{dim_country}} | nama baku, region, domestik/ekspor |
+| fact_sales | {{fact_rows}} | Jumlah barang, harga, nilai penjualan dalam GBP, USD, dan EUR, penanda transaksi, serta kolom lineage |
+| dim_date | {{dim_date}} | Kalender 1 Desember 2009 sampai 31 Desember 2011 |
+| dim_customer | {{dim_customer}} | Data pelanggan, termasuk pelanggan guest |
+| dim_product | {{dim_product}} | Kode produk, deskripsi, dan jenis (barang atau jasa) |
+| dim_country | {{dim_country}} | Nama negara, wilayah, dan status domestik |
 
-Dimensi menggunakan **SCD tipe 1** dengan *surrogate key* yang stabil: kunci alami baru mendapat `max(key)+n`, sedangkan atribut ditimpa. Fact dimuat dengan pola **delete + insert per bulan**, sehingga menjalankan ulang bulan yang sama tidak pernah menggandakan data. Mart yang dibangun ulang setiap run adalah `mart.monthly_sales`, `mart.country_sales`, `mart.product_sales`, `mart.customer_segments`, dan `mart.segment_summary`. Skema `audit` menyimpan `task_runs`, `dq_results`, dan `layer_counts` untuk monitoring dan lineage.
+Tabel dimensi menggunakan Slowly Changing Dimension tipe 1. Kunci baru diberi nomor lanjutan dari kunci terbesar, sedangkan atribut lama diperbarui dengan nilai terbaru. Tabel fakta dimuat dengan cara menghapus data bulan yang diproses lalu memasukkannya kembali. Dengan cara ini, menjalankan ulang bulan yang sama tidak akan menggandakan data. Skema audit menyimpan catatan eksekusi task, hasil pemeriksaan kualitas, dan jumlah baris pada setiap lapisan.
 
-## 4.5 Orkestrasi Workflow (Airflow)
+Gambar 4.3 menunjukkan isi tabel dw.fact_sales hasil pipeline untuk delapan baris pertama. Baris-baris ini berasal dari invoice 489434 yang sama dengan baris pertama file mentah pada Gambar 3.1, sehingga data dapat ditelusuri dari input sampai output. Nilai amount_gbp merupakan hasil perkalian quantity dan unit_price_gbp, misalnya 12 × £6,95 = £83,40. Nilai amount_usd dihitung menggunakan kurs pada tanggal transaksi, sedangkan kolom is_cancel dan invoice_month merupakan penanda dan kunci partisi yang ditambahkan pada tahap transformasi.
 
-![Gambar 4. DAG online_retail_pipeline](../docs/dag_graph.png)
+![Gambar 4.3 Contoh isi tabel dw.fact_sales di DuckDB (output)](figures/screen_output_fact_sales.png)
 
-DAG `online_retail_pipeline` (`dags/online_retail_pipeline.py`) terdiri dari 12 task terpisah. Task `prepare` (opsional *full refresh*) berjalan lebih dulu, lalu `ingest_retail` dan `ingest_fx` berjalan **paralel**, diikuti `validate` → `transform` → `load_warehouse` → `warehouse_checks` → `build_marts` → `segmentation` → `eda_report` → `health_report` → `end`. Konfigurasi DAG:
-
-- **Terjadwal**: `schedule="0 2 * * *"` (setiap hari pukul 02.00 UTC), `catchup=False`, dan `max_active_runs=1`. Run tanpa data baru hanya menjadi no-op yang murah.
-- **Manual**: tombol *Trigger DAG w/ config* di UI, atau `airflow dags trigger online_retail_pipeline --conf '{"until_month": "2010-12"}'`. Parameter yang tersedia: `until_month`, `full_refresh`, `force_download`. Tanpa Airflow, pipeline dapat dijalankan dengan `python -m src.pipeline run`.
-- **Keandalan**: `retries=2` dengan *exponential backoff*, `execution_timeout` 30 menit, serta `on_retry_callback` dan `on_failure_callback` yang mengirim alert.
-- **Idempoten**: setiap task aman dijalankan ulang (overwrite partisi atomik, delete+insert, upsert, `CREATE OR REPLACE`). Watermark `loaded_until` hanya bergerak setelah load berhasil. DuckDB hanya mengizinkan satu penulis, sehingga koneksi menunggu *file lock* dengan backoff agar task paralel tidak saling menggagalkan.
-
-**Bukti eksekusi.** Perintah `airflow dags test online_retail_pipeline` menghasilkan status SUCCESS untuk ke-12 task dan `DagRun Finished … state=success` (log lengkap di `reports/airflow_dags_test.log`). Selain itu pipeline telah dijalankan {{runs_total}} kali (incremental, re-run, demo kegagalan, dan pemulihan) dan seluruhnya tercatat di `audit.task_runs`.
+Lapisan analitik di atas star schema dibangun menggunakan dbt. Proyek dbt terdapat pada folder dbt/ dan menggunakan adapter dbt-duckdb, sehingga dbt menulis ke file DuckDB yang sama dengan pipeline. Pembagian tugasnya adalah sebagai berikut: pemuatan star schema yang bersifat inkremental dan menggunakan surrogate key tetap ditangani Python, sedangkan seluruh transformasi SQL untuk analisis ditangani dbt. Struktur proyek dbt adalah sebagai berikut.
 
 ```
-INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=ingest_retail ...
-INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=validate ...
-INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=load_warehouse ...
-INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=segmentation ...
-INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=health_report ...
-INFO - DagRun Finished: dag_id=online_retail_pipeline, ... state=success, run_type=manual
+dbt/
+  dbt_project.yml                  konfigurasi proyek
+  profiles.yml                     koneksi ke DuckDB
+  models/sources.yml               star schema + tes
+  models/intermediate/v_sales.sql  view fakta + dimensi
+  models/marts/monthly_sales.sql   KPI bulanan
+  models/marts/country_sales.sql   penjualan per negara
+  models/marts/product_sales.sql   penjualan per produk
+  models/*/schema.yml              dokumentasi + tes
+  macros/analysable.sql            filter bersama
+  tests/generic/value_between.sql  tes rentang nilai
+  tests/assert_*.sql               tes rekonsiliasi
 ```
 
-\pagebreak
+Model dbt menghasilkan {{dbt_models}} objek, yaitu view dw.v_sales dan tabel mart.monthly_sales, mart.country_sales, serta mart.product_sales. Setiap model merujuk sumbernya melalui source() dan ref(), sehingga dbt menyusun urutan eksekusinya sendiri. Kondisi filter yang dipakai bersama, yaitu hanya barang dagangan dan bukan outlier, ditulis sekali dalam bentuk macro. Pada run terakhir dbt menjalankan {{dbt_tests}} pengujian dengan {{dbt_tests_failed}} kegagalan. Pengujian tersebut meliputi kunci unik dan tidak kosong, relasi foreign key antara fakta dan dimensi, nilai yang diperbolehkan pada product_type, rentang nilai cancellation_rate antara 0 dan 1, serta dua singular test. Singular test pertama memastikan total pendapatan ketiga mart sama dengan total pendapatan pada tabel fakta, sedangkan yang kedua memastikan setiap bulan pada tabel fakta muncul di mart bulanan. Tabel hasil segmentasi (mart.customer_segments) tetap dibuat oleh modul Python karena berisi hasil model K-Means.
 
-# 5. Testing, Lineage, Monitoring, dan Alerting
+Bagian akhir output perintah dbt build ditunjukkan pada Gambar 4.4. Seluruh 48 node, yaitu 4 model dan 44 pengujian, berstatus PASS. Kedua singular test, yaitu rekonsiliasi total pendapatan mart dengan tabel fakta dan kelengkapan bulan pada mart bulanan, juga berhasil sehingga isi mart konsisten dengan tabel fakta.
 
-## 5.1 Pengujian Otomatis
+![Gambar 4.4 Output perintah dbt build (bagian akhir)](figures/screen_output_dbt_build.png)
 
-| Kelompok | File | Isi pengujian |
+Contoh hasil mart.monthly_sales untuk dua belas bulan terakhir ditunjukkan pada Gambar 4.5. Setiap baris berisi pendapatan bersih dalam GBP dan USD, jumlah order, jumlah pelanggan aktif, rata-rata nilai order, dan persentase pembatalan. Pendapatan November 2011 merupakan yang tertinggi, sedangkan Desember 2011 rendah karena data hanya sampai tanggal 9. Tabel inilah yang menjadi sumber grafik tren pada subbab 4.10.
+
+![Gambar 4.5 Contoh isi tabel mart.monthly_sales (output dbt)](figures/screen_output_monthly_sales.png)
+
+## 4.5 Orkestrasi dengan Apache Airflow
+
+Pipeline diorkestrasi menggunakan DAG bernama online_retail_pipeline pada file dags/online_retail_pipeline.py. DAG ini terdiri dari 12 task. Task prepare dijalankan pertama kali, kemudian task ingest_retail dan ingest_fx berjalan secara paralel. Setelah itu task validate, transform, load_warehouse, warehouse_checks, build_marts, segmentation, eda_report, health_report, dan end dijalankan secara berurutan. Susunan DAG ditunjukkan pada Gambar 4.6.
+
+![Gambar 4.6 Susunan task pada DAG online_retail_pipeline](../docs/dag_graph.png)
+
+DAG dijadwalkan berjalan setiap hari pukul 02.00 UTC. Pipeline juga dapat dijalankan secara manual melalui tombol Trigger DAG pada antarmuka Airflow atau melalui perintah berikut.
+
+```
+airflow dags trigger online_retail_pipeline --conf '{"until_month": "2010-12"}'
+python -m src.pipeline run
+```
+
+Task build_marts menjalankan perintah dbt build. Jika salah satu pengujian dbt gagal, model setelahnya tidak dibangun dan task dinyatakan gagal, sehingga task segmentation dan analisis berikutnya tidak menggunakan mart yang salah. Hasil setiap pengujian dbt juga dicatat di tabel audit.dq_results dengan layer dbt. Parameter yang dapat diberikan adalah until_month, full_refresh, dan force_download. Setiap task diatur agar diulang dua kali apabila gagal, dengan jeda yang semakin lama. Ketika task gagal atau diulang, Airflow memanggil fungsi callback yang mengirimkan notifikasi. Semua task dibuat aman untuk dijalankan ulang, karena data ditulis dengan cara menimpa partisi, menghapus lalu memasukkan ulang data, atau membangun ulang tabel. Watermark loaded_until hanya diperbarui setelah proses load berhasil.
+
+Pipeline telah dijalankan menggunakan perintah airflow dags test, dan seluruh 12 task berstatus success. Potongan log eksekusi adalah sebagai berikut.
+
+```
+INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=ingest_retail
+INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=validate
+INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=load_warehouse
+INFO - Marking task as SUCCESS. dag_id=online_retail_pipeline, task_id=segmentation
+INFO - DagRun Finished: dag_id=online_retail_pipeline, state=success
+```
+
+Secara keseluruhan pipeline telah dijalankan sebanyak {{runs_total}} kali, termasuk run inkremental, run ulang, simulasi kegagalan, dan pemulihan. Seluruh run tercatat pada tabel audit.task_runs.
+
+## 4.6 Pengujian
+
+Pengujian otomatis dibuat menggunakan pytest dan dibagi menjadi tiga kelompok, yaitu unit test, data quality test, dan pengujian DAG. Rincian pengujian ditunjukkan pada Tabel 4.4.
+
+Tabel 4.4 Daftar pengujian otomatis
+
+| Kelompok | File | Hal yang diuji |
 |---|---|---|
-| Unit – kontrak data | `tests/unit/test_contract.py` | setiap aturan reject menghasilkan alasan yang benar; aturan warn tidak menolak baris; schema drift menimbulkan error; quality gate (reject rate dan batch kecil) |
-| Unit – transformasi | `tests/unit/test_transform.py` | dedup, standardisasi negara/teks, flag, as-of join kurs akhir pekan, error jika kurs hilang |
-| Unit – API | `tests/unit/test_fx_api.py` | retry + backoff, Retry-After 429, menyerah setelah N kali, 4xx tidak di-retry, paginasi, watermark inkremental, fallback cache + alert |
-| Unit – ingestion | `tests/unit/test_ingestion_retail.py` | watermark inkremental, re-ingestion tanpa duplikasi, kolom lineage |
-| Unit – monitoring | `tests/unit/test_monitoring.py` | deteksi anomali volume, rekonsiliasi layer, alert ke file + webhook |
-| Data quality | `tests/data_quality/test_pipeline_quality.py` | menjalankan pipeline nyata pada sampel (2 run inkremental + 1 re-run), lalu menguji 12 pengecekan warehouse, nilai tidak valid tidak masuk fact, setiap baris karantina punya alasan, rekonsiliasi layer, idempotensi, keterlacakan segmen ke run_id |
-| DAG | `tests/dags/test_dag_integrity.py` | DAG ter-import tanpa error, daftar task, dependensi, satu root/leaf, retry dan callback terpasang |
+| Unit test | test_contract.py | Setiap aturan kontrak data, perubahan skema, dan batas kualitas batch |
+| Unit test | test_transform.py | Penghapusan duplikat, penyeragaman teks, penanda, dan penggabungan kurs |
+| Unit test | test_fx_api.py | Retry, backoff, Retry-After, pagination, watermark, dan cadangan saat API gagal |
+| Unit test | test_ingestion_retail.py | Watermark, ingestion ulang tanpa duplikasi, dan kolom lineage |
+| Unit test | test_monitoring.py | Deteksi anomali volume, rekonsiliasi lapisan, dan pengiriman alert |
+| Data quality | test_pipeline_quality.py | Menjalankan pipeline pada data sampel lalu memeriksa kualitas hasilnya |
+| DAG | test_dag_integrity.py | DAG dapat dibaca, susunan task, ketergantungan, serta pengaturan retry dan callback |
+| dbt | dbt/models/*.yml, dbt/tests/ | Pengujian source, model, dan rekonsiliasi mart yang dijalankan oleh dbt build |
 
-**Hasil: {{tests_passed}} tes lulus** (`pytest`, sekitar 40 detik) dan `ruff check` bersih. Pengujian data quality juga dijalankan di dalam pipeline sebagai task `warehouse_checks` setelah setiap load:
+Seluruh {{tests_passed}} pengujian pytest berhasil dan pemeriksaan kode dengan ruff tidak menemukan kesalahan. Pengujian data quality juga memastikan bahwa dbt build berjalan dan seluruh pengujian dbt berhasil. Selain pengujian tersebut, pipeline menjalankan {{warehouse_checks_n}} pemeriksaan kualitas setiap kali selesai memuat data ke warehouse. Hasil pemeriksaan terakhir ditunjukkan pada Tabel 4.5.
+
+Bagian akhir output pytest ditunjukkan pada Gambar 4.7. Seluruh pengujian berstatus PASSED, termasuk pengujian penanganan kegagalan API seperti retry, batas permintaan (Retry-After), dan penggunaan data cadangan ketika API tidak dapat diakses.
+
+![Gambar 4.7 Output pytest (bagian akhir)](figures/screen_output_pytest.png)
+
+Tabel 4.5 Hasil pemeriksaan kualitas setelah data dimuat
 
 {{table:warehouse_checks}}
 
-## 5.2 Lineage dan Keterlacakan
+## 4.7 Lineage, Monitoring, dan Alerting
 
-Setiap baris fact dapat dilacak ke baris sumbernya melalui `sales_line_id` (file:nomor baris) dan ke run yang memuatnya melalui `_batch_id`. Setiap baris karantina menyimpan `_reject_reasons` dan `_run_id`. Tabel `audit.layer_counts` mencatat jumlah baris per bulan di setiap layer, sehingga terbukti **raw = validated + quarantine**, **staging = validated − duplikat**, dan **fact = staging** untuk ke-25 bulan. Hasil segmentasi menyimpan `run_id`, `model_version` ({{model_version}}), dan `snapshot_date`.
+Setiap baris pada tabel fakta dapat ditelusuri ke baris asalnya melalui kolom sales_line_id yang berisi nama file dan nomor baris sumber, serta ke run yang memuatnya melalui kolom _batch_id. Tabel audit.layer_counts mencatat jumlah baris setiap bulan di setiap lapisan. Dari tabel ini dapat dipastikan bahwa jumlah baris raw sama dengan jumlah baris validated ditambah quarantine, jumlah baris staging sama dengan validated dikurangi duplikat, dan jumlah baris fact sama dengan staging untuk seluruh 25 bulan.
 
-## 5.3 Monitoring
+Monitoring dilakukan oleh task health_report yang menghasilkan laporan kesehatan pipeline. Laporan tersebut berisi status setiap run dan task, durasi eksekusi, daftar kegagalan, hasil pemeriksaan kualitas, rekonsiliasi antar-lapisan, waktu sejak data terakhir dimuat, dan deteksi anomali volume. Suatu bulan dianggap anomali apabila jumlah barisnya kurang dari 0,3 kali atau lebih dari 3 kali median enam bulan sebelumnya. Batas ini dipilih karena pada percobaan awal metode z-score menandai November 2010 sebagai anomali, padahal kenaikan tersebut merupakan pola musiman yang wajar. Status kesehatan pipeline terakhir adalah {{health_status}}.
 
-Task `health_report` (`src/monitoring/health.py`) menghasilkan `reports/pipeline_health.md` dan `.json` yang memuat: status setiap run dan task beserta durasinya, daftar kegagalan, pass rate setiap aturan DQ, rekonsiliasi antar-layer per bulan, *freshness* (jam sejak load terakhir, SLA 26 jam), dan **deteksi anomali volume**. Bulan dianggap anomali jika jumlah barisnya < 0,3× atau > 3× median 6 bulan sebelumnya. Ambang ini toleran terhadap puncak musiman November (sekitar 2×), tetapi menangkap load yang terpotong atau terduplikasi. Versi awal detektor (z-score MAD) menghasilkan *false positive* pada November 2010, dan temuan ini menjadi dasar perbaikan tersebut. Status kesehatan pipeline terakhir: **{{health_status}}**.
+Untuk alerting, setiap tahap pipeline dicatat pada tabel audit.task_runs. Apabila terjadi kegagalan, notifikasi dengan tingkat ERROR ditulis ke file logs/alerts.jsonl dan log aplikasi. Notifikasi juga dapat dikirim secara otomatis ke Telegram Bot (melalui TELEGRAM_BOT_TOKEN dan TELEGRAM_CHAT_ID) serta webhook seperti Slack atau Discord (melalui ALERT_WEBHOOK_URL). Masalah yang tidak menghentikan pipeline, misalnya API kurs tidak dapat diakses tetapi data lama tersedia, dikirim dengan tingkat WARNING.
 
-## 5.4 Alerting
+## 4.8 Simulasi Kegagalan dan Pemulihan
 
-Semua step dibungkus dekorator `@tracked`. Jika step gagal, kegagalan dicatat di `audit.task_runs` dan alert **ERROR** dikirim ke `logs/alerts.jsonl` (JSON lines), log error, dan webhook opsional (`ALERT_WEBHOOK_URL`, format kompatibel Slack/Discord/Teams). Callback Airflow mengirim alert saat retry dan saat gagal. Masalah non-fatal (API kurs mati tetapi cache ada, atau anomali kesehatan) dikirim sebagai **WARNING**.
-
-## 5.5 Demonstrasi Skenario Kegagalan dan Pemulihan
-
-Skenario aman (`scripts/demo_failure.py`, log di `reports/failure_demo.log`): sistem hulu mengirim batch November 2011 dengan **perubahan skema**, yaitu kolom `Price` hilang.
+Untuk menguji penanganan kegagalan, penulis mensimulasikan kondisi ketika sistem sumber mengirimkan data bulan November 2011 tanpa kolom Price. Simulasi dijalankan dengan skrip scripts/demo_failure.py, dan hasilnya ditunjukkan pada potongan log berikut.
 
 ```
 STEP 0  warehouse before: 1,027,015 fact rows
@@ -217,184 +384,224 @@ STEP 1  inject schema drift: drop column 'Price' from raw partition 2011-11
 STEP 2  run the pipeline -> must fail in 'validate'
 ERROR [pipeline.alerting] ALERT ERROR: Pipeline task 'validate' failed
         SchemaContractError: missing columns ['Price']
-STEP 3  audit.task_runs: ('validate', 'failed', "SchemaContractError: ...")
-        fact rows after failed run: 1,027,015 (unchanged: True); loaded_until=2011-10
-STEP 4  recovery: python -m src.pipeline reingest 2011-11  +  re-run
+STEP 3  fact rows after failed run: 1,027,015 (unchanged: True)
+STEP 4  recovery: python -m src.pipeline reingest 2011-11 + re-run
         fact rows after recovery: 1,027,015 (identical to before: True)
-DEMO OK: failure detected, alerted, isolated and recovered idempotently
 ```
 
-Deteksi terjadi di batas kontrak data, sebelum data menyentuh warehouse. Karena `loaded_until` tidak bergerak, warehouse tetap konsisten. Pemulihan cukup dengan memundurkan watermark dan menjalankan ulang: bulan tersebut di-ingest ulang dari landing (overwrite) dan dimuat ulang (delete+insert), dengan jumlah baris akhir **identik**. Skenario kegagalan API (timeout, 5xx, 429) didemonstrasikan dan diuji di `test_fx_api.py`. Di Airflow, kegagalan juga memicu retry otomatis dengan backoff dan alert callback.
+Kegagalan terdeteksi pada tahap validasi sebelum data masuk ke warehouse. Notifikasi ERROR tercatat dan status task tersimpan sebagai failed. Karena watermark loaded_until tidak berubah, isi warehouse tetap sama. Pemulihan dilakukan dengan memundurkan watermark lalu menjalankan pipeline kembali. Data bulan tersebut diambil ulang dari file landing dan dimuat ulang, dan jumlah baris akhir sama persis dengan kondisi sebelum kegagalan. Kegagalan pada API kurs, seperti timeout dan status 5xx, diuji pada test_fx_api.py.
 
-# 6. CI/CD dan Deployment
+## 4.9 CI/CD dan Deployment
 
-**Repository Git** memuat seluruh kode, konfigurasi, SQL, tes, dokumentasi, sampel data, dan laporan. Data turunan dan file `.env` di-*ignore*.
+Seluruh kode, konfigurasi, pengujian, dokumentasi, dan sampel data disimpan di repository Git. Data hasil pipeline dan file .env yang berisi kredensial tidak dimasukkan ke repository. Pipeline CI dibuat menggunakan GitHub Actions pada file .github/workflows/ci.yml dan terdiri dari empat job berikut.
 
-**Pipeline CI** (`.github/workflows/ci.yml`, GitHub Actions) berjalan pada setiap push dan pull request:
+1. lint-and-test: menjalankan ruff, memeriksa proyek dbt dengan dbt parse, lalu menjalankan pytest untuk unit test serta data quality test, termasuk dbt build. Pengujian menggunakan data sampel sehingga tidak memerlukan koneksi internet.
+2. dag-tests: memasang Airflow 2.10.2 lalu menjalankan pengujian DAG.
+3. docker-build: memeriksa konfigurasi Docker Compose, membangun image, dan menjalankan pipeline di dalam container.
+4. publish: khusus untuk branch main, image diunggah ke GitHub Container Registry menggunakan token bawaan GitHub, sehingga tidak ada kredensial yang disimpan di repository.
 
-1. `lint-and-test`: `ruff check .`, lalu `pytest tests/unit tests/data_quality`. Pipeline end-to-end dijalankan *offline* pada sampel yang di-commit, dan hasil JUnit diunggah sebagai artifact.
-2. `dag-tests`: instalasi Airflow 2.10.2 dengan *constraints* resmi, `airflow db migrate`, lalu `pytest tests/dags`.
-3. `docker-build`: validasi `docker compose config`, build image, lalu *smoke test* yang menjalankan seluruh pipeline pada sampel di dalam container.
-4. `publish` (hanya branch `main`): image diberi tag SHA commit dan `latest`, lalu di-push ke GitHub Container Registry. Autentikasi memakai `GITHUB_TOKEN` bawaan, jadi tidak ada secret di repository.
+Deployment menggunakan Dockerfile dengan basis image apache/airflow:2.10.2-python3.12. Di dalam image, dbt dipasang pada virtual environment tersendiri agar dependensinya tidak bertabrakan dengan dependensi Airflow, dan versi DuckDB-nya disamakan dengan versi yang dipakai pipeline. Deployment juga menggunakan file docker-compose.yml yang berisi layanan PostgreSQL, airflow-init, webserver, scheduler, dan layanan pipeline untuk eksekusi tanpa Airflow. Konfigurasi dibaca dari file .env, sedangkan file .env.example hanya berisi contoh tanpa nilai rahasia.
 
-**Deployment reproducible.** `Dockerfile` (basis `apache/airflow:2.10.2-python3.12` + dependensi pipeline dengan constraints Airflow) dan `docker-compose.yml` (PostgreSQL 16, `airflow-init`, webserver :8080, scheduler, serta service `pipeline` untuk run tanpa Airflow). Konfigurasi diambil dari `.env`, dan `.env.example` hanya berisi placeholder (kredensial Kaggle, password, webhook). Image telah di-build secara lokal, dan smoke test pipeline penuh di dalam container lulus 10/10 task (`reports/docker_smoke_test.log`). Smoke test ini sempat menemukan bug nyata: DuckDB 1.1 di image Airflow tidak mendukung `(a, b) IN (subquery)`. Query diganti dengan JOIN sehingga kompatibel dengan DuckDB 1.x maupun 2.x. Ini contoh konkret mengapa langkah `docker-build` disertakan di CI.
+Alur perubahan kode dimulai ketika pengembang melakukan commit dan push ke repository. GitHub Actions kemudian menjalankan linting, pengujian, pembangunan image, dan uji coba pipeline di dalam container. Setelah perubahan digabung ke branch main, image baru diunggah ke registry. Di server, image tersebut diperbarui dengan perintah docker compose pull dan docker compose up -d, sehingga scheduler Airflow menggunakan kode terbaru pada run berikutnya.
 
-**Alur perubahan kode:** developer membuat branch → commit → push / pull request → CI menjalankan lint, unit test, DQ test, DAG test, build image, dan smoke test → review dan merge ke `main` → CI mem-publish image ke GHCR → di server: `git pull && docker compose pull && docker compose up -d` → scheduler Airflow memuat DAG terbaru → run terjadwal berikutnya memakai kode baru. Karena semua task idempoten, deployment ulang tidak memerlukan pembersihan data.
+Image Docker telah dibangun dan pipeline berhasil dijalankan di dalam container. Pada uji coba ini ditemukan bahwa DuckDB versi 1.1 yang terpasang pada image Airflow tidak mendukung salah satu bentuk query yang digunakan. Query tersebut kemudian diubah agar dapat berjalan di DuckDB versi 1 maupun 2. Setelah dbt ditambahkan, uji coba di dalam container diulang dan dbt build berhasil menjalankan seluruh model dan pengujiannya.
 
-\pagebreak
+## 4.10 Analisis Eksploratif
 
-# 7. Analisis Sains Data
+Seluruh angka pada subbab ini dihitung dari tabel mart dan tabel fakta hasil pipeline.
 
-Semua angka di bab ini dihitung dari tabel `mart.*` dan `dw.*` hasil pipeline (run `{{seg_run_id}}`).
+### 4.10.1 Tren Pendapatan dan Pembatalan
 
-## 7.1 Q1 – Tren Pendapatan dan Pembatalan
+Total pendapatan bersih dari penjualan barang setelah dikurangi pembatalan adalah £{{net_rev}} juta atau sekitar US${{net_rev_usd}} juta, yang berasal dari {{orders}} order. Gambar 4.8 menunjukkan pola musiman yang kuat. Pendapatan mulai naik pada bulan September dan mencapai puncak pada bulan November, yaitu £{{rev_nov10}} juta pada tahun 2010 dan £{{rev_nov11}} juta pada tahun 2011 (naik {{nov_yoy}}). Bulan September sampai November menyumbang {{q4_share_2011}} pendapatan tahun 2011. Pola ini sesuai dengan karakter usaha barang hadiah yang memasok toko menjelang Natal. Penurunan pada Desember 2011 terjadi karena data bulan tersebut hanya sampai tanggal 9.
 
-![Gambar 5. Pendapatan bersih bulanan](figures/eda_monthly_revenue.png)
+![Gambar 4.8 Pendapatan bersih bulanan](figures/eda_monthly_revenue.png)
 
-Total pendapatan bersih barang dagangan (setelah retur) adalah **£{{net_rev}} juta** (≈ US${{net_rev_usd}} juta) dari **{{orders}} order**. Pola musiman sangat kuat: pendapatan naik sejak September dan memuncak di November (£{{rev_nov10}} juta pada 2010 dan £{{rev_nov11}} juta pada 2011, pertumbuhan {{nov_yoy}} YoY). September–November menyumbang {{q4_share_2011}} pendapatan 2011. Ini konsisten dengan model bisnis gift-ware yang memasok toko untuk musim Natal. Penurunan di Desember 2011 adalah artefak bulan parsial, bukan penurunan permintaan. Implikasinya, kapasitas gudang, stok, dan kampanye harus dipersiapkan sejak Agustus.
+Rata-rata {{cancel_rate}} invoice setiap bulan merupakan pembatalan, seperti terlihat pada Gambar 4.9. Nilai uang dari pembatalan relatif kecil, yaitu 1 sampai 6% dari pendapatan kotor setiap bulan, tetapi jumlah kejadiannya cukup sering.
 
-![Gambar 6. Porsi invoice yang merupakan pembatalan](figures/eda_cancellation_rate.png)
+![Gambar 4.9 Persentase invoice pembatalan per bulan](figures/eda_cancellation_rate.png)
 
-Rata-rata {{cancel_rate}} invoice per bulan adalah pembatalan. Nilai uangnya kecil (1–6% pendapatan kotor per bulan, 2,4% secara keseluruhan), tetapi frekuensinya tinggi, sehingga proses order dan retur merupakan area perbaikan operasional.
+### 4.10.2 Negara dan Produk
 
-## 7.2 Q2 – Negara dan Produk
+Inggris menyumbang {{uk_share}} dari total pendapatan. Pasar ekspor terbesar adalah {{top_countries}} (Gambar 4.10). Irlandia menghasilkan pendapatan sekitar £{{ireland_rev}} ribu hanya dari {{ireland_customers}} pelanggan, sehingga pendapatan dari negara tersebut sangat bergantung pada sedikit pelanggan. Produk dengan pendapatan tertinggi adalah {{top_products}} (Gambar 4.11).
 
-![Gambar 7. Negara ekspor teratas](figures/eda_top_countries.png)
+![Gambar 4.10 Sepuluh negara tujuan ekspor dengan pendapatan tertinggi (tanpa Inggris)](figures/eda_top_countries.png)
 
-Inggris menyumbang {{uk_share}} pendapatan. Pasar ekspor terbesar adalah {{top_countries}}. Irlandia menghasilkan sekitar £{{ireland_rev}} ribu dari hanya {{ireland_customers}} pelanggan, sehingga konsentrasi risikonya sangat tinggi. Data mencakup {{countries}} negara.
+![Gambar 4.11 Sepuluh produk dengan pendapatan tertinggi](figures/eda_top_products.png)
 
-![Gambar 8. Produk teratas](figures/eda_top_products.png)
+### 4.10.3 Pola Waktu dan Nilai Order
 
-Produk dengan pendapatan tertinggi adalah {{top_products}}. Produk dekorasi dan pesta mendominasi.
+Gambar 4.12 menunjukkan bahwa transaksi terjadi pada hari Minggu sampai Jumat, umumnya antara pukul 07.00 dan 20.00, dengan puncak pada pukul {{busiest_hour}}. Pada hari Sabtu hampir tidak ada transaksi. Pola ini sesuai dengan pelanggan grosir yang berbelanja pada jam kerja. Nilai order memiliki median £{{median_order}} dan distribusinya condong ke kanan (Gambar 4.13), sehingga nilai monetary perlu ditransformasi logaritma sebelum digunakan untuk clustering.
 
-## 7.3 Q3 – Pola Waktu dan Nilai Order
+![Gambar 4.12 Pendapatan berdasarkan hari dan jam (ribu GBP)](figures/eda_weekday_hour.png)
 
-![Gambar 9. Pendapatan per hari dan jam](figures/eda_weekday_hour.png)
+![Gambar 4.13 Distribusi nilai order](figures/eda_order_value.png)
 
-Transaksi terjadi Minggu–Jumat, umumnya pukul 07.00–20.00, dengan puncak pukul {{busiest_hour}}. Pada hari Sabtu hampir tidak ada transaksi (hanya sekitar 400 baris dalam dua tahun). Pola ini khas pelanggan B2B: jadwal email marketing dan dukungan pelanggan sebaiknya mengikuti jam kerja, terutama menjelang siang.
+## 4.11 Segmentasi Pelanggan dengan RFM dan K-Means
 
-![Gambar 10. Distribusi nilai order](figures/eda_order_value.png)
+### 4.11.1 Persiapan Data
 
-Nilai order median adalah £{{median_order}} dengan distribusi *right-skewed* (log-normal), sehingga monetary perlu ditransformasi logaritma sebelum clustering.
+Nilai RFM dihitung untuk setiap pelanggan yang memiliki ID dengan menggunakan transaksi barang yang bukan outlier. Recency dihitung sebagai jumlah hari dari pembelian terakhir sampai tanggal acuan {{snapshot}}. Frequency adalah jumlah invoice yang bukan pembatalan. Monetary adalah total pendapatan bersih setelah dikurangi pembatalan. Sebanyak {{customers_excluded}} pelanggan dengan nilai bersih kurang dari atau sama dengan nol dikeluarkan, sehingga jumlah pelanggan yang dianalisis adalah {{customers_scored}}. Ketiga variabel ditransformasi menggunakan log(1+x) untuk mengurangi kemencengan, lalu distandardisasi agar memiliki bobot yang sama.
 
-\pagebreak
+### 4.11.2 Penentuan Jumlah Cluster
 
-## 7.4 Q4 – Segmentasi Pelanggan RFM + K-Means (Keluaran Analitik Utama)
+K-Means dijalankan untuk nilai k dari 2 sampai 8. Hasil evaluasinya ditunjukkan pada Tabel 4.6 dan Gambar 4.14.
 
-**Metode.** Untuk setiap pelanggan ber-ID (hanya baris barang dagangan, non-outlier, dan retur di-netting) dihitung tiga besaran. *Recency* adalah jumlah hari dari pembelian terakhir sampai tanggal snapshot {{snapshot}}. *Frequency* adalah jumlah invoice non-pembatalan. *Monetary* adalah pendapatan bersih. Sebanyak {{customers_excluded}} pelanggan dengan nilai bersih ≤ 0 (hanya retur) dikeluarkan, sehingga **{{customers_scored}} pelanggan** dianalisis. Ketiga fitur ditransformasi `log1p` (mengurangi skew) lalu distandardisasi (bobot setara). K-Means (`n_init=20`, `random_state=42`) diuji untuk k = 2…8.
-
-![Gambar 11. Pemilihan jumlah cluster](figures/seg_k_selection.png)
+Tabel 4.6 Hasil evaluasi jumlah cluster
 
 {{table:k_selection}}
 
-**Pemilihan k.** Silhouette tertinggi ada di k = 2, tetapi dua kelompok ("bagus" dan "kurang bagus") tidak cukup untuk ditindaklanjuti. Dengan batasan bisnis minimal 4 segmen, k = **{{k}}** memiliki silhouette tertinggi dan Davies-Bouldin terendah di antara k ≥ 4, dan posisinya juga berada di "siku" kurva inertia.
+![Gambar 4.14 Grafik elbow (kiri) dan silhouette (kanan)](figures/seg_k_selection.png)
 
-**Evaluasi model.** Silhouette {{silhouette}} dan Davies-Bouldin {{dbi}} menunjukkan struktur cluster yang wajar untuk data perilaku pelanggan yang bersifat kontinu (tidak ada batas alami yang tajam). Stabilitas diuji dengan 10 sampel bootstrap: rata-rata **Adjusted Rand Index {{ari}}** terhadap model referensi, artinya segmen hampir tidak berubah jika data di-resample, sehingga hasilnya stabil dan dapat dipertanggungjawabkan. Sebagai pembanding *rule-based*, skor kuintil RFM klasik juga disimpan di `mart.customer_segments.rfm_score`.
+Nilai silhouette tertinggi terdapat pada k = 2, tetapi dua kelompok terlalu sedikit untuk menyusun strategi pemasaran yang berbeda. Oleh karena itu penulis menetapkan minimal empat segmen. Di antara nilai k yang memenuhi syarat tersebut, k = {{k}} memiliki silhouette tertinggi ({{silhouette}}) dan Davies-Bouldin terendah ({{dbi}}), serta berada pada titik siku grafik inertia.
 
-**Penamaan segmen.** Cluster dengan peringkat gabungan RFM terbaik dinamai *Champions*. Cluster lain dinamai berdasarkan dua pertanyaan: apakah median recency-nya di bawah median keseluruhan (pembelian baru-baru ini), dan apakah median frequency-nya di atas median keseluruhan (sering membeli).
+Nilai silhouette sekitar 0,36 menunjukkan bahwa cluster terbentuk cukup baik, meskipun batas antar-kelompok tidak tegas. Hal ini wajar untuk data perilaku pelanggan yang nilainya bersifat kontinu. Kestabilan cluster diuji dengan 10 sampel bootstrap dan menghasilkan rata-rata Adjusted Rand Index sebesar {{ari}}. Nilai ini menunjukkan bahwa pembagian kelompok hampir tidak berubah walaupun data diambil ulang secara acak.
+
+### 4.11.3 Hasil Segmentasi
+
+Cluster dengan nilai RFM gabungan terbaik diberi nama Champions. Cluster lainnya diberi nama berdasarkan perbandingan median recency dan frequency cluster dengan median seluruh pelanggan. Profil setiap segmen ditunjukkan pada Tabel 4.7, sedangkan sebaran pelanggan ditunjukkan pada Gambar 4.15 dan Gambar 4.16.
+
+Tabel 4.7 Profil segmen pelanggan
 
 {{table:segments}}
 
-![Gambar 12. Segmen dalam ruang RFM](figures/seg_scatter.png)
+![Gambar 4.15 Sebaran pelanggan berdasarkan nilai RFM](figures/seg_scatter.png)
 
-![Gambar 13. Ukuran segmen vs kontribusi pendapatan](figures/seg_share.png)
+![Gambar 4.16 Perbandingan persentase pelanggan dan pendapatan setiap segmen](figures/seg_share.png)
 
-**Insight utama.**
+Segmen Champions terdiri dari {{champ_n}} pelanggan ({{champ_cust_pct}}) dan menghasilkan {{champ_rev_pct}} pendapatan. Pelanggan pada segmen ini terakhir berbelanja rata-rata {{champ_rec}} hari sebelum tanggal acuan, dengan median {{champ_freq}} order dan nilai belanja £{{champ_mon}}. Hal ini menunjukkan bahwa pendapatan perusahaan sangat bergantung pada kelompok kecil pelanggan.
 
-- **Champions** ({{champ_n}} pelanggan, {{champ_cust_pct}}) menghasilkan **{{champ_rev_pct}} pendapatan**. Transaksi terakhir mereka rata-rata (median) {{champ_rec}} hari sebelum snapshot, dengan median {{champ_freq}} order dan £{{champ_mon}} per pelanggan. Ketergantungan pada kelompok ini sangat tinggi (prinsip Pareto).
-- **At Risk** ({{risk_n}} pelanggan, {{risk_cust_pct}}) dulunya cukup sering membeli (median {{risk_freq}} order, £{{risk_mon}}), tetapi sudah median {{risk_rec}} hari tidak bertransaksi. Nilai historisnya £{{risk_rev_abs}} juta ({{risk_rev_pct}}), sehingga kelompok ini adalah target *win-back* paling bernilai.
-- **New / Promising** ({{new_n}} pelanggan, {{new_cust_pct}}) membeli baru-baru ini (median {{new_rec}} hari) tetapi baru median {{new_freq}} order, sehingga merupakan kandidat untuk dijadikan pelanggan loyal.
-- **Lost / Hibernating** ({{lost_n}} pelanggan, {{lost_cust_pct}}) umumnya hanya sekali membeli dan sudah lebih dari setahun tidak kembali, dengan kontribusi pendapatan {{lost_rev_pct}}.
+Segmen At Risk terdiri dari {{risk_n}} pelanggan ({{risk_cust_pct}}). Pelanggan pada segmen ini cukup sering berbelanja dengan median {{risk_freq}} order dan £{{risk_mon}}, tetapi sudah sekitar {{risk_rec}} hari tidak bertransaksi. Total nilai belanja segmen ini sebesar £{{risk_rev_abs}} juta ({{risk_rev_pct}} dari pendapatan), sehingga segmen ini perlu menjadi prioritas untuk diaktifkan kembali.
 
-## 7.5 Rekomendasi Bisnis per Segmen
+Segmen New/Promising terdiri dari {{new_n}} pelanggan ({{new_cust_pct}}) yang baru berbelanja sekitar {{new_rec}} hari sebelumnya, tetapi baru memiliki median {{new_freq}} order. Segmen Lost/Hibernating merupakan kelompok terbesar dengan {{lost_n}} pelanggan ({{lost_cust_pct}}). Umumnya pelanggan dalam segmen ini hanya berbelanja satu kali dan sudah lebih dari satu tahun tidak kembali, dengan kontribusi pendapatan hanya {{lost_rev_pct}}.
 
-| Segmen | Tujuan | Tindakan yang direkomendasikan | KPI |
-|---|---|---|---|
-| Champions | Retensi dan perluasan | Account manager khusus, akses awal katalog musim Natal (Agustus), harga grosir bertingkat, program referral | Retensi 12 bulan, pendapatan per pelanggan |
-| At Risk | Win-back | Kampanye reaktivasi personal (produk yang dulu dibeli), voucher berbatas waktu, survei alasan berhenti | % pelanggan yang kembali bertransaksi dalam 90 hari |
-| New / Promising | Pembelian ke-2 dan ke-3 | Onboarding email, rekomendasi produk pelengkap, insentif order kedua, minimum order lebih rendah | Tingkat pembelian ulang, waktu ke order kedua |
-| Lost / Hibernating | Efisiensi biaya | Hanya kampanye massal berbiaya rendah (newsletter musiman); jangan alokasikan diskon besar | Biaya per reaktivasi |
+### 4.11.4 Rekomendasi untuk Setiap Segmen
 
-Selain itu, dashboard segmen dapat diperbarui setiap hari oleh DAG. Pelanggan yang berpindah dari Champions ke At Risk dapat menjadi pemicu alert untuk tim penjualan.
+Berdasarkan profil tersebut, rekomendasi tindakan untuk setiap segmen disusun pada Tabel 4.8.
 
-## 7.6 Keterlacakan Hasil Analitik
+Tabel 4.8 Rekomendasi tindakan untuk setiap segmen
 
-Tabel `mart.customer_segments` menyimpan `run_id`, `model_version`, `snapshot_date`, dan `scored_at`. Model disimpan di `data/models/rfm_kmeans.joblib`, dan metrik di `reports/segmentation_metrics.json`. Melalui `run_id`, hasil dapat ditelusuri ke `audit.task_runs` (kapan dan dengan metrik apa), ke `audit.dq_results` (kualitas data input), dan melalui `dw.fact_sales._batch_id` / `sales_line_id` sampai ke baris file sumber dengan SHA-256 yang tercatat di manifest. Laporan ini pun disusun otomatis oleh `scripts/build_report.py` dari output pipeline, bukan dari angka yang diketik manual.
+| Segmen | Tujuan | Rekomendasi tindakan |
+|---|---|---|
+| Champions | Mempertahankan pelanggan | Menyediakan layanan khusus, memberikan akses lebih awal ke katalog musim Natal, dan menerapkan harga grosir bertingkat |
+| At Risk | Mengaktifkan kembali | Mengirim penawaran berdasarkan produk yang pernah dibeli dan memberikan voucher dengan batas waktu |
+| New/Promising | Mendorong pembelian ulang | Memberikan rekomendasi produk pelengkap dan insentif untuk order kedua |
+| Lost/Hibernating | Menekan biaya pemasaran | Cukup dengan promosi massal berbiaya rendah seperti newsletter musiman |
 
-\pagebreak
+### 4.11.5 Keterlacakan Hasil
 
-# 8. Evaluasi Performa
+Hasil segmentasi disimpan pada tabel mart.customer_segments bersama ID run, versi model ({{model_version}}), dan tanggal acuan. Melalui ID run tersebut, hasil dapat ditelusuri ke tabel audit.task_runs, ke hasil pemeriksaan kualitas data pada audit.dq_results, dan melalui tabel fakta sampai ke baris pada file sumber yang nilai hash-nya tercatat pada manifest.
 
-## 8.1 Performa Pipeline
+Gambar 4.17 menunjukkan sepuluh pelanggan dengan nilai monetary tertinggi pada tabel mart.customer_segments. Seluruhnya masuk ke segmen Champions dengan recency di bawah 30 hari dan frekuensi tinggi. Selain Inggris, beberapa pelanggan teratas berasal dari Belanda, Irlandia, dan Australia. Hal ini sejalan dengan temuan pada subbab 4.10.2 bahwa pendapatan dari Irlandia bergantung pada sedikit pelanggan besar. Setiap baris menyimpan versi model dan tanggal acuan sehingga hasilnya dapat dibandingkan antar-run.
 
-Durasi per task (detik) pada dua run inkremental pertama dengan data penuh, diukur dari `audit.task_runs` (laptop 4 core, RAM 10 GB):
+![Gambar 4.17 Contoh isi tabel mart.customer_segments (output segmentasi)](figures/screen_output_customer_segments.png)
+
+## 4.12 Evaluasi Performa
+
+Durasi setiap task pada dua run pertama yang memproses data penuh ditunjukkan pada Tabel 4.9. Pengukuran dilakukan pada laptop dengan prosesor 4 core dan RAM 10 GB.
+
+Tabel 4.9 Durasi eksekusi setiap task (detik)
 
 {{table:durations}}
 
-Throughput end-to-end sekitar **{{throughput}} baris/detik**, termasuk analitik. Re-run tanpa data baru selesai dalam {{rerun_noop_s}} detik. Tahap terberat adalah ingestion (membaca CSV 95 MB sebagai teks) dan segmentasi (7 model K-Means + 10 bootstrap). Optimasi yang diterapkan:
+Kecepatan pemrosesan rata-rata sekitar {{throughput}} baris per detik, termasuk tahap analitik. Tahap yang paling lama adalah ingestion karena membaca file CSV 95 MB, serta segmentasi karena melatih tujuh model K-Means dan sepuluh model bootstrap. Beberapa optimasi yang diterapkan adalah pemrosesan hanya pada bulan baru, penyimpanan dalam format Parquet, pemuatan data ke DuckDB langsung dari file Parquet, dan perhitungan silhouette menggunakan sampel 5.000 data.
 
-- Partisi bulanan: hanya bulan baru yang diproses.
-- Pembentukan string alasan karantina secara vektor (bukan `apply` per baris).
-- Parquet kolumnar dengan kompresi.
-- Load ke DuckDB langsung dari Parquet (`read_parquet`) tanpa melewati pandas.
-- Silhouette dihitung pada sampel 5.000 titik.
+# BAB V PENUTUP
 
-## 8.2 Kualitas Data dan Model
+## 5.1 Kesimpulan
 
-Seluruh {{warehouse_checks_n}} pengecekan warehouse lulus ({{warehouse_checks_failed}} gagal). Rekonsiliasi layer seimbang di 25/25 bulan. Model segmentasi menghasilkan silhouette {{silhouette}}, DBI {{dbi}}, dan ARI bootstrap {{ari}}.
+Berdasarkan hasil praktikum, dapat diambil kesimpulan sebagai berikut.
 
-# 9. Keterbatasan
+1. Pipeline data end-to-end berhasil dibangun untuk dataset Online Retail II yang berisi {{raw_rows}} baris, dengan tambahan data kurs dari Frankfurter API. Pipeline mencakup ingestion inkremental dari file batch dan API, validasi dengan kontrak data, transformasi, star schema di DuckDB, lapisan mart yang dibangun dan diuji dengan dbt, orkestrasi dengan Airflow, pengujian, monitoring, dan CI/CD.
+2. Kontrak data mengarantina {{quarantine_rows}} baris beserta alasannya, dan {{dups_removed}} baris duplikat dihapus. Seluruh {{warehouse_checks_n}} pemeriksaan kualitas setelah load, {{dbt_tests}} pengujian dbt, dan {{tests_passed}} pengujian otomatis berhasil.
+3. Pipeline dapat dijalankan ulang tanpa duplikasi. Pada simulasi perubahan skema, kegagalan terdeteksi sebelum data masuk ke warehouse dan dapat dipulihkan dengan jumlah baris akhir yang sama.
+4. Pendapatan perusahaan sangat dipengaruhi musim, dengan puncak pada bulan November, dan sebagian besar berasal dari Inggris.
+5. Segmentasi RFM dengan K-Means menghasilkan {{k}} segmen dengan kestabilan yang baik (ARI {{ari}}). Sebanyak {{champ_cust_pct}} pelanggan pada segmen Champions menghasilkan {{champ_rev_pct}} pendapatan, sedangkan segmen At Risk memiliki nilai historis £{{risk_rev_abs}} juta yang perlu menjadi prioritas kampanye.
 
-1. **Data**: dataset historis (2009–2011) yang tidak diperbarui, sehingga "incremental loading" didemonstrasikan dengan memotong periode (`--until`). Pada sumber yang aktif, mekanisme yang sama berjalan apa adanya. Sebanyak 22,8% baris tanpa ID pelanggan tidak bisa disegmentasi, dan tidak ada data margin.
-2. **Segmentasi**: K-Means mengasumsikan cluster berbentuk bulat dengan ukuran setara. Silhouette sekitar 0,36 berarti batas antar-segmen bersifat gradasi, bukan pemisahan tegas. Segmen merupakan potret pada tanggal snapshot dan belum memprediksi perilaku masa depan.
-3. **Infrastruktur**: DuckDB hanya mendukung satu penulis, sehingga untuk banyak pipeline konkuren diperlukan PostgreSQL atau DWH cloud. Validator buatan sendiri belum memiliki profiling otomatis seperti Great Expectations. Bukti eksekusi Airflow diperoleh dari `airflow dags test` pada instalasi lokal. Image Docker sudah di-build dan lulus smoke test, tetapi stack Docker Compose lengkap (webserver dan scheduler) belum dijalankan di server produksi.
-4. **Kurs**: konversi USD/EUR memakai kurs referensi ECB, bukan kurs transaksi aktual.
+## 5.2 Keterbatasan
 
-# 10. Rekomendasi Pengembangan
+Praktikum ini memiliki beberapa keterbatasan. Dataset bersifat historis sehingga incremental loading disimulasikan dengan membatasi periode data. Pelanggan tanpa ID tidak dapat disegmentasi, dan dataset tidak memiliki data keuntungan. Nilai silhouette sekitar 0,36 menunjukkan bahwa batas antar-segmen tidak tegas, dan segmentasi hanya menggambarkan kondisi pada tanggal acuan. Dari sisi infrastruktur, DuckDB hanya mendukung satu proses penulis. Selain itu, layanan Docker Compose lengkap belum dijalankan di server produksi, walaupun image Docker sudah berhasil dibangun dan diuji.
 
-1. Menambahkan model **prediktif**: probabilitas churn 90 hari (klasifikasi) atau *Customer Lifetime Value* (BG/NBD + Gamma-Gamma) dengan fitur dari warehouse yang sama, lalu memantau *drift* segmen antar-run.
-2. Mengganti validator dengan Great Expectations atau Soda untuk profiling dan *data docs* otomatis, serta menambahkan OpenLineage di Airflow untuk lineage visual.
-3. Memindahkan warehouse ke PostgreSQL atau BigQuery dan transformasi SQL ke dbt (model inkremental, dokumentasi, dan tes deklaratif).
-4. Monitoring berbasis metrik (Prometheus + Grafana) dan alert ke kanal tim, dengan SLA per task.
-5. Bagi bisnis: menjalankan kampanye win-back untuk segmen At Risk sebagai A/B test, lalu mengukur dampaknya dengan pipeline yang sama.
+## 5.3 Saran
 
-# 11. Kesimpulan
+Saran untuk pengembangan selanjutnya adalah sebagai berikut.
 
-Proyek ini membangun pipeline end-to-end yang andal untuk dataset publik nyata (Online Retail II, {{raw_rows}} baris dari Kaggle/UCI, ditambah kurs ECB dari API publik). Rangkaiannya mencakup ingestion inkremental dengan watermark dan penanganan API yang tangguh, kontrak data yang mengarantina {{quarantine_rows}} baris beserta alasannya, transformasi yang dampaknya terukur, star schema di DuckDB, orkestrasi Airflow yang idempoten, {{tests_passed}} tes otomatis, monitoring dan alerting, demonstrasi kegagalan dengan pemulihan tanpa duplikasi, serta CI/CD dan Docker Compose. Analisis menunjukkan bisnis yang sangat musiman dan terkonsentrasi di Inggris. Segmentasi RFM + K-Means (k = {{k}}, stabil dengan ARI {{ari}}) mengidentifikasi bahwa {{champ_cust_pct}} pelanggan (Champions) menghasilkan {{champ_rev_pct}} pendapatan, sementara segmen At Risk menyimpan £{{risk_rev_abs}} juta nilai historis yang layak diprioritaskan untuk kampanye win-back. Seluruh hasil dapat ditelusuri ke run pipeline, kualitas data input, dan baris sumbernya.
+1. Menambahkan model prediksi, misalnya prediksi pelanggan yang akan berhenti berbelanja (churn) atau perhitungan Customer Lifetime Value.
+2. Menggunakan pustaka validasi seperti Great Expectations agar profiling dan dokumentasi kualitas data dapat dibuat secara otomatis.
+3. Memindahkan data warehouse ke PostgreSQL atau layanan cloud. Model dbt yang sudah ada dapat dipakai kembali dengan mengganti adapter, dan pemuatan star schema juga dapat dipindahkan ke model dbt inkremental.
+4. Menambahkan dashboard monitoring seperti Grafana dan mengirim notifikasi ke kanal tim.
+5. Bagi pihak bisnis, menjalankan kampanye untuk segmen At Risk dalam bentuk uji A/B lalu mengukur hasilnya menggunakan pipeline yang sama.
 
-# Lampiran A. Cara Menjalankan
+# DAFTAR PUSTAKA
+
+Apache Software Foundation. (2024). *Apache Airflow Documentation* (versi 2.10). Diakses dari https://airflow.apache.org/docs/
+
+Chen, D., Sain, S. L., dan Guo, K. (2012). Data mining for the online retail industry: A case study of RFM model-based customer segmentation using data mining. *Journal of Database Marketing & Customer Strategy Management*, 19(3), 197–208.
+
+Chen, D. (2019). *Online Retail II* [Dataset]. UCI Machine Learning Repository. Diakses dari https://archive.ics.uci.edu/dataset/502/online+retail+ii
+
+Davies, D. L., dan Bouldin, D. W. (1979). A cluster separation measure. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 1(2), 224–227.
+
+dbt Labs. (2025). *dbt Developer Hub: Documentation*. Diakses dari https://docs.getdbt.com.
+
+European Central Bank. (2026). *Euro foreign exchange reference rates*. Diakses melalui https://api.frankfurter.dev
+
+Hubert, L., dan Arabie, P. (1985). Comparing partitions. *Journal of Classification*, 2(1), 193–218.
+
+Hughes, A. M. (1994). *Strategic Database Marketing*. Chicago: Probus Publishing.
+
+Kimball, R., dan Ross, M. (2013). *The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling* (edisi ke-3). Indianapolis: Wiley.
+
+MacQueen, J. (1967). Some methods for classification and analysis of multivariate observations. *Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability*, 1, 281–297.
+
+Pedregosa, F., dkk. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research*, 12, 2825–2830.
+
+Raasveldt, M., dan Mühleisen, H. (2019). DuckDB: An embeddable analytical database. *Proceedings of the 2019 International Conference on Management of Data (SIGMOD)*, 1981–1984.
+
+Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. *Journal of Computational and Applied Mathematics*, 20, 53–65.
+
+# LAMPIRAN
+
+## Lampiran A. Cara Menjalankan Pipeline
 
 ```
-# lokal
 pip install -r requirements-dev.txt
-python -m src.pipeline run                 # pipeline lengkap (inkremental)
-python -m src.pipeline run --until 2010-12 # demo inkremental
-python scripts/demo_failure.py             # demo kegagalan & pemulihan
-pytest && ruff check .                     # tes & lint
-python scripts/build_report.py             # bangun ulang laporan ini
+python -m src.pipeline run                  # seluruh pipeline
+python -m src.pipeline run --until 2010-12  # sampai bulan tertentu
+python -m src.pipeline step build_marts     # hanya dbt build
+cd dbt && dbt build --profiles-dir .        # dbt secara langsung
+python scripts/demo_failure.py              # simulasi gagal & pulih
+python scripts/capture_outputs.py           # tangkapan layar I/O
+pytest                                      # seluruh pengujian
+python scripts/build_report.py              # buat ulang laporan
 
-# Docker + Airflow
-cp .env.example .env && docker compose up -d --build
-# UI: http://localhost:8080  -> DAG online_retail_pipeline (terjadwal 02:00 UTC / Trigger manual)
+cp .env.example .env
+docker compose up -d --build                # Airflow :8080
 ```
 
-# Lampiran B. Struktur Repository
+## Lampiran B. Struktur Repository
 
 ```
-dags/online_retail_pipeline.py      DAG Airflow
-src/common/                         config, logging, alerting, audit, state (watermark), db, io
-src/ingestion/                      retail_source.py (Kaggle/UCI), fx_api.py (API)
-src/validation/                     contract.py (kontrak data), run.py (validasi+karantina)
-src/transformation/clean.py         cleaning & transformasi
-src/modeling/warehouse.py           star schema, post-load checks, marts
-src/analytics/                      eda.py, segmentation.py
-src/monitoring/health.py            health report
-config/data_contract.yml            kontrak data
-sql/                                DDL audit, star schema, marts
-tests/{unit,data_quality,dags}      pengujian
-scripts/                            demo_failure, make_sample, draw_diagrams, build_report
-docs/                               architecture.md, data_dictionary.md, diagram
-reports/                            laporan, figur, health report, log bukti
-data/sample/                        sampel data yang dapat dibagikan (CC BY 4.0)
-.github/workflows/ci.yml            CI/CD    Dockerfile, docker-compose.yml, .env.example
+dags/online_retail_pipeline.py   DAG Airflow
+src/ingestion/                   ingestion Kaggle/UCI dan API kurs
+src/validation/                  kontrak data, validasi, quarantine
+src/transformation/clean.py      pembersihan dan transformasi
+src/modeling/warehouse.py        star schema dan post-load checks
+src/modeling/dbt_runner.py       menjalankan dbt build & catat hasil tes
+src/analytics/                   analisis eksploratif dan segmentasi
+src/monitoring/health.py         laporan kesehatan pipeline
+config/data_contract.yml         kontrak data (YAML)
+dbt/                             proyek dbt: view, mart, source, tes
+sql/                             DDL tabel audit dan star schema
+tests/                           unit test, DQ test, pengujian DAG
+docs/                            dokumentasi dan diagram
+reports/                         laporan, gambar, log bukti eksekusi
+data/sample/                     sampel data (±2%)
+.github/workflows/ci.yml         konfigurasi CI/CD
+Dockerfile, docker-compose.yml   konfigurasi deployment
 ```
+
+## Lampiran C. Video Demo
+
+Video demo pipeline dapat diakses melalui tautan Google Drive berikut.
+
+- [https://drive.google.com/drive/folders/1ezz9Aq1E6KIyHxXpntr41y_xg0ExPjgy?usp=sharing](https://drive.google.com/drive/folders/1ezz9Aq1E6KIyHxXpntr41y_xg0ExPjgy?usp=sharing)

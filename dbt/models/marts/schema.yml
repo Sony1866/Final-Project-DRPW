@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: monthly_sales
+    description: Monthly KPIs of analysable sales (merchandise, no outliers).
+    columns:
+      - name: year_month
+        tests: [unique, not_null]
+      - name: orders
+        tests:
+          - not_null
+          - value_between: {arguments: {min_value: 0, max_value: 1000000}}
+      - name: cancellation_rate
+        tests:
+          - value_between: {arguments: {min_value: 0, max_value: 1}}
+      - name: gross_revenue_gbp
+        tests:
+          - value_between: {arguments: {min_value: 0, max_value: 1.0e12}}
+  - name: country_sales
+    description: Revenue, orders and customers per country.
+    columns:
+      - name: country_name
+        tests:
+          - unique
+          - not_null
+          - relationships: {arguments: {to: "source('dw', 'dim_country')", field: country_name}}
+      - name: region
+        tests: [not_null]
+  - name: product_sales
+    description: Units sold/returned, revenue and buyers per product.
+    columns:
+      - name: stock_code
+        tests:
+          - unique
+          - not_null
+          - relationships: {arguments: {to: "source('dw', 'dim_product')", field: stock_code}}
