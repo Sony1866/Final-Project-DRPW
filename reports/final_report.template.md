@@ -605,3 +605,9 @@ Dockerfile, docker-compose.yml   konfigurasi deployment
 Video demo pipeline dapat diakses melalui tautan Google Drive berikut.
 
 - [https://drive.google.com/drive/folders/1ezz9Aq1E6KIyHxXpntr41y_xg0ExPjgy?usp=sharing](https://drive.google.com/drive/folders/1ezz9Aq1E6KIyHxXpntr41y_xg0ExPjgy?usp=sharing)
+
+## Lampiran D. Repository GitHub
+
+Kode sumber, konfigurasi, dan dokumentasi pipeline dapat diakses melalui repository GitHub berikut.
+
+- [https://github.com/Sony1866/Final-Project-DRPW](https://github.com/Sony1866/Final-Project-DRPW)
